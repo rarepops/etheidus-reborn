@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &109484
+GameObject:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  serializedVersion: 4
+  m_Component:
+  - 4: {fileID: 499066}
+  - 114: {fileID: 11465658}
+  m_Layer: 0
+  m_Name: SphereGenerator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &499066
+Transform:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 109484}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+--- !u!114 &11465658
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 109484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef2dd5f3be46e024595414d4e5912fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  theta: 0
+  thetas: 300
+  phi: 90
+  phis: 0
+  r: 5
+  oX: {fileID: 198138, guid: bc339262fce372a439f089021ffb18c2, type: 2}
+  oY: {fileID: 177348, guid: 172be8ad3fffb0a45b23424845b86fe9, type: 2}
+  oZ: {fileID: 161910, guid: 40b5713a4c285294fb3554165aaba714, type: 2}
+  disableX: 0
+  disableY: 0
+  disableZ: 0
+--- !u!1001 &100100000
+Prefab:
+  m_ObjectHideFlags: 1
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 0}
+      propertyPath: oX
+      value: 
+      objectReference: {fileID: 198138, guid: bc339262fce372a439f089021ffb18c2, type: 2}
+    - target: {fileID: 0}
+      propertyPath: oY
+      value: 
+      objectReference: {fileID: 177348, guid: 172be8ad3fffb0a45b23424845b86fe9, type: 2}
+    - target: {fileID: 0}
+      propertyPath: oZ
+      value: 
+      objectReference: {fileID: 161910, guid: 40b5713a4c285294fb3554165aaba714, type: 2}
+    - target: {fileID: 0}
+      propertyPath: thetas
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: phis
+      value: 102.63
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: r
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: phi
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: theta
+      value: 4.29
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_ParentPrefab: {fileID: 0}
+  m_RootGameObject: {fileID: 109484}
+  m_IsPrefabParent: 1

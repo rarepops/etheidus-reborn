@@ -3,14 +3,11 @@ using System.Collections;
 
 public class BarrelManager : MonoBehaviour
 {
-	public bool fireAllBarrels;
-	public float fireRate;
-	[Range(1, 20)]
-	public int bulletCount;
-	public TurretTargeting tt;
 	public Barrel[] barrels;
-	int barrelCount;
-	int barrelIterator;
+	public Turret turret;
+
+	private int barrelCount;
+	private int barrelIterator;
 
 	void Start ()
 	{
@@ -19,6 +16,7 @@ public class BarrelManager : MonoBehaviour
 		for (int i = 0; i < barrelCount; i++)
 		{
 			barrels[i] = transform.GetChild(i).GetComponent<Barrel>();
+			barrels[i].turret = this.turret;
 		}
 		StartCoroutine(Fire());
 	}
@@ -27,24 +25,24 @@ public class BarrelManager : MonoBehaviour
 	{
 		while (true)
 		{
-			if (tt.fire)
+			if (turret.fire)
 			{
-				if (fireAllBarrels)
+				if (turret.fireAllBarrels)
 				{
 					FireAllBarrels();
 				}
 				else
 				{
-					StartCoroutine(GetNextBarrel().FireVolley(bulletCount));
+					StartCoroutine(GetNextBarrel().FireVolley(turret.bulletCount));
 				}
 			}
-
-			if (fireAllBarrels)
+			if (turret.fireAllBarrels)
 			{
-				yield return new WaitForSeconds(60 / fireRate / barrelCount);
+				yield return new WaitForSeconds(60 / turret.fireRate * barrelCount);
 			}
+			else
 			{
-				yield return new WaitForSeconds(60 / fireRate);
+				yield return new WaitForSeconds(60 / turret.fireRate);
 			}
 		}
 	}
@@ -53,7 +51,7 @@ public class BarrelManager : MonoBehaviour
 	{
 		for (int i = 0; i < barrelCount; i++)
 		{
-			StartCoroutine(barrels[i].FireVolley(bulletCount));
+			StartCoroutine(barrels[i].FireVolley(turret.bulletCount));
 		}
 	}
 

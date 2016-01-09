@@ -3,12 +3,14 @@ using System.Collections;
 
 public class Barrel : MonoBehaviour
 {
-	public GameObject projectile;
 	public RandomRays rr;
+	public Turret turret;
+
 
 	void Start ()
 	{
 		rr = transform.GetChild(0).GetComponent<RandomRays>();
+		rr.turret = turret;
 	}
 
 	public IEnumerator FireVolley (int bulletCount)
@@ -34,7 +36,7 @@ public class Barrel : MonoBehaviour
 
 	void FireProjectile ()
 	{
-		GameObject tmp = (GameObject) Instantiate(projectile, transform.position, transform.rotation);
-		tmp.transform.LookAt(rr.GetV3());
+		GameObject tmp = (GameObject) Instantiate(turret.projectile, transform.position, transform.rotation);
+		tmp.GetComponent<Projectile>().SetAfterFire(turret.range, turret.speed, turret.target.transform,rr.GetV3());
 	}
 }

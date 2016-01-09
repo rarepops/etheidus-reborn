@@ -3,21 +3,19 @@ using System.Collections;
 
 public class Projectile : MonoBehaviour
 {
-	public float distance;
+	public float range;
 	public float speed;
+	public float addLife;
 	public Transform target;
 	public float homingDelay;
 	public bool isHoming;
-	bool homing;
+
+	private bool homing;
 
 
 	void Start ()
 	{
-		Invoke("Destroy", distance / speed);
-		if (isHoming)
-		{
-			Invoke("EnableHoming", homingDelay);
-		}
+
 	}
 
 	void Update ()
@@ -47,5 +45,18 @@ public class Projectile : MonoBehaviour
 		transform.GetChild(0).gameObject.SetActive(false);
 		GetComponent<SphereCollider>().enabled = false;
 		speed = 0;
+	}
+
+	public void SetAfterFire (float range,float speed,Transform target,Vector3 lookAt)
+	{
+		this.range = range;
+		this.speed = speed;
+		this.target = target;
+		transform.LookAt(lookAt);
+		Invoke("Destroy", range / speed + addLife);
+		if (isHoming)
+		{
+			Invoke("EnableHoming", homingDelay);
+		}
 	}
 }

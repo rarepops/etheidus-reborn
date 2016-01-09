@@ -3,45 +3,41 @@ using System.Collections;
 
 public class TurretRotation : MonoBehaviour
 {
-    public Transform target;
-    public Transform gun;
-    public float turretDegreesPerSecond = 45.0f;
-    public float gunDegreesPerSecond = 45.0f;
-    public float maxGunAngle = 45.0f;
+    public Turret turret;
 
-    private Quaternion qTurret;
+	private Quaternion qTurret;
     private Quaternion qGun;
     private Quaternion qGunStart;
     private Transform trans;
 
-    void Start ()
+	void Start ()
     {
         trans = transform;
-        qGunStart = gun.transform.localRotation;
+        qGunStart = turret.gun.transform.transform.localRotation;
     }
 
     void Update ()
     {
-        if(target != null)
+        if(turret.target != null)
         {
-            float distanceToPlane = Vector3.Dot(trans.up, target.position - trans.position);
-            Vector3 planePoint = target.position - trans.up * distanceToPlane;
+            float distanceToPlane = Vector3.Dot(trans.up, turret.target.transform.position - trans.position);
+            Vector3 planePoint = turret.target.transform.position - trans.up * distanceToPlane;
 
             qTurret = Quaternion.LookRotation(planePoint - trans.position, transform.up);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, turretDegreesPerSecond * Time.deltaTime);
-			distanceToPlane = Vector3.Dot(trans.up, target.position - gun.position);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, turret.degreesPerSecond * Time.deltaTime);
+			distanceToPlane = Vector3.Dot(trans.up, turret.target.transform.position - turret.gun.transform.position);
 			var v3 = new Vector3(0.0f, distanceToPlane, (planePoint - transform.position).magnitude);
             qGun = Quaternion.LookRotation(v3);
 
-            if(Quaternion.Angle(qGunStart, qGun) <= maxGunAngle)
+            if(Quaternion.Angle(qGunStart, qGun) <= turret.maxGunAngle)
             {
-                gun.localRotation = Quaternion.RotateTowards(gun.localRotation, qGun, gunDegreesPerSecond * Time.deltaTime);
+                turret.gun.transform.localRotation = Quaternion.RotateTowards(turret.gun.transform.localRotation, qGun, turret.degreesPerSecond * Time.deltaTime);
             }
 
         }
         else
         {
-            gun.localRotation = Quaternion.RotateTowards(gun.localRotation, Quaternion.identity, gunDegreesPerSecond * Time.deltaTime);
+			turret.gun.transform.localRotation = Quaternion.RotateTowards(turret.gun.transform.localRotation, Quaternion.identity, turret.degreesPerSecond * Time.deltaTime);
         }
     }
 }

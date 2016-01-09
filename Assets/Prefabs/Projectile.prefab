@@ -167,11 +167,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 743335de014022e429fab7c52f6405fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  distance: 5
-  speed: 5
+  range: 10.52
+  speed: 8
+  addLife: 1.95
   target: {fileID: 0}
-  homingDelay: 0
-  isHoming: 0
+  homingDelay: 0.67
+  isHoming: 1
 --- !u!135 &13595970
 SphereCollider:
   m_ObjectHideFlags: 1
@@ -222,6 +223,26 @@ Prefab:
     - target: {fileID: 0}
       propertyPath: m_Colors.m_Color[3].rgba
       value: 4278255360
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: range
+      value: 10.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: isHoming
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: homingDelay
+      value: 0.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: speed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: addLife
+      value: 1.95
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}

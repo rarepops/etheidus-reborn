@@ -3,41 +3,46 @@ using System.Collections;
 
 public class TurretTargeting : MonoBehaviour
 {
-	public float range;
-	public BarrelManager barrelManager;
-	public bool fire;
-	public GameObject projectile;
-	public GameObject target;
-	
+	public Turret turret;
+
 
 	void Start ()
 	{
-		fire = false;
+		turret.fire = false;
 	}
-
 
 	void Update ()
 	{
 		RaycastHit hit;
-		Ray targetRay = new Ray(transform.position, transform.forward * range);
+		Ray targetRay = new Ray(transform.position, transform.forward * turret.range);
 
-		if (Physics.Raycast(targetRay, out hit, range))
+
+		if (Physics.Raycast(targetRay, out hit, turret.range))
 		{
-			if (hit.collider.gameObject==target && hit.collider != null)
+			if (hit.collider.gameObject == turret.target && hit.collider != null)
 			{
-				Debug.DrawRay(transform.position, transform.forward * range, Color.green);
-				fire = true;
+				turret.fire = true;
+				if (turret.debugDraw)
+				{
+					Debug.DrawRay(transform.position, transform.forward * turret.range, Color.green);
+				}
 			}
 			else
 			{
-				Debug.DrawRay(transform.position, transform.forward * range, Color.grey);
-				fire = false;
+				turret.fire = false;
+				if (turret.debugDraw)
+				{
+					Debug.DrawRay(transform.position, transform.forward * turret.range, Color.grey);
+				}
 			}
 		}
 		else
 		{
-			Debug.DrawRay(transform.position, transform.forward * range, Color.red);
-			fire = false;
+			turret.fire = false;
+			if (turret.debugDraw)
+			{
+				Debug.DrawRay(transform.position, transform.forward * turret.range, Color.red);
+			}
 		}
 	}
 }

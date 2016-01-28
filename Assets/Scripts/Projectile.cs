@@ -5,17 +5,18 @@ public class Projectile : MonoBehaviour
 {
 	public float range;
 	public float speed;
+	public float force;
 	public float addLife;
 	public Transform target;
 	public float homingDelay;
 	public bool isHoming;
 
 	private bool homing;
+	private Rigidbody rb;
 
-
-	void Start ()
+	void Awake ()
 	{
-
+		rb = GetComponent<Rigidbody>();
 	}
 
 	void Update ()
@@ -24,7 +25,7 @@ public class Projectile : MonoBehaviour
 		{
 			transform.LookAt(target);
 		}
-		transform.Translate(Vector3.forward * Time.deltaTime * speed);
+		rb.AddForce(transform.forward * force);
 	}
 
 	void EnableHoming ()
@@ -44,7 +45,9 @@ public class Projectile : MonoBehaviour
 	{
 		transform.GetChild(0).gameObject.SetActive(false);
 		GetComponent<SphereCollider>().enabled = false;
-		speed = 0;
+		force = 0;
+		rb.Sleep();
+		Destroy(gameObject, 25);
 	}
 
 	public void SetAfterFire (float range,float speed,Transform target,Vector3 lookAt)

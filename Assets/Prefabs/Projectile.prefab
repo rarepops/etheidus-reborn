@@ -29,6 +29,7 @@ GameObject:
   - 4: {fileID: 498042}
   - 33: {fileID: 3373338}
   - 23: {fileID: 2355732}
+  - 108: {fileID: 10827344}
   m_Layer: 2
   m_Name: Bullet
   m_TagString: Untagged
@@ -135,7 +136,7 @@ TrailRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingOrder: 0
-  m_Time: 1
+  m_Time: 0.33
   m_StartWidth: 0.02
   m_EndWidth: 0
   m_Colors:
@@ -156,6 +157,39 @@ TrailRenderer:
       rgba: 16777215
   m_MinVertexDistance: 0
   m_Autodestruct: 1
+--- !u!108 &10827344
+Light:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 122620}
+  m_Enabled: 1
+  serializedVersion: 6
+  m_Type: 2
+  m_Color: {r: 0, g: 1, b: 0.08965516, a: 1}
+  m_Intensity: 1
+  m_Range: 1
+  m_SpotAngle: 30
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_Lightmapping: 4
+  m_BounceIntensity: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_AreaSize: {x: 1, y: 1}
 --- !u!114 &11438612
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -167,12 +201,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 743335de014022e429fab7c52f6405fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  range: 10.52
-  speed: 8
-  addLife: 1.95
+  range: 8
+  speed: 6
+  force: 1.9
+  addLife: 1
   target: {fileID: 0}
-  homingDelay: 0.67
-  isHoming: 1
+  homingDelay: 1
+  isHoming: 0
 --- !u!135 &13595970
 SphereCollider:
   m_ObjectHideFlags: 1
@@ -226,23 +261,39 @@ Prefab:
       objectReference: {fileID: 0}
     - target: {fileID: 0}
       propertyPath: range
-      value: 10.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: isHoming
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: homingDelay
-      value: 0.67
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: speed
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 0}
+      propertyPath: isHoming
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: homingDelay
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: speed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
       propertyPath: addLife
-      value: 1.95
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: m_Time
+      value: 0.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: force
+      value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: m_Mass
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}

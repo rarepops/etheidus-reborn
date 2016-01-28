@@ -12,8 +12,10 @@ public class Turret : MonoBehaviour
 	[Space(10)]
 	public bool fire;
 	public bool fireAllBarrels;
-	[Range(0.01f,3000f)]
+	[Range(15f,3000f)]
 	public float fireRate;
+	[Range(0,50)]
+	public float fireRateErrorPercent;
 	[Range(1, 24)]
 	public int bulletCount;
 

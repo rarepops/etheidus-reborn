@@ -1,11 +1,12 @@
 using UnityEngine;
 using System.Collections;
 
+[ExecuteInEditMode()]
 public class LookAtTarget : MonoBehaviour
 {
 	public Transform target;
 
-	void Update ()
+	void LateUpdate ()
 	{
 		transform.LookAt(target);
 	}

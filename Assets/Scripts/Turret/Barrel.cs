@@ -13,6 +13,11 @@ public class Barrel : MonoBehaviour
 		rr.turret = turret;
 	}
 
+	void OnDisable ()
+	{
+		StopAllCoroutines();
+	}
+
 	public IEnumerator FireVolley (int bulletCount)
 	{
 		int actualBulletCount = 0;

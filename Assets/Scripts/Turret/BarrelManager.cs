@@ -16,9 +16,22 @@ public class BarrelManager : MonoBehaviour
 		for (int i = 0; i < barrelCount; i++)
 		{
 			barrels[i] = transform.GetChild(i).GetComponent<Barrel>();
+			if (barrels[i] == null)
+			{
+				barrels[i] = transform.GetChild(i).GetChild(0).GetComponent<Barrel>();
+			}
 			barrels[i].turret = this.turret;
 		}
+	}
+
+	void OnEnable ()
+	{
 		StartCoroutine(Fire());
+	}
+
+	void OnDisable ()
+	{
+		StopAllCoroutines();
 	}
 
 	IEnumerator Fire ()
@@ -36,13 +49,22 @@ public class BarrelManager : MonoBehaviour
 					StartCoroutine(GetNextBarrel().FireVolley(turret.bulletCount));
 				}
 			}
+			float computeFireRate = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
 			if (turret.fireAllBarrels)
 			{
-				yield return new WaitForSeconds(60 / turret.fireRate * barrelCount);
+				for (int i = 1; i <= barrelCount - 1; i++)
+				{
+					float tmpCFR = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
+					if (tmpCFR > computeFireRate)
+					{
+						computeFireRate = tmpCFR;
+					}
+				}
+				yield return new WaitForSeconds(computeFireRate * barrelCount);
 			}
 			else
 			{
-				yield return new WaitForSeconds(60 / turret.fireRate);
+				yield return new WaitForSeconds(computeFireRate);
 			}
 		}
 	}

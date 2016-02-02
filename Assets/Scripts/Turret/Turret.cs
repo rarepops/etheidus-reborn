@@ -28,9 +28,7 @@ public class Turret : MonoBehaviour
 	[Range(1, 179)]
 	public float spreadAngle;
 	public float baseRange;
-	public float baseSpeed;
 	public float range;
-	public float speed;
 	public bool advancedTargeting;
 	public bool debugDraw;
 
@@ -52,11 +50,9 @@ public class Turret : MonoBehaviour
 	{
 		GameObject tmpO = (GameObject) Instantiate(projectile, transform.position, transform.rotation);
 		baseRange = tmpO.GetComponent<Projectile>().range;
-		baseSpeed = tmpO.GetComponent<Projectile>().speed;
 		DestroyImmediate(tmpO);
 
 		range = baseRange;
-		speed = baseSpeed;
 	}
 
 	void Update ()

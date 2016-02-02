@@ -4,9 +4,8 @@ using System.Collections;
 public class Projectile : MonoBehaviour
 {
 	public float range;
-	public float speed;
 	public float force;
-	public float addLife;
+	public float lifetime;
 	public Transform target;
 	public float homingDelay;
 	public bool isHoming;
@@ -19,13 +18,17 @@ public class Projectile : MonoBehaviour
 		rb = GetComponent<Rigidbody>();
 	}
 
+	void Start ()
+	{
+		rb.AddForce(transform.forward * force,ForceMode.Impulse);
+	}
+
 	void Update ()
 	{
 		if (homing && target != null)
 		{
 			transform.LookAt(target);
 		}
-		rb.AddForce(transform.forward * force);
 	}
 
 	void EnableHoming ()
@@ -50,13 +53,12 @@ public class Projectile : MonoBehaviour
 		Destroy(gameObject, 25);
 	}
 
-	public void SetAfterFire (float range,float speed,Transform target,Vector3 lookAt)
+	public void SetAfterFire (float range,Transform target,Vector3 lookAt)
 	{
 		this.range = range;
-		this.speed = speed;
 		this.target = target;
 		transform.LookAt(lookAt);
-		Invoke("Destroy", range / speed + addLife);
+		Invoke("Destroy", lifetime);
 		if (isHoming)
 		{
 			Invoke("EnableHoming", homingDelay);

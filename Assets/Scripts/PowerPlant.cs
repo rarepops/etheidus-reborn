@@ -1,25 +1,14 @@
 using UnityEngine;
 using System.Collections;
 
-public class PowerPlant : MonoBehaviour
+public class PowerPlant : SubSystem
 {
-	public ShipSystemsManager ssm;
 	public float maxCapacity;
 	[SerializeField()]
 	private float currentCapacity;
 
 	public float restartTimer;
 	public float unitsPerSecond;
-	[SerializeField()]
-	private bool isRestarting = false;
-	[SerializeField()]
-	private bool isUpdating = false;
-	[SerializeField()]
-	private bool isDisabled = false;
-	[SerializeField()]
-	private bool isRechargeDisabled = false;
-	[SerializeField()]
-	private bool isImmune = false; //TODO
 	private IEnumerator restartTimed;
 
 	void Start ()
@@ -33,13 +22,13 @@ public class PowerPlant : MonoBehaviour
 		if (currentCapacity < 0)
 		{
 			currentCapacity = 0;
-			if (isUpdating && (!isRestarting || !isDisabled))
+			if (IsUpdating() && (!IsRestarting() || !IsDisabled()))
 			{
 				restartTimed = RestartAfterSeconds();
 				StartCoroutine(restartTimed);
 			}
 		}
-		if (currentCapacity != 0 && isDisabled)
+		if (currentCapacity != 0 && IsDisabled())
 		{
 			currentCapacity = 0;
 		}
@@ -47,20 +36,20 @@ public class PowerPlant : MonoBehaviour
 
 	public void AddUnitCycle ()
 	{
-		if (isRestarting || isDisabled || isRechargeDisabled)
+		if (IsDisabled() || IsRestarting() || IsRechargeDisabled())
 		{
 			return;
 		}
 		if (currentCapacity < maxCapacity)
 		{
 			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
-			if (isRechargeDisabled)
+			if (IsRechargeDisabled())
 			{
 				unitsPerCycle = 0;
 			}
 			AddUnits(unitsPerCycle);
 		}
-		isUpdating = true;
+		SetUpdating(true);
 	}
 
 	void RestartImmediate ()
@@ -71,26 +60,26 @@ public class PowerPlant : MonoBehaviour
 
 	IEnumerator RestartAfterSeconds ()
 	{
-		isRestarting = true;
+		SetRestarting(true);
 		StopAddUnitCycle();
 		yield return new WaitForSeconds(restartTimer);
-		if (!isDisabled)
+		if (!IsDisabled())
 		{
 			StartAddUnitCycle();
 		}
-		isRestarting = false;
+		SetRestarting(false);
 	}
 
 	IEnumerator DisableSeconds (float timeDisable)
 	{
-		isDisabled = true;
+		SetDisabled(true);
 		StopAddUnitCycle();
 		float savedCapacity = currentCapacity;
 		currentCapacity = 0;
 		yield return new WaitForSeconds(timeDisable);
 		AddUnits(savedCapacity);
 		StartAddUnitCycle();
-		isDisabled = false;
+		SetDisabled(false);
 	}
 
 	public void AddUnits (float units)
@@ -110,23 +99,23 @@ public class PowerPlant : MonoBehaviour
 		}
 		else
 		{
-			currentCapacity = 0;
+			currentCapacity = -1;
 		}
 	}
 
 	void StartAddUnitCycle ()
 	{
-		if (!isUpdating)
+		if (!IsUpdating())
 		{
-			isUpdating = true;
+			SetUpdating(true);
 		}
 	}
 
 	void StopAddUnitCycle ()
 	{
-		if (isUpdating)
+		if (IsUpdating())
 		{
-			isUpdating = false;
+			SetUpdating(false);
 		}
 	}
 
@@ -147,20 +136,5 @@ public class PowerPlant : MonoBehaviour
 	public float Percentage ()
 	{
 		return currentCapacity / maxCapacity;
-	}
-
-	public bool IsUpdating ()
-	{
-		return isUpdating;
-	}
-
-	public bool IsRestarting ()
-	{
-		return isRestarting;
-	}
-
-	public bool IsDisabled ()
-	{
-		return isDisabled;
 	}
 }

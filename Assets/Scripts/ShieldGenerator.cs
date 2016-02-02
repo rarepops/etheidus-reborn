@@ -1,25 +1,14 @@
 using UnityEngine;
 using System.Collections;
 
-public class ShieldGenerator : MonoBehaviour
+public class ShieldGenerator : SubSystem
 {
-	public ShipSystemsManager ssm;
 	public float maxCapacity;
 	[SerializeField()]
 	private float currentCapacity;
 
 	public float restartTimer;
 	public float unitsPerSecond;
-	[SerializeField()]
-	private bool isRestarting = false;
-	[SerializeField()]
-	private bool isUpdating = false;
-	[SerializeField()]
-	private bool isDisabled = false;
-	[SerializeField()]
-	private bool isRechargeDisabled = false; //TODO
-	[SerializeField()]
-	private bool isImmune = false; //TODO
 	private IEnumerator restartTimed;
 
 	void Start ()
@@ -33,13 +22,13 @@ public class ShieldGenerator : MonoBehaviour
 		if (currentCapacity < 0)
 		{
 			currentCapacity = 0;
-			if (isUpdating && (!isRestarting || !isDisabled))
+			if (IsUpdating() && (!IsRestarting() || !IsDisabled()))
 			{
 				restartTimed = RestartAfterSeconds();
 				StartCoroutine(restartTimed);
 			}
 		}
-		if (currentCapacity != 0 && isDisabled)
+		if (currentCapacity != 0 && IsDisabled())
 		{
 			currentCapacity = 0;
 		}
@@ -57,20 +46,20 @@ public class ShieldGenerator : MonoBehaviour
 
 	public void AddUnitCycle ()
 	{
-		if (isDisabled || isRestarting || isRechargeDisabled)
+		if (IsDisabled() || IsRestarting() || IsRechargeDisabled())
 		{
 			return;
 		}
 		if (currentCapacity < maxCapacity)
 		{
 			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
-			if (isRechargeDisabled)
+			if (IsRechargeDisabled())
 			{
 				unitsPerCycle = 0;
 			}
 			AddUnits(unitsPerCycle);
 		}
-		isUpdating = true;
+		SetUpdating(true);
 	}
 
 	void RestartImmediate ()
@@ -81,26 +70,26 @@ public class ShieldGenerator : MonoBehaviour
 
 	IEnumerator RestartAfterSeconds ()
 	{
-		isRestarting = true;
+		SetRestarting(true);
 		StopAddUnitCycle();
 		yield return new WaitForSeconds(restartTimer);
-		if (!isDisabled)
+		if (!IsDisabled())
 		{
 			StartAddUnitCycle();
 		}
-		isRestarting = false;
+		SetRestarting(false);
 	}
 
 	IEnumerator DisableSeconds (float timeDisable)
 	{
-		isDisabled = true;
+		SetDisabled(true);
 		StopAddUnitCycle();
 		float savedCapacity = currentCapacity;
 		currentCapacity = 0;
 		yield return new WaitForSeconds(timeDisable);
 		AddUnits(savedCapacity);
 		StartAddUnitCycle();
-		isDisabled = false;
+		SetDisabled(false);
 	}
 	
 	public void AddUnits (float units)
@@ -120,23 +109,23 @@ public class ShieldGenerator : MonoBehaviour
 		}
 		else
 		{
-			currentCapacity = 0;
+			currentCapacity = -1;
 		}
 	}
 
 	void StartAddUnitCycle ()
 	{
-		if (!isUpdating)
+		if (!IsUpdating())
 		{
-			isUpdating = true;
+			SetUpdating(true);
 		}
 	}
 
 	void StopAddUnitCycle ()
 	{
-		if (isUpdating)
+		if (IsUpdating())
 		{
-			isUpdating = false;
+			SetUpdating(false);
 		}
 	}
 	
@@ -159,31 +148,17 @@ public class ShieldGenerator : MonoBehaviour
 		return currentCapacity / maxCapacity;
 	}
 
-	public bool IsUpdating ()
-	{
-		return isUpdating;
-	}
-
-	public bool IsRestarting ()
-	{
-		return isRestarting;
-	}
-
-	public bool IsDisabled ()
-	{
-		return isDisabled;
-	}
 
 	//TESTING METHODS
 
 	public void AddBattery ()
 	{
 		float power = 200f;
-		if (currentCapacity < maxCapacity && !isDisabled)
+		if (currentCapacity < maxCapacity && !IsDisabled())
 		{
-			if (isRestarting)
+			if (IsRestarting())
 			{
-				isRestarting = false;
+				SetRestarting(false);
 				StopCoroutine(restartTimed);
 				RestartImmediate();
 			}
@@ -193,7 +168,7 @@ public class ShieldGenerator : MonoBehaviour
 
 	public void DisableFor4Seconds ()
 	{
-		if (isDisabled)
+		if (IsDisabled())
 		{
 			//return false;
 		}

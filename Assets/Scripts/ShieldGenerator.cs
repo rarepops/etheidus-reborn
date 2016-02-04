@@ -9,6 +9,7 @@ public class ShieldGenerator : SubSystem
 
 	public float restartTimer;
 	public float unitsPerSecond;
+	public float powerDrain;
 	private IEnumerator restartTimed;
 
 	void Start ()

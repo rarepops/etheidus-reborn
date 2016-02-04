@@ -1,31 +1,16 @@
 using UnityEngine;
 using System.Collections;
 
-public class Hull : MonoBehaviour
+public class Hull : SubSystem
 {
-	public ShipSystemsManager ssm;
 	public float maxCapacity;
 	public float armor;
 	[SerializeField()]
 	private float currentCapacity;
 	
 	public float unitsPerSecond;
-	[SerializeField()]
-	private bool isUpdating = false;
-	[SerializeField()]
-	private bool isImmune = false; //TODO
 	private IEnumerator update;
-
-	void Start ()
-	{
-
-	}
-
-	void Update ()
-	{
-
-	}
-
+	
 	void OnEnable ()
 	{
 		StartAddUnitCycle();
@@ -43,7 +28,7 @@ public class Hull : MonoBehaviour
 			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
 			AddUnits(unitsPerCycle);
 		}
-		isUpdating = true;
+		SetUpdating(true);
 	}
 
 	public void AddUnits (float units)
@@ -88,17 +73,17 @@ public class Hull : MonoBehaviour
 
 	void StartAddUnitCycle ()
 	{
-		if (!isUpdating)
+		if (!IsUpdating())
 		{
-			isUpdating = true;
+			SetUpdating(true);
 		}
 	}
 
 	void StopAddUnitCycle ()
 	{
-		if (isUpdating)
+		if (IsUpdating())
 		{
-			isUpdating = false;
+			SetUpdating(false);
 		}
 	}
 
@@ -119,10 +104,5 @@ public class Hull : MonoBehaviour
 	public float Percentage ()
 	{
 		return currentCapacity / maxCapacity;
-	}
-
-	public bool IsUpdating ()
-	{
-		return isUpdating;
 	}
 }

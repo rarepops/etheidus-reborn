@@ -6,6 +6,7 @@ public class ShipSystemsManager : MonoBehaviour
 	public PowerPlant pp;
 	public ShieldGenerator sg;
 	public Hull hull;
+	public Radar radar;
 	[Range(1, 30)]
 	public int cyclesPerSecond;
 
@@ -20,16 +21,6 @@ public class ShipSystemsManager : MonoBehaviour
 		hull.ssm = this;
 	}
 
-	void OnEnable ()
-	{
-		StartUpdateCycle();
-	}
-
-	void OnDisable ()
-	{
-		StopUpdateCycle();
-	}
-
 	IEnumerator UpdateCycle ()
 	{
 		while (true)
@@ -40,6 +31,16 @@ public class ShipSystemsManager : MonoBehaviour
 			isUpdating = true;
 			yield return new WaitForSeconds(1f / cyclesPerSecond);
 		}
+	}
+
+	void OnEnable ()
+	{
+		StartUpdateCycle();
+	}
+
+	void OnDisable ()
+	{
+		StopUpdateCycle();
 	}
 
 	void StartUpdateCycle ()

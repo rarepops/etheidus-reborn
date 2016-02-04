@@ -45,28 +45,25 @@ public class TurretRotation : MonoBehaviour
 			planePoint = turret.target.transform.position - transform.up * uodT;
 
 			qTurret = Quaternion.LookRotation(planePoint - transform.position, transform.up);
-
-			//print(Quaternion.Angle(qTurret, qTurretStart));
-			//print(Quaternion.Angle(qTurret, qTurretStartL));
-			//print(Quaternion.Angle(qTurret, qTurretStartP));
-
-			if (Quaternion.Angle(qTurret, qTurretStart) <= maxTurretAngle)
+			Quaternion qForward = Quaternion.LookRotation(transform.parent.forward,transform.parent.up);
+			print(Quaternion.Angle(qTurret, qForward));
+			if (Quaternion.Angle(qTurret, qForward) <= maxTurretAngle)
 			{
-				//transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, turret.degreesPerSecond * Time.deltaTime);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, turret.degreesPerSecond * Time.deltaTime);
 			}
 			else
 			{
 				Quaternion qClampBase;
 				if (lor > 0)
 				{
-					qClampBase = Quaternion.AngleAxis(maxTurretAngle, transform.parent.up);
+					qClampBase = Quaternion.AngleAxis(maxTurretAngle, Vector3.up);
 				}
 				else
 				{
-					qClampBase = Quaternion.AngleAxis(-maxTurretAngle, transform.parent.up);
+					qClampBase = Quaternion.AngleAxis(-maxTurretAngle, Vector3.up);
 				}
 				Debug.DrawRay(transform.position, transform.parent.up * 5, Color.red);
-				//transform.rotation = Quaternion.RotateTowards(transform.rotation, qClampBase, turret.degreesPerSecond * Time.deltaTime);
+				transform.localRotation = Quaternion.RotateTowards(transform.localRotation, qClampBase, turret.degreesPerSecond * Time.deltaTime);
 			}
 
 			Vector3 v3 = new Vector3(0.0f, uodG, (planePoint - transform.position).magnitude);

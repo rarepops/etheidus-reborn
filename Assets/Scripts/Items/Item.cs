@@ -29,22 +29,3 @@ public class Item
 		this.description = description;
 	}
 }
-
-public enum ItemType
-{
-	Bio,
-	Energy,
-	Food,
-	Minerals,
-	Natural,
-	Tech
-}
-
-public enum CargoClass
-{
-	S,
-	M,
-	L,
-	XL,
-	ST
-}

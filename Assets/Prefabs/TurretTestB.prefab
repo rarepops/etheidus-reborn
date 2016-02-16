@@ -588,7 +588,7 @@ MonoBehaviour:
   range: 0
   advancedTargeting: 0
   debugDraw: 1
-  tr: {fileID: 0}
+  tr: {fileID: 11467132}
   tt: {fileID: 11450040}
   bm: {fileID: 11424380}
 --- !u!114 &11424380
@@ -689,6 +689,10 @@ Prefab:
       propertyPath: maxTurretAngle
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: tr
+      value: 
+      objectReference: {fileID: 11467132}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
   m_RootGameObject: {fileID: 143770}

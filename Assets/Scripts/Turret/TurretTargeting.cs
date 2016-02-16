@@ -54,7 +54,10 @@ public class TurretTargeting : MonoBehaviour
 		{
 			foreach (Collider col in turret.sm.radar.sr.triggerList)
 			{
-				targets.Add(col.gameObject);
+				if (col != null)
+				{
+					targets.Add(col.gameObject);
+				}
 			}
 		}
 	}
@@ -64,6 +67,7 @@ public class TurretTargeting : MonoBehaviour
 		if (targets.Count == 0)
 		{
 			turret.target = null;
+			return;
 		}
 		float minDistance = float.MaxValue;
 		GameObject tmp = null;
@@ -75,6 +79,11 @@ public class TurretTargeting : MonoBehaviour
 				minDistance = distance;
 				tmp = col;
 			}
+		}
+		if (tmp == null)
+		{
+			ComputeClosestTarget();
+			return;
 		}
 		turret.target = tmp.transform.parent.gameObject;
 	}

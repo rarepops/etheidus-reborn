@@ -107,8 +107,8 @@ GameObject:
   serializedVersion: 4
   m_Component:
   - 4: {fileID: 494956}
-  - 114: {fileID: 11450456}
   - 114: {fileID: 11416926}
+  - 114: {fileID: 11467132}
   m_Layer: 0
   m_Name: TurretTestB
   m_TagString: Untagged
@@ -588,7 +588,7 @@ MonoBehaviour:
   range: 0
   advancedTargeting: 0
   debugDraw: 1
-  tr: {fileID: 11450456}
+  tr: {fileID: 0}
   tt: {fileID: 11450040}
   bm: {fileID: 11424380}
 --- !u!114 &11424380
@@ -617,18 +617,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   turret: {fileID: 0}
   targets: []
---- !u!114 &11450456
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 143770}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d811cb3c0047e3429ee0169621a3fa7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  turret: {fileID: 0}
 --- !u!114 &11452724
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -638,6 +626,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e64dcc2c03483494983884867c65cdf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  turret: {fileID: 0}
+--- !u!114 &11467132
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 143770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36063a6a16b70c4a8e5d0073bee4ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   turret: {fileID: 0}
@@ -684,6 +684,10 @@ Prefab:
     - target: {fileID: 0}
       propertyPath: baseEnergyRequired
       value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: maxTurretAngle
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}

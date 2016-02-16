@@ -160,8 +160,8 @@ GameObject:
   serializedVersion: 4
   m_Component:
   - 4: {fileID: 474090}
-  - 114: {fileID: 11472312}
   - 114: {fileID: 11489576}
+  - 114: {fileID: 11466140}
   m_Layer: 0
   m_Name: TurretTestA
   m_TagString: Untagged
@@ -735,6 +735,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   turret: {fileID: 0}
+  targets: []
 --- !u!114 &11456882
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -748,7 +749,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rr: {fileID: 0}
   turret: {fileID: 0}
---- !u!114 &11472312
+--- !u!114 &11466140
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
@@ -756,7 +757,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 169326}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d811cb3c0047e3429ee0169621a3fa7, type: 3}
+  m_Script: {fileID: 11500000, guid: e36063a6a16b70c4a8e5d0073bee4ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   turret: {fileID: 0}
@@ -785,6 +786,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   target: {fileID: 0}
+  sm: {fileID: 0}
   projectile: {fileID: 105488, guid: 8f9c1932e002387458a8053500877964, type: 2}
   gun: {fileID: 161986}
   fire: 0
@@ -792,17 +794,18 @@ MonoBehaviour:
   fireRate: 95
   fireRateErrorPercent: 10
   bulletCount: 1
+  baseEnergyRequired: 0
+  calculatedEnergyRequired: 0
   degreesPerSecond: 45
   gunDegreesPerSecond: 45
   maxGunAngle: 50
+  maxTurretAngle: 0
   spreadAngle: 8
   baseRange: 0
-  baseSpeed: 0
   range: 0
-  speed: 0
   advancedTargeting: 1
   debugDraw: 0
-  tr: {fileID: 11472312}
+  tr: {fileID: 0}
   tt: {fileID: 11433480}
   bm: {fileID: 11412586}
 --- !u!1001 &100100000
@@ -823,6 +826,10 @@ Prefab:
     - target: {fileID: 0}
       propertyPath: m_LocalPosition.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: maxTurretAngle
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}

@@ -3,7 +3,7 @@ using System.Collections;
 
 public abstract class SubSystem : MonoBehaviour
 {
-	public ShipSystemsManager ssm;
+	public SystemsManager sm;
 	[Range(-1, 100)]
 	public float health = 100;
 	protected SubSystemStates states;

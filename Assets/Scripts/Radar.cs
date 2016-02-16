@@ -15,7 +15,22 @@ public class Radar : SubSystem
 
 	void Awake ()
 	{
+		sr = transform.GetChild(0).GetComponent<Scanner>();
+		sr.sphereCollider.radius = shortRange;
+		sr.gameObject.layer = 8;
+		sr.sphereCollider.isTrigger = true;
+
+		lr = transform.GetChild(1).GetComponent<Scanner>();
+		lr.sphereCollider.radius = longRange;
+		lr.gameObject.layer = 8;
+		lr.sphereCollider.isTrigger = true;
+
 		scanCycle = ScanCycle();
+	}
+
+	void Start ()
+	{
+		sm.radar = this;
 	}
 
 	IEnumerator ScanCycle ()

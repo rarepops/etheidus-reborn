@@ -42,11 +42,19 @@ public class BarrelManager : MonoBehaviour
 			{
 				if (turret.fireAllBarrels)
 				{
-					FireAllBarrels();
+					if (turret.sm.pp.HasCapacity(turret.calculatedEnergyRequired))
+					{
+						turret.sm.pp.RemoveUnits(turret.calculatedEnergyRequired);
+						FireAllBarrels();
+					}
 				}
 				else
 				{
+					if (turret.sm.pp.HasCapacity(turret.calculatedEnergyRequired))
+					{
+						turret.sm.pp.RemoveUnits(turret.calculatedEnergyRequired / barrelCount);
 					StartCoroutine(GetNextBarrel().FireVolley(turret.bulletCount));
+					}
 				}
 			}
 			float computeFireRate = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
@@ -66,6 +74,8 @@ public class BarrelManager : MonoBehaviour
 			{
 				yield return new WaitForSeconds(computeFireRate);
 			}
+			turret.tt.FetchTargets();
+			turret.tt.ComputeClosestTarget();
 		}
 	}
 

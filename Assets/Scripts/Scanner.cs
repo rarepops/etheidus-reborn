@@ -5,7 +5,20 @@ public class Scanner : MonoBehaviour
 {
 	public SphereCollider sphereCollider;
 	public List<Collider> triggerList = new List<Collider>();
-	
+
+	void Awake ()
+	{
+		if (sphereCollider == null)
+		{
+			SphereCollider sc = GetComponent<SphereCollider>();
+			if (sc == null)
+			{
+				sc = gameObject.AddComponent<SphereCollider>();
+			}
+			sphereCollider = sc;
+		}
+	}
+
 	void OnTriggerEnter (Collider col)
 	{
 		if (!triggerList.Contains(col))

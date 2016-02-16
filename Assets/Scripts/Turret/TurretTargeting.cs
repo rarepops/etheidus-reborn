@@ -1,9 +1,10 @@
 using UnityEngine;
-using System.Collections;
+using System.Collections.Generic;
 
 public class TurretTargeting : MonoBehaviour
 {
 	public Turret turret;
+	public List<GameObject> targets = new List<GameObject>();
 
 
 	void Start ()
@@ -44,5 +45,37 @@ public class TurretTargeting : MonoBehaviour
 				Debug.DrawRay(transform.position, transform.forward * turret.range, Color.red);
 			}
 		}
+	}
+
+	public void FetchTargets ()
+	{
+		targets.Clear();
+		if (turret.sm.radar != null)
+		{
+			foreach (Collider col in turret.sm.radar.sr.triggerList)
+			{
+				targets.Add(col.gameObject);
+			}
+		}
+	}
+
+	public void ComputeClosestTarget ()
+	{
+		if (targets.Count == 0)
+		{
+			turret.target = null;
+		}
+		float minDistance = float.MaxValue;
+		GameObject tmp = null;
+		foreach (GameObject col in targets)
+		{
+			float distance = Vector3.Distance(col.transform.position, transform.position);
+			if (distance < minDistance)
+			{
+				minDistance = distance;
+				tmp = col;
+			}
+		}
+		turret.target = tmp.transform.parent.gameObject;
 	}
 }

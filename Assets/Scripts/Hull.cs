@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class Hull : SubSystem
 {
@@ -10,7 +11,12 @@ public class Hull : SubSystem
 	
 	public float unitsPerSecond;
 	private IEnumerator update;
-	
+
+	void Update ()
+	{
+
+	}
+
 	void OnEnable ()
 	{
 		StartAddUnitCycle();
@@ -25,7 +31,7 @@ public class Hull : SubSystem
 	{
 		if (currentCapacity < maxCapacity)
 		{
-			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
+			float unitsPerCycle = unitsPerSecond / sm.cyclesPerSecond;
 			AddUnits(unitsPerCycle);
 		}
 		SetUpdating(true);

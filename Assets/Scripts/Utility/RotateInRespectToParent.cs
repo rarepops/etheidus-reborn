@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class RotateAroundParent : MonoBehaviour
+public class RotateInRespectToParent : MonoBehaviour
 {
 	public bool rotateR = false;
 	public float rpmR = 60;

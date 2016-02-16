@@ -1,25 +1,34 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class ShieldGenerator : SubSystem
 {
 	public float maxCapacity;
 	[SerializeField()]
 	private float currentCapacity;
+	[SerializeField()]
+	private float currentMaxCapacity;
 
 	public float restartTimer;
 	public float unitsPerSecond;
 	public float powerDrain;
 	private IEnumerator restartTimed;
+	private float extraDisableTime;
 
 	void Start ()
 	{
 		restartTimed = RestartAfterSeconds();
 		currentCapacity = 0;
+		currentMaxCapacity = maxCapacity;
 	}
 
 	void Update ()
 	{
+		if (!IsDisabled() && extraDisableTime != 0)
+		{
+			StartCoroutine(DisableSeconds(extraDisableTime));
+		}
 		if (currentCapacity < 0)
 		{
 			currentCapacity = 0;
@@ -51,15 +60,12 @@ public class ShieldGenerator : SubSystem
 		{
 			return;
 		}
-		if (currentCapacity < maxCapacity)
+		float unitsPerCycle = unitsPerSecond / sm.cyclesPerSecond;
+		if (IsRechargeDisabled())
 		{
-			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
-			if (IsRechargeDisabled())
-			{
-				unitsPerCycle = 0;
-			}
-			AddUnits(unitsPerCycle);
+			unitsPerCycle = 0;
 		}
+		AddUnits(unitsPerCycle);
 		SetUpdating(true);
 	}
 
@@ -83,6 +89,7 @@ public class ShieldGenerator : SubSystem
 
 	IEnumerator DisableSeconds (float timeDisable)
 	{
+		extraDisableTime = 0;
 		SetDisabled(true);
 		StopAddUnitCycle();
 		float savedCapacity = currentCapacity;
@@ -96,9 +103,9 @@ public class ShieldGenerator : SubSystem
 	public void AddUnits (float units)
 	{
 		currentCapacity += units;
-		if (currentCapacity > maxCapacity)
+		if (currentCapacity > currentMaxCapacity)
 		{
-			currentCapacity = maxCapacity;
+			currentCapacity = currentMaxCapacity;
 		}
 	}
 
@@ -155,7 +162,7 @@ public class ShieldGenerator : SubSystem
 	public void AddBattery ()
 	{
 		float power = 200f;
-		if (currentCapacity < maxCapacity && !IsDisabled())
+		if (currentCapacity < currentMaxCapacity && !IsDisabled())
 		{
 			if (IsRestarting())
 			{
@@ -171,7 +178,7 @@ public class ShieldGenerator : SubSystem
 	{
 		if (IsDisabled())
 		{
-			//return false;
+			extraDisableTime += 4;
 		}
 		else
 		{

@@ -3,7 +3,7 @@ public enum ItemType
 	Bio,
 	Energy,
 	Food,
-	Minerals,
+	Ore,
 	Natural,
 	Tech
 }

@@ -1,10 +1,10 @@
 using UnityEngine;
-using System.Collections;
+using System.Collections.Generic;
 
 public class Turret : MonoBehaviour
 {
 	public GameObject target;
-
+	public SystemsManager sm;
 	[Space(10)]
 	public GameObject projectile;
 	public GameObject gun;
@@ -12,17 +12,21 @@ public class Turret : MonoBehaviour
 	[Space(10)]
 	public bool fire;
 	public bool fireAllBarrels;
-	[Range(15f,3000f)]
+	[Range(15f, 3000f)]
 	public float fireRate;
-	[Range(0,50)]
+	[Range(0, 50)]
 	public float fireRateErrorPercent;
 	[Range(1, 24)]
 	public int bulletCount;
+	public float baseEnergyRequired;
+	public float calculatedEnergyRequired;
 
 	[Space(10)]
 	public float degreesPerSecond;
 	public float gunDegreesPerSecond;
 	public float maxGunAngle;
+	[Range(1, 180)]
+	public float maxTurretAngle;
 
 	[Space(10)]
 	[Range(1, 179)]
@@ -35,15 +39,25 @@ public class Turret : MonoBehaviour
 	[Space(10)]
 	public TurretRotation tr;
 	public TurretTargeting tt;
-	public BarrelManager bm;	
+	public BarrelManager bm;
+
 
 	void Awake ()
 	{
-		InvokeRepeating("UpdateBaseProjectileValues", 0, 2);
-
+		calculatedEnergyRequired = baseEnergyRequired;
 		tr.turret = this;
 		tt.turret = this;
 		bm.turret = this;
+	}
+
+	void OnEnable ()
+	{
+		InvokeRepeating("UpdateBaseProjectileValues", 0, 2);
+	}
+
+	void OnDisable ()
+	{
+		CancelInvoke("UpdateBaseProjectileValues");
 	}
 
 	void UpdateBaseProjectileValues ()
@@ -53,10 +67,5 @@ public class Turret : MonoBehaviour
 		DestroyImmediate(tmpO);
 
 		range = baseRange;
-	}
-
-	void Update ()
-	{
-		
 	}
 }

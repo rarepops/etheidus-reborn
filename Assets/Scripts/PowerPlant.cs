@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.UI;
 
 public class PowerPlant : SubSystem
 {
@@ -42,7 +43,7 @@ public class PowerPlant : SubSystem
 		}
 		if (currentCapacity < maxCapacity)
 		{
-			float unitsPerCycle = unitsPerSecond / ssm.cyclesPerSecond;
+			float unitsPerCycle = unitsPerSecond / sm.cyclesPerSecond;
 			if (IsRechargeDisabled())
 			{
 				unitsPerCycle = 0;

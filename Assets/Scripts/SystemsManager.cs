@@ -1,12 +1,13 @@
 using UnityEngine;
 using System.Collections;
 
-public class ShipSystemsManager : MonoBehaviour
+public class SystemsManager : MonoBehaviour
 {
 	public PowerPlant pp;
 	public ShieldGenerator sg;
 	public Hull hull;
 	public Radar radar;
+	public HardpointManager hm;
 	[Range(1, 30)]
 	public int cyclesPerSecond;
 
@@ -16,9 +17,10 @@ public class ShipSystemsManager : MonoBehaviour
 	void Awake ()
 	{
 		updateCycle = UpdateCycle();
-		pp.ssm = this;
-		sg.ssm = this;
-		hull.ssm = this;
+		pp.sm = this;
+		sg.sm = this;
+		hull.sm = this;
+		hm.sm = this;
 	}
 
 	IEnumerator UpdateCycle ()

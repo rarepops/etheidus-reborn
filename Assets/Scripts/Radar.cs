@@ -19,11 +19,13 @@ public class Radar : SubSystem
 		sr.sphereCollider.radius = shortRange;
 		sr.gameObject.layer = 8;
 		sr.sphereCollider.isTrigger = true;
+		sr.radar = this;
 
 		lr = transform.GetChild(1).GetComponent<Scanner>();
 		lr.sphereCollider.radius = longRange;
 		lr.gameObject.layer = 8;
 		lr.sphereCollider.isTrigger = true;
+		lr.radar = this;
 
 		scanCycle = ScanCycle();
 	}

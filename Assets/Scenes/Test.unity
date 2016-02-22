@@ -317,11 +317,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sm: {fileID: 0}
-  equipmentPrefab: {fileID: 143770, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
+  equipmentPrefab: {fileID: 161532, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
   isOccupied: 0
   type: 0
   orderNumber: 0
-  maxTurretAngle: 45
+  maxTurretAngle: 180
   weaponType: 0
 --- !u!1 &95411393
 GameObject:
@@ -2153,12 +2153,12 @@ Transform:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 261791062}
-  m_LocalRotation: {x: 0.13726123, y: 0.2690437, z: -0.03877056, w: 0.9525081}
-  m_LocalPosition: {x: -9.19, y: 6.62, z: -9.69}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.49, z: -7.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1691780600}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1452808827}
   m_RootOrder: 3
 --- !u!114 &261791064
 MonoBehaviour:
@@ -2171,7 +2171,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd4701246229fa41a12115652e15cab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 1522305493}
+  target: {fileID: 0}
 --- !u!81 &261791065
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2351,7 +2351,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 3
 --- !u!1 &386201951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2776,11 +2776,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sm: {fileID: 0}
-  equipmentPrefab: {fileID: 143770, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
+  equipmentPrefab: {fileID: 161532, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
   isOccupied: 0
   type: 0
   orderNumber: 1
-  maxTurretAngle: 45
+  maxTurretAngle: 180
   weaponType: 0
 --- !u!1 &591447954
 GameObject:
@@ -3222,6 +3222,50 @@ MeshFilter:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 820208972}
   m_Mesh: {fileID: 4300068, guid: 3a6f44ead75ac8b44ac40e289141a23c, type: 3}
+--- !u!1 &840500399
+GameObject:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  serializedVersion: 4
+  m_Component:
+  - 4: {fileID: 840500401}
+  - 114: {fileID: 840500400}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &840500400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 840500399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c69a1c58a2ca34da75d4a62f5adc9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  factionsNumber: 0
+  factionNames: []
+  factionDescriptions: []
+  factionAllies: []
+  factionEnemies: []
+--- !u!4 &840500401
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 840500399}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 7.9302096, y: 3.6790304, z: 11.717347}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 4
 --- !u!1 &902894885
 GameObject:
   m_ObjectHideFlags: 0
@@ -3423,8 +3467,9 @@ GameObject:
   m_Component:
   - 4: {fileID: 1013851064}
   - 135: {fileID: 1013851065}
+  - 114: {fileID: 1013851066}
   m_Layer: 9
-  m_Name: GameObject
+  m_Name: Signature
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3449,11 +3494,26 @@ SphereCollider:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1013851063}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1013851066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1013851063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2095b4cca28f1548ba68f0646a209eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  factionNumberInit: 3
+  st: 2
+  factionName: 
+  isPlayer: 0
 --- !u!1 &1015141715
 GameObject:
   m_ObjectHideFlags: 0
@@ -3953,11 +4013,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sm: {fileID: 0}
-  equipmentPrefab: {fileID: 143770, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
+  equipmentPrefab: {fileID: 161532, guid: dc0eaa20de7c4e143852e982dcb15ea8, type: 2}
   isOccupied: 0
   type: 0
   orderNumber: 0
-  maxTurretAngle: 45
+  maxTurretAngle: 180
   weaponType: 0
 --- !u!1 &1311321103
 GameObject:
@@ -4154,6 +4214,7 @@ GameObject:
   - 114: {fileID: 1452808830}
   - 114: {fileID: 1452808829}
   - 114: {fileID: 1452808825}
+  - 114: {fileID: 1452808826}
   m_Layer: 0
   m_Name: PlayerShip
   m_TagString: Untagged
@@ -4193,6 +4254,25 @@ MonoBehaviour:
   currentCapacity: 0
   restartTimer: 0
   unitsPerSecond: 1000
+--- !u!114 &1452808826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1452808823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8a7900b78943c24ab70ca552391b8ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sm: {fileID: 0}
+  health: 100
+  currentForce: 0
+  maxSpeed: 20
+  minSpeed: -5
+  accelerationSpeed: 0.05
+  afterburnerSpeed: 1
+  speed: 100
 --- !u!4 &1452808827
 Transform:
   m_ObjectHideFlags: 0
@@ -4206,6 +4286,8 @@ Transform:
   - {fileID: 1720145000}
   - {fileID: 132568660}
   - {fileID: 1776781018}
+  - {fileID: 261791063}
+  - {fileID: 1930626231}
   m_Father: {fileID: 0}
   m_RootOrder: 0
 --- !u!114 &1452808828
@@ -4243,6 +4325,7 @@ MonoBehaviour:
   hull: {fileID: 1452808830}
   radar: {fileID: 0}
   hm: {fileID: 1776781019}
+  signature: {fileID: 1930626233}
   cyclesPerSecond: 4
 --- !u!114 &1452808830
 MonoBehaviour:
@@ -4396,7 +4479,7 @@ Transform:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1522305489}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.45, z: 5.28}
+  m_LocalPosition: {x: 0, y: 2.57, z: 5.28}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children:
   - {fileID: 1013851064}
@@ -5346,6 +5429,62 @@ MeshFilter:
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 1889125126}
   m_Mesh: {fileID: 4300002, guid: 3a6f44ead75ac8b44ac40e289141a23c, type: 3}
+--- !u!1 &1930626230
+GameObject:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  serializedVersion: 4
+  m_Component:
+  - 4: {fileID: 1930626231}
+  - 135: {fileID: 1930626232}
+  - 114: {fileID: 1930626233}
+  m_Layer: 9
+  m_Name: Signature
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1930626231
+Transform:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1930626230}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1452808827}
+  m_RootOrder: 4
+--- !u!135 &1930626232
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1930626230}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1930626233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1930626230}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2095b4cca28f1548ba68f0646a209eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  factionNumberInit: 9
+  st: 2
+  factionName: 
+  isPlayer: 1
 --- !u!1 &1969818904
 GameObject:
   m_ObjectHideFlags: 0

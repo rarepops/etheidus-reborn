@@ -12,7 +12,7 @@ public class RandomRays : MonoBehaviour
 		GetComponent<Light>().spotAngle = turret.spreadAngle;
 		if (turret.debugDraw)
 		{
-			for (int i = 0; i < 100; i++)
+			for (int i = 0; i < 200; i++)
 			{
 				Vector3 target;
 				if (turret.advancedTargeting)

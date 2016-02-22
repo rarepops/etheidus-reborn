@@ -1,4 +1,4 @@
-public enum SigantureType
+public enum SignatureType
 {
 	Important = 1,
 	Ships = 2,

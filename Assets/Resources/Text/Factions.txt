@@ -1,0 +1,145 @@
+29
+Friendly
+Faction that is friendly to everyone.
+All
+None
+
+Neutral
+Faction that is neutral to everyone.
+None
+None
+
+Hostile
+Faction that is hostile to everyone.
+None
+All
+
+United Earth Navy
+UEN
+United Earth Conglomerate Corporations, UESF
+The Coalition, Pirates, Aliens, Xenos, Outcasts, The Order
+
+United Earth Security Force
+UESF
+United Earth Conglomerate Corporations, UEN
+The Coalition, Pirates, Aliens, Xenos, Outcasts, The Order
+
+Terracorp Industries
+Terracorp
+United Earth Conglomerate Corporations, UEN, UESF
+The Coalition, Pirates, Aliens, Xenos
+
+Milton Mining Corporation
+MMC
+United Earth Conglomerate Corporations, UEN, UESF
+The Coalition, Pirates, Aliens, Xenos, IMG
+
+Gunnison Munitions
+GM
+United Earth Conglomerate Corporations, UEN, UESF
+The Coalition, Pirates, Aliens, Xenos, Outcasts
+
+Interspace Commerce
+IC
+United Earth Conglomerate Corporations, UEN, UESF
+The Coalition, Pirates, Aliens, Xenos, Outcasts
+
+Kinsley Foods, Inc.
+KF, Inc.
+United Earth Conglomerate Corporations, UEN, UESF
+The Coalition, Pirates, Aliens, Xenos, Outcasts
+
+Coalition Armed Forces
+CAF
+The Coalition Associations, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Coalition Military Guard
+CMG
+The Coalition Associations, CAF
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Silixon Technologies
+ST
+The Coalition Associations, CAF, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Deep Space Mining
+DSM
+The Coalition Associations, CAF, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Behyr Armories
+BA
+The Coalition Associations, CAF, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Gateway Exports
+GE
+The Coalition Associations, CAF, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos, US
+
+Ralco Farmers Union
+RFM
+The Coalition Associations, CAF, CMG
+United Earth Conglomerate, Pirates, Aliens, Xenos
+
+Bounty Hunters Guild
+BHG
+None
+Pirates, Aliens, Xenos, The Order
+
+Freelancers
+Freelancers
+None
+Pirates, Aliens, Xenos
+
+The Order
+The Order
+None
+UEN, UESF, CAF, CMG, Pirates, Aliens, Xenos
+
+Universal Shipping
+US
+None
+Pirates, Aliens, Xenos, GE
+
+Independent Miners Guild
+IMG
+None
+Pirates, Aliens, Xenos, MMC
+
+Unknown
+Unknown
+Unknown
+Unknown
+
+Hellfire Legion
+HL
+Pirates
+The Coalition, United Earth Conglomerate, Aliens, Xenos, The Order, US, BHG, IMG
+
+Rogues
+Rogues - description
+Pirates
+The Coalition, United Earth Conglomerate, Aliens, Xenos, The Order, US, BHG, IMG
+
+Corsairs
+Corsairs - description
+Pirates
+The Coalition, United Earth Conglomerate, Aliens, Xenos, The Order, US, BHG, IMG
+
+Xenos
+Xenos - description
+None
+Everyone else
+
+K'vosh Empire
+K'vosh Empire - description
+None
+Everyone else
+
+Crath'gtan
+Crath'gtan - description
+None
+Everyone else

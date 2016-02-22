@@ -6,10 +6,9 @@ public class TurretRotation : MonoBehaviour
 	public Turret turret;
 
 	private Quaternion qTurret;
-	private Quaternion qTurretStart;
 	private Quaternion qGun;
 	private Quaternion qGunStart;
-		
+
 	private Vector3 planePoint;
 	private float startingGunAngle;
 
@@ -25,7 +24,6 @@ public class TurretRotation : MonoBehaviour
 			startingGunAngle = tmpAngle;
 		}
 		qGunStart = turret.gun.transform.localRotation;
-		qTurretStart = transform.rotation;
 	}
 
 	void Update ()
@@ -35,7 +33,7 @@ public class TurretRotation : MonoBehaviour
 			float uodT = Vector3.Dot(transform.parent.up, turret.target.transform.position - transform.position); //up or down in respect to the turret
 			float uodG = Vector3.Dot(transform.parent.up, turret.target.transform.position - turret.gun.transform.position); //up or down in respect to the gun
 			float lor = Vector3.Dot(transform.parent.right, turret.target.transform.position - transform.position); //left or right in respect to the turret's right vector
-			//float fob = Vector3.Dot(transform.parent.forward, turret.target.transform.position - transform.position); //front or back in respect to the turret's front vector
+																													//float fob = Vector3.Dot(transform.parent.forward, turret.target.transform.position - transform.position); //front or back in respect to the turret's front vector
 
 			planePoint = turret.target.transform.position - transform.up * uodT;
 
@@ -57,13 +55,12 @@ public class TurretRotation : MonoBehaviour
 				{
 					qClampBase = Quaternion.AngleAxis(-turret.maxTurretAngle, Vector3.up);
 				}
-				Debug.DrawRay(transform.position, transform.parent.up * 5, Color.red);
 				transform.localRotation = Quaternion.RotateTowards(transform.localRotation, qClampBase, turret.degreesPerSecond * Time.deltaTime);
 			}
 
 			Vector3 v3 = new Vector3(0.0f, uodG, (planePoint - transform.position).magnitude);
 			qGun = Quaternion.LookRotation(v3);
-			
+
 			if (Quaternion.Angle(qGunStart, qGun) <= turret.maxGunAngle)
 			{
 				turret.gun.transform.localRotation = Quaternion.RotateTowards(turret.gun.transform.localRotation, qGun, turret.degreesPerSecond * Time.deltaTime);
@@ -80,6 +77,10 @@ public class TurretRotation : MonoBehaviour
 					qClampGun = Quaternion.AngleAxis(turret.maxGunAngle + startingGunAngle, Vector3.right); //min angle (down)
 				}
 				turret.gun.transform.localRotation = Quaternion.RotateTowards(turret.gun.transform.localRotation, qClampGun, turret.degreesPerSecond * Time.deltaTime);
+			}
+			if (turret.debugDraw)
+			{
+				Debug.DrawRay(turret.gun.transform.position, turret.target.transform.position - turret.gun.transform.position, new Color(1,0.5f,0));
 			}
 		}
 		else

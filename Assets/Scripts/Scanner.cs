@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class Scanner : MonoBehaviour
 {
+	public Radar radar;
 	public SphereCollider sphereCollider;
 	public List<Collider> triggerList = new List<Collider>();
 

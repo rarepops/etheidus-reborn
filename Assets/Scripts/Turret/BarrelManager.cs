@@ -56,24 +56,26 @@ public class BarrelManager : MonoBehaviour
 					StartCoroutine(GetNextBarrel().FireVolley(turret.bulletCount));
 					}
 				}
-			}
-			float computeFireRate = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
-			if (turret.fireAllBarrels)
-			{
-				for (int i = 1; i <= barrelCount - 1; i++)
+				
+				float computeFireRate = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
+				if (turret.fireAllBarrels)
 				{
-					float tmpCFR = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
-					if (tmpCFR > computeFireRate)
+					for (int i = 1; i <= barrelCount - 1; i++)
 					{
-						computeFireRate = tmpCFR;
+						float tmpCFR = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
+						if (tmpCFR > computeFireRate)
+						{
+							computeFireRate = tmpCFR;
+						}
 					}
+					yield return new WaitForSeconds(computeFireRate * barrelCount);
 				}
-				yield return new WaitForSeconds(computeFireRate * barrelCount);
+				else
+				{
+					yield return new WaitForSeconds(computeFireRate);
+				}
 			}
-			else
-			{
-				yield return new WaitForSeconds(computeFireRate);
-			}
+			yield return new WaitForEndOfFrame();
 			turret.tt.FetchTargets();
 			turret.tt.ComputeClosestTarget();
 		}

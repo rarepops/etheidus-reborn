@@ -6,9 +6,12 @@ public class TurretTargeting : MonoBehaviour
 	public Turret turret;
 	public List<GameObject> targets = new List<GameObject>();
 
+	private FactionManager FM;
+
 
 	void Start ()
 	{
+		this.FM = FactionManager.FM;
 		turret.fire = false;
 	}
 
@@ -56,7 +59,26 @@ public class TurretTargeting : MonoBehaviour
 			{
 				if (col != null)
 				{
-					targets.Add(col.gameObject);
+					Signature targetSignature = col.gameObject.GetComponent<Signature>();
+					if (targetSignature != null)
+					{
+						if (turret.sm.signature != null)
+						{
+							float fs = 0;
+							if (turret.sm.signature.isPlayer)
+							{
+								fs = FM.GetStanding(targetSignature.factionAI, turret.sm.signature.faction);
+							}
+							else
+							{
+								fs = FM.GetStanding(targetSignature.factionAI, turret.sm.signature.factionAI);
+							}
+							if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
+							{
+								targets.Add(col.gameObject);
+							}
+						}
+					}
 				}
 			}
 		}

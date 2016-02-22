@@ -8,6 +8,7 @@ public class SystemsManager : MonoBehaviour
 	public Hull hull;
 	public Radar radar;
 	public HardpointManager hm;
+	public Signature signature;
 	[Range(1, 30)]
 	public int cyclesPerSecond;
 
@@ -21,6 +22,10 @@ public class SystemsManager : MonoBehaviour
 		sg.sm = this;
 		hull.sm = this;
 		hm.sm = this;
+		if (radar != null)
+		{
+			radar.sm = this;
+		}
 	}
 
 	IEnumerator UpdateCycle ()

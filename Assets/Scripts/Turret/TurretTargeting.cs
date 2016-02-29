@@ -64,15 +64,8 @@ public class TurretTargeting : MonoBehaviour
 					{
 						if (turret.sm.signature != null)
 						{
-							float fs = 0;
-							if (turret.sm.signature.isPlayer)
-							{
-								fs = FM.GetStanding(targetSignature.factionAI, turret.sm.signature.faction);
-							}
-							else
-							{
-								fs = FM.GetStanding(targetSignature.factionAI, turret.sm.signature.factionAI);
-							}
+							float fs = FM.GetStanding(targetSignature.faction, turret.sm.signature.faction);
+
 							if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
 							{
 								targets.Add(col.gameObject);

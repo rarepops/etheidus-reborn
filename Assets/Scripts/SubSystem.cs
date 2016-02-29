@@ -22,7 +22,7 @@ public abstract class SubSystem : MonoBehaviour
 	{
 		return FlagsHelper.IsSet(states, SubSystemStates.Disabled);
 	}
-
+	
 	public bool IsImmune ()
 	{
 		return FlagsHelper.IsSet(states, SubSystemStates.Immune);

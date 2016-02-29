@@ -9,34 +9,36 @@ public class SystemsManager : MonoBehaviour
 	public Radar radar;
 	public HardpointManager hm;
 	public Signature signature;
+	public DamageManager dm;
 	[Range(1, 30)]
 	public int cyclesPerSecond;
 
 	private bool isUpdating;
 	private IEnumerator updateCycle;
 
+
 	void Awake ()
 	{
 		updateCycle = UpdateCycle();
-		pp.sm = this;
-		sg.sm = this;
-		hull.sm = this;
-		hm.sm = this;
+		if (pp != null)
+		{
+			pp.sm = this;
+		}
+		if (sg != null)
+		{
+			sg.sm = this;
+		}
+		if (hull != null)
+		{
+			hull.sm = this;
+		}
+		if (hm != null)
+		{
+			hm.sm = this;
+		}
 		if (radar != null)
 		{
 			radar.sm = this;
-		}
-	}
-
-	IEnumerator UpdateCycle ()
-	{
-		while (true)
-		{
-			pp.AddUnitCycle();
-			sg.AddUnitCycle();
-			hull.AddUnitCycle();
-			isUpdating = true;
-			yield return new WaitForSeconds(1f / cyclesPerSecond);
 		}
 	}
 
@@ -48,6 +50,36 @@ public class SystemsManager : MonoBehaviour
 	void OnDisable ()
 	{
 		StopUpdateCycle();
+	}
+
+	public void TakeDamage (GameObject source, float amount)
+	{
+		if (sg != null)
+		{
+			if (sg.Level() != 0)
+			{
+				dm.AddToDictionary(source, amount);
+				sg.RemoveUnits(amount);
+				return;
+			}
+		}
+		dm.AddToDictionary(source, amount);
+		hull.RemoveUnits(amount);
+	}
+
+	IEnumerator UpdateCycle ()
+	{
+		while (true)
+		{
+			pp.AddUnitCycle();
+			if (sg != null)
+			{
+				sg.AddUnitCycle();
+			}
+			hull.AddUnitCycle();
+			isUpdating = true;
+			yield return new WaitForSeconds(1f / cyclesPerSecond);
+		}
 	}
 
 	void StartUpdateCycle ()

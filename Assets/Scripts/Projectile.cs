@@ -3,6 +3,8 @@ using System.Collections;
 
 public class Projectile : MonoBehaviour
 {
+	public float damage;
+	public float calculatedDamage;
 	public float range;
 	public float force;
 	public float lifetime;
@@ -10,12 +12,14 @@ public class Projectile : MonoBehaviour
 	public float homingDelay;
 	public bool isHoming;
 
+	private GameObject parent;
 	private bool homing;
 	private Rigidbody rb;
 
 	void Awake ()
 	{
 		rb = GetComponent<Rigidbody>();
+		calculatedDamage = damage;
 	}
 
 	void Start ()
@@ -40,6 +44,11 @@ public class Projectile : MonoBehaviour
 	{
 		if (col.tag != "Projectile")
 		{
+			SystemsManager tmpSM = col.transform.root.GetComponent<SystemsManager>();
+			if (tmpSM != null)
+			{
+				tmpSM.TakeDamage(parent,calculatedDamage);
+			}
 			Destroy();
 		}
 	}
@@ -53,8 +62,9 @@ public class Projectile : MonoBehaviour
 		Destroy(gameObject, 25);
 	}
 
-	public void SetAfterFire (float range,Transform target,Vector3 lookAt)
+	public void SetAfterFire (float range,Transform target,Vector3 lookAt,GameObject parent)
 	{
+		this.parent = parent;
 		this.range = range;
 		this.target = target;
 		transform.LookAt(lookAt);

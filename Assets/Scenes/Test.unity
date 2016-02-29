@@ -3510,7 +3510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2095b4cca28f1548ba68f0646a209eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  factionNumberInit: 3
+  factionNumberInit: 2
   st: 2
   factionName: 
   isPlayer: 0
@@ -4326,6 +4326,7 @@ MonoBehaviour:
   radar: {fileID: 0}
   hm: {fileID: 1776781019}
   signature: {fileID: 1930626233}
+  dm: {fileID: 0}
   cyclesPerSecond: 4
 --- !u!114 &1452808830
 MonoBehaviour:
@@ -4420,6 +4421,10 @@ GameObject:
   - 65: {fileID: 1522305491}
   - 23: {fileID: 1522305490}
   - 54: {fileID: 1522305494}
+  - 114: {fileID: 1522305497}
+  - 114: {fileID: 1522305496}
+  - 114: {fileID: 1522305495}
+  - 114: {fileID: 1522305498}
   m_Layer: 0
   m_Name: Target
   m_TagString: Untagged
@@ -4500,6 +4505,72 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &1522305495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1522305489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6534c4559afad442b96b1447d448b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sm: {fileID: 1522305497}
+  health: 100
+  maxCapacity: 0
+  armor: 0
+  currentCapacity: 0
+  unitsPerSecond: 0
+--- !u!114 &1522305496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1522305489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf348deb199d43b438d3afba0407726f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cyclesPerSecond: 2
+  vector: []
+--- !u!114 &1522305497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1522305489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb397f71855bed749aaeeb99c4fb64d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pp: {fileID: 1522305498}
+  sg: {fileID: 0}
+  hull: {fileID: 1522305495}
+  radar: {fileID: 0}
+  hm: {fileID: 0}
+  signature: {fileID: 0}
+  dm: {fileID: 1522305496}
+  cyclesPerSecond: 1
+--- !u!114 &1522305498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_GameObject: {fileID: 1522305489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 335fadca696eb504dadb97c8930fd7ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sm: {fileID: 0}
+  health: 100
+  maxCapacity: 0
+  currentCapacity: 0
+  restartTimer: 0
+  unitsPerSecond: 0
 --- !u!1 &1591786473
 GameObject:
   m_ObjectHideFlags: 0
@@ -5481,7 +5552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2095b4cca28f1548ba68f0646a209eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  factionNumberInit: 9
+  factionNumberInit: 3
   st: 2
   factionName: 
   isPlayer: 1

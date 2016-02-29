@@ -201,6 +201,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 743335de014022e429fab7c52f6405fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damage: 50
+  calculatedDamage: 0
   range: 7.5
   force: 7.5
   lifetime: 2
@@ -317,6 +319,10 @@ Prefab:
     - target: {fileID: 0}
       propertyPath: lifetime
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 0}
+      propertyPath: damage
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}

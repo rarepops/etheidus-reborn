@@ -13,7 +13,7 @@ public class FactionManager : MonoBehaviour
 	public List<string> factionDescriptions = new List<string>();
 	public List<string> factionAllies = new List<string>();
 	public List<string> factionEnemies = new List<string>();
-	public List<Faction> factionStandings = new List<Faction>();
+	public float[][] factionStandings;
 
 
 	void Awake ()
@@ -31,32 +31,26 @@ public class FactionManager : MonoBehaviour
 		Load();
 	}
 
-	public float GetStanding (FactionAI fa1, FactionAI fa2)
+	public float GetStanding (Faction fa1, Faction fa2)
 	{
-		return factionStandings[fa1.factionNumber].standing[fa2.factionNumber];
+		return fa1.standing[fa2.mainFaction];
 	}
 
-	public float GetStanding (FactionAI fa1, Faction fa2)
+	public void CopyStanding (ref Faction fa, int factionNumber)
 	{
-		return fa2.standing[fa1.factionNumber];
-	}
-
-	public void SetStanding (ref FactionAI fa,int factionNumber)
-	{
-		fa.factionNumber = factionNumber;
 		fa.standing = new float[factionsNumber];
 		for (int i = 0; i < factionsNumber; i++)
 		{
-			fa.standing[i] = factionStandings[factionNumber].standing[i];
+			fa.standing[i] = factionStandings[factionNumber][i];
 		}
 	}
 
-	public void SetStanding (ref Faction fa, int factionNumber)
+	public void CopyStanding (ref float[] standing, int factionNumber)
 	{
-		fa.standing = new float[factionsNumber];
+		standing = new float[factionsNumber];
 		for (int i = 0; i < factionsNumber; i++)
 		{
-			fa.standing[i] = factionStandings[factionNumber].standing[i];
+			standing[i] = factionStandings[factionNumber][i];
 		}
 	}
 
@@ -82,21 +76,21 @@ public class FactionManager : MonoBehaviour
 
 		factionNames.Clear();
 		factionDescriptions.Clear();
-		factionStandings.Clear();
 
 		TextAsset file1 = (TextAsset) Resources.Load("Text/Factions");
 		StringReader theReader1 = null;
 		TextAsset file2 = (TextAsset) Resources.Load("Text/Factions Matrix");
 		StringReader theReader2 = null;
-		if (file1 != null && file2 !=null)
+		if (file1 != null && file2 != null)
 		{
 			theReader1 = new StringReader(file1.text);
 			theReader2 = new StringReader(file2.text);
 			factionsNumber = int.Parse(theReader1.ReadLine());
+			factionStandings = new float[factionsNumber][];
 			do
 			{
 				line1 = theReader1.ReadLine();
-				if (mode!=4)
+				if (mode != 4)
 				{
 					switch (mode)
 					{
@@ -125,11 +119,10 @@ public class FactionManager : MonoBehaviour
 					string[] entries = line2.Split(' ');
 					if (entries.Length > 0)
 					{
-						factionStandings.Add(new Faction());
-						factionStandings[n].standing = new float[factionsNumber];
+						factionStandings[n] = new float[factionsNumber];
 						for (int i = 0; i < factionsNumber; i++)
 						{
-							factionStandings[n].standing[i] = float.Parse(entries[i]);
+							factionStandings[n][i] = float.Parse(entries[i]);
 						}
 						++n;
 					}
@@ -137,7 +130,6 @@ public class FactionManager : MonoBehaviour
 			} while (n < factionsNumber);
 			theReader1.Close();
 			theReader2.Close();
-
 		}
 		else
 		{

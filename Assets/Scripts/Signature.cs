@@ -11,6 +11,11 @@ public class Signature : MonoBehaviour
 
 	void Start ()
 	{
+		Initialize();
+	}
+
+	public void Initialize ()
+	{
 		faction.mainFaction = factionNumberInit;
 		faction.Initialize();
 		factionName = faction.GetName();

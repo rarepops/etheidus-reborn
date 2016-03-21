@@ -5,7 +5,13 @@ public class Projectile : MonoBehaviour
 {
 	public float damage;
 	public float calculatedDamage;
-	public float range;
+	public float range
+	{
+		get
+		{
+			return force * lifetime;
+		}
+	}
 	public float force;
 	public float lifetime;
 	public Transform target;
@@ -62,10 +68,10 @@ public class Projectile : MonoBehaviour
 		Destroy(gameObject, 25);
 	}
 
-	public void SetAfterFire (float range,Transform target,Vector3 lookAt,GameObject parent)
+	public void SetAfterFire (float force,Transform target,Vector3 lookAt,GameObject parent)
 	{
 		this.parent = parent;
-		this.range = range;
+		this.force = force;
 		this.target = target;
 		transform.LookAt(lookAt);
 		Invoke("Destroy", lifetime);

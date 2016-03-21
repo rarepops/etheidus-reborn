@@ -60,16 +60,13 @@ public class TurretTargeting : MonoBehaviour
 				if (col != null)
 				{
 					Signature targetSignature = col.gameObject.GetComponent<Signature>();
-					if (targetSignature != null)
+					if (targetSignature != null && turret.sm.signature != null)
 					{
-						if (turret.sm.signature != null)
-						{
-							float fs = FM.GetStanding(targetSignature.faction, turret.sm.signature.faction);
+						float fs = FM.GetStanding(targetSignature.faction, turret.sm.signature.faction);
 
-							if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
-							{
-								targets.Add(col.gameObject);
-							}
+						if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
+						{
+							targets.Add(col.gameObject);
 						}
 					}
 				}
@@ -97,7 +94,7 @@ public class TurretTargeting : MonoBehaviour
 		}
 		if (tmp == null)
 		{
-			ComputeClosestTarget();
+			//ComputeClosestTarget();
 			return;
 		}
 		turret.target = tmp.transform.parent.gameObject;

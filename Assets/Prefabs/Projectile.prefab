@@ -203,9 +203,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 50
   calculatedDamage: 0
-  range: 7.5
-  force: 7.5
-  lifetime: 2
+  force: 10
+  lifetime: 3
   target: {fileID: 0}
   homingDelay: 0.04
   isHoming: 1

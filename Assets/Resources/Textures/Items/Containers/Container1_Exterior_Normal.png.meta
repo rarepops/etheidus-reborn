@@ -1,6 +1,6 @@
 fileFormatVersion: 2
 guid: b2f71f1d6758ab64f8cfbd96a2df5253
-timeCreated: 1457981975
+timeCreated: 1458576013
 licenseType: Free
 TextureImporter:
   fileIDToRecycleName: {}
@@ -29,8 +29,8 @@ TextureImporter:
   textureFormat: -1
   maxTextureSize: 2048
   textureSettings:
-    filterMode: 2
-    aniso: 4
+    filterMode: -1
+    aniso: -1
     mipBias: -1
     wrapMode: -1
   nPOTScale: 1

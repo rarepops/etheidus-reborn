@@ -143,3 +143,8 @@ Crath'gtan
 Crath'gtan - description
 None
 Everyone else
+
+FACTION_NAME
+FACTION_DESCRIPTION
+FACTION_ALLIES
+FACTION_ENEMIES

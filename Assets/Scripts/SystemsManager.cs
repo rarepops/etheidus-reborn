@@ -10,6 +10,7 @@ public class SystemsManager : MonoBehaviour
 	public HardpointManager hm;
 	public Signature signature;
 	public DamageManager dm;
+	public CargoHold ch;
 	[Range(1, 30)]
 	public int cyclesPerSecond;
 
@@ -40,6 +41,10 @@ public class SystemsManager : MonoBehaviour
 		{
 			radar.sm = this;
 		}
+		if (ch != null)
+		{
+			ch.sm = this;
+		}
 	}
 
 	void OnEnable ()
@@ -58,12 +63,12 @@ public class SystemsManager : MonoBehaviour
 		{
 			if (sg.Level() != 0)
 			{
-				dm.AddToDictionary(source, amount);
+				dm.MonitorDamage(source, amount);
 				sg.RemoveUnits(amount);
 				return;
 			}
 		}
-		dm.AddToDictionary(source, amount);
+		dm.MonitorDamage(source, amount);
 		hull.RemoveUnits(amount);
 	}
 

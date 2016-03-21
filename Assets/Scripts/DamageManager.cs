@@ -19,7 +19,7 @@ public class DamageManager : MonoBehaviour
 		CancelInvoke("Cleanup");
 	}
 
-	public void AddToDictionary (GameObject obj, float amount)
+	public void MonitorDamage (GameObject obj, float amount)
 	{
 		if (obj != null)
 		{

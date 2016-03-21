@@ -3,8 +3,8 @@ using System.Collections;
 
 public class Signature : MonoBehaviour
 {
-	public int factionNumberInit;
-	public Faction faction=new Faction();
+	public int factionIdInit;
+	public Faction faction;
 	public SignatureType st;
 	public string factionName;
 	public bool isPlayer;
@@ -16,8 +16,6 @@ public class Signature : MonoBehaviour
 
 	public void Initialize ()
 	{
-		faction.mainFaction = factionNumberInit;
-		faction.Initialize();
-		factionName = faction.GetName();
+		faction = new Faction(factionIdInit);
 	}
 }

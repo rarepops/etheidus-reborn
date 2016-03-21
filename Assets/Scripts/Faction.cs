@@ -5,29 +5,57 @@ public class Faction
 {
 	public int mainFaction;
 	public float[] standing;
+	public string name
+	{
+		get
+		{
+			return FactionManager.FM.factionNames[mainFaction];
+		}
+	}
+	public string description
+	{
+		get
+		{
+			return FactionManager.FM.factionDescriptions[mainFaction];
+		}
+	}
+	public string allies
+	{
+		get
+		{
+			return FactionManager.FM.factionAllies[mainFaction];
+		}
+	}
+	public string enemies
+	{
+		get
+		{
+			return FactionManager.FM.factionEnemies[mainFaction];
+		}
+	}
+	public Sprite sprite
+	{
+		get
+		{
+			return FactionManager.FM.FindSprite(name);
+		}
+	}
 
-	public void Initialize ()
+	
+	public void InitializeStanding ()
 	{
 		FactionManager.FM.CopyStanding(ref standing, mainFaction);
 	}
 
-	public string GetName ()
+	public Faction ()
 	{
-		return FactionManager.FM.factionNames[mainFaction];
+		mainFaction = 1;
+		InitializeStanding();
 	}
 
-	public string GetDescription ()
+	public Faction (int factionID)
 	{
-		return FactionManager.FM.factionDescriptions[mainFaction];
-	}
-
-	public string GetAllies ()
-	{
-		return FactionManager.FM.factionAllies[mainFaction];
-	}
-
-	public string GetEnemies ()
-	{
-		return FactionManager.FM.factionEnemies[mainFaction];
+		mainFaction = factionID;
+		InitializeStanding();
 	}
 }

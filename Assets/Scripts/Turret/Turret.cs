@@ -31,8 +31,8 @@ public class Turret : MonoBehaviour
 	[Space(10)]
 	[Range(1, 179)]
 	public float spreadAngle;
-	public float baseRange;
-	public float range;
+	public float baseForce;
+	public float force;
 	public bool advancedTargeting;
 	public bool debugDraw;
 
@@ -41,6 +41,25 @@ public class Turret : MonoBehaviour
 	public TurretTargeting tt;
 	public BarrelManager bm;
 
+	public float projectileLifetime
+	{
+		get
+		{
+			if (projectile != null)
+			{
+				return projectile.GetComponent<Projectile>().lifetime;
+			}
+			return 0;
+		}
+	}
+
+	public float range
+	{
+		get
+		{
+			return projectileLifetime * force;
+		}
+	}
 
 	void Awake ()
 	{
@@ -48,24 +67,6 @@ public class Turret : MonoBehaviour
 		tr.turret = this;
 		tt.turret = this;
 		bm.turret = this;
-	}
-
-	void OnEnable ()
-	{
-		InvokeRepeating("UpdateBaseProjectileValues", 0, 2);
-	}
-
-	void OnDisable ()
-	{
-		CancelInvoke("UpdateBaseProjectileValues");
-	}
-
-	void UpdateBaseProjectileValues ()
-	{
-		GameObject tmpO = (GameObject) Instantiate(projectile, transform.position, transform.rotation);
-		baseRange = tmpO.GetComponent<Projectile>().range;
-		DestroyImmediate(tmpO);
-
-		range = baseRange;
+		force = baseForce;
 	}
 }

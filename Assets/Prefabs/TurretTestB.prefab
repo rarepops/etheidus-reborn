@@ -647,8 +647,8 @@ MonoBehaviour:
   maxGunAngle: 15
   maxTurretAngle: 90
   spreadAngle: 10
-  baseRange: 5
-  range: 0
+  baseForce: 10
+  force: 0
   advancedTargeting: 0
   debugDraw: 1
   tr: {fileID: 11493816}

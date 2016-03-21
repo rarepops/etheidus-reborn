@@ -9,10 +9,11 @@ public class FactionManager : MonoBehaviour
 	public static FactionManager FM;
 
 	public int factionsNumber;
-	public List<string> factionNames = new List<string>();
-	public List<string> factionDescriptions = new List<string>();
-	public List<string> factionAllies = new List<string>();
-	public List<string> factionEnemies = new List<string>();
+	public List<string> factionNames;
+	public List<string> factionDescriptions;
+	public List<string> factionAllies;
+	public List<string> factionEnemies;
+	public Dictionary<string, Sprite> factionSprites;
 	public float[][] factionStandings;
 
 
@@ -36,21 +37,21 @@ public class FactionManager : MonoBehaviour
 		return fa1.standing[fa2.mainFaction];
 	}
 
-	public void CopyStanding (ref Faction fa, int factionNumber)
+	public void CopyStanding (ref Faction fa, int factionID)
 	{
 		fa.standing = new float[factionsNumber];
 		for (int i = 0; i < factionsNumber; i++)
 		{
-			fa.standing[i] = factionStandings[factionNumber][i];
+			fa.standing[i] = factionStandings[factionID][i];
 		}
 	}
 
-	public void CopyStanding (ref float[] standing, int factionNumber)
+	public void CopyStanding (ref float[] standing, int factionID)
 	{
 		standing = new float[factionsNumber];
 		for (int i = 0; i < factionsNumber; i++)
 		{
-			standing[i] = factionStandings[factionNumber][i];
+			standing[i] = factionStandings[factionID][i];
 		}
 	}
 
@@ -67,56 +68,65 @@ public class FactionManager : MonoBehaviour
 		return FactionStanding.Neutral;
 	}
 
+	public Faction IntToFaction (int factionID)
+	{
+		return new Faction(factionID);
+	}
+	
+	public Sprite FindSprite (string spriteID)
+	{
+		if (factionSprites.ContainsKey(spriteID))
+		{
+			return factionSprites[spriteID];
+		}
+		Debug.LogWarning(spriteID + " does not have a sprite.");
+		return factionSprites["Undefined"];
+	}
+
 	void Load ()
 	{
-		short n = 0;
-		short mode = 0;
-		string line1;
-		string line2;
+		factionNames = new List<string>();
+		factionDescriptions = new List<string>();
+		factionAllies = new List<string>();
+		factionEnemies = new List<string>();
+		factionSprites = new Dictionary<string, Sprite>();
 
-		factionNames.Clear();
-		factionDescriptions.Clear();
-
-		TextAsset file1 = (TextAsset) Resources.Load("Text/Factions");
-		StringReader theReader1 = null;
-		TextAsset file2 = (TextAsset) Resources.Load("Text/Factions Matrix");
-		StringReader theReader2 = null;
-		if (file1 != null && file2 != null)
+		TextAsset file = (TextAsset) Resources.Load("Text/Factions");
+		if (file != null)
 		{
-			theReader1 = new StringReader(file1.text);
-			theReader2 = new StringReader(file2.text);
-			factionsNumber = int.Parse(theReader1.ReadLine());
+			string line;
+			StringReader theReader = new StringReader(file.text);
+			factionsNumber = int.Parse(theReader.ReadLine());
 			factionStandings = new float[factionsNumber][];
+			Sprite[] tmpSprites = Resources.LoadAll<Sprite>("Sprites/Factions");
+			foreach (Sprite sprite in tmpSprites)
+			{
+				factionSprites.Add(sprite.name, sprite);
+			}
+			short n = 0;
 			do
 			{
-				line1 = theReader1.ReadLine();
-				if (mode != 4)
+				line = theReader.ReadLine();
+				factionNames.Add(line);
+				line = theReader.ReadLine();
+				factionDescriptions.Add(line);
+				line = theReader.ReadLine();
+				factionAllies.Add(line);
+				line = theReader.ReadLine();
+				factionEnemies.Add(line);
+				line = theReader.ReadLine();
+				++n;
+			} while (n < factionsNumber);
+
+			n = 0;
+			file = (TextAsset) Resources.Load("Text/Factions Matrix");
+			if (file != null)
+			{
+				theReader = new StringReader(file.text);
+				do
 				{
-					switch (mode)
-					{
-						case 0:
-							factionNames.Add(line1);
-							++mode;
-							break;
-						case 1:
-							factionDescriptions.Add(line1);
-							++mode;
-							break;
-						case 2:
-							factionAllies.Add(line1);
-							++mode;
-							break;
-						case 3:
-							factionEnemies.Add(line1);
-							++mode;
-							break;
-					}
-				}
-				else
-				{
-					mode = 0;
-					line2 = theReader2.ReadLine();
-					string[] entries = line2.Split(' ');
+					line = theReader.ReadLine();
+					string[] entries = line.Split(' ');
 					if (entries.Length > 0)
 					{
 						factionStandings[n] = new float[factionsNumber];
@@ -124,16 +134,23 @@ public class FactionManager : MonoBehaviour
 						{
 							factionStandings[n][i] = float.Parse(entries[i]);
 						}
-						++n;
 					}
-				}
-			} while (n < factionsNumber);
-			theReader1.Close();
-			theReader2.Close();
+					else
+					{
+						Debug.LogError("The line " + (n + 1) + " in Factions Matrix is empty.");
+					}
+					++n;
+				} while (n < factionsNumber);
+			}
+			else
+			{
+				Debug.LogError("Factions Matrix.txt was not found!");
+			}
+			theReader.Close();
 		}
 		else
 		{
-			Debug.LogError("One or more text file were not loaded correctly!");
+			Debug.LogError("Factions.txt was not found!");
 		}
 	}
 }

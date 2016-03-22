@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class SystemsManager : MonoBehaviour
+public class SystemsManager : MonoBehaviour, IDamageable
 {
 	public PowerPlant pp;
 	public ShieldGenerator sg;

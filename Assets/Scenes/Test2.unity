@@ -104,11 +104,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f8122a5429b12f4ab856c3c787cc185, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotateR: 0
+  rotateR: 1
   rpmR: 30
-  rotateF: 0
+  rotateF: 1
   rpmF: 30
-  rotateU: 1
+  rotateU: 0
   rpmU: 30
   radius: 0
   radiusSpeed: 0
@@ -260,7 +260,7 @@ Prefab:
     - target: {fileID: 2300000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: d0d51199275df6546b9787137d2ae688, type: 2}
+      objectReference: {fileID: 2100000, guid: c0b015a8f75389045b32de8eaf49379b, type: 2}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
   m_IsPrefabParent: 0
@@ -468,7 +468,7 @@ Prefab:
     - target: {fileID: 2300000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: d0d51199275df6546b9787137d2ae688, type: 2}
+      objectReference: {fileID: 2100000, guid: c0b015a8f75389045b32de8eaf49379b, type: 2}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
   m_IsPrefabParent: 0
@@ -778,7 +778,7 @@ TrailRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_Materials:
-  - {fileID: 2100000, guid: 04ee1038571059a48bfec9abbd59184d, type: 2}
+  - {fileID: 2100000, guid: e852be62105bf6941b4cf3bfd270121d, type: 2}
   m_SubsetIndices: 
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 1
@@ -931,7 +931,7 @@ MeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: a794753bd87088a49b4164f2c9c4693c, type: 2}
   m_SubsetIndices: 
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 1
@@ -1063,7 +1063,7 @@ Prefab:
     - target: {fileID: 2300000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: d0d51199275df6546b9787137d2ae688, type: 2}
+      objectReference: {fileID: 2100000, guid: c0b015a8f75389045b32de8eaf49379b, type: 2}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: f54cdd350216ebe48bba8f18430de528, type: 3}
   m_IsPrefabParent: 0

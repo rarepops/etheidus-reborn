@@ -1,6 +1,6 @@
 3
-1,Microprocessors,1,test,250,500,1,1,3,Made from silicon
-2,Wheat,2,test,25,50,1,1,2,Base for most foodstuffs
-3,Pharmaceuticals,3,test,600,1000,1,1,1,Used to combat disease
+1,Microprocessors,1,modelID,test,250,500,1,1,3,Made from silicon
+2,Wheat,2,modelID,test,25,50,1,1,2,Base for most foodstuffs
+3,Pharmaceuticals,3,modelID,test,600,1000,1,1,1,Used to combat disease
 
-ID,NAME,SPRITE_ID,CONTAINER_ID,MIN_PRICE,MAX_PRICE,VOLUME,MASS,TYPE_ID,DESCRIPTION
+ID,NAME,SPRITE_ID,ITEM_MODEL_ID,CONTAINER_ID,MIN_PRICE,MAX_PRICE,VOLUME,MASS,TYPE_ID,DESCRIPTION

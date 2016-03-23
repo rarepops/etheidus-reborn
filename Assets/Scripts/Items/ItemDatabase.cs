@@ -9,8 +9,9 @@ public class ItemDatabase : MonoBehaviour
 	public static ItemDatabase ID;
 
 	public int itemsNumber;
-	public Dictionary<int,Item> items;
+	public Dictionary<int, Item> items;
 	private Dictionary<string, Sprite> itemSprites;
+	private Dictionary<string, GameObject> itemModels;
 	private Dictionary<string, GameObject> containerModels;
 
 
@@ -27,6 +28,15 @@ public class ItemDatabase : MonoBehaviour
 		DontDestroyOnLoad(this);
 
 		Load();
+	}
+
+	public Item GetItem (int itemID)
+	{
+		if (items.ContainsKey(itemID))
+		{
+			return items[itemID];
+		}
+		return new Item();
 	}
 
 	public Sprite FindSprite (string spriteID)
@@ -49,6 +59,16 @@ public class ItemDatabase : MonoBehaviour
 		return containerModels["Unassigned"];
 	}
 
+	public GameObject FindModel (string modelID)
+	{
+		if (itemModels.ContainsKey(modelID))
+		{
+			return itemModels[modelID];
+		}
+		Debug.LogWarning(modelID + " doest not have a model prefab.");
+		return itemModels["Unassigned"];
+	}
+
 	public ItemType FindItemType (int typeID)
 	{
 		switch (typeID)
@@ -69,7 +89,7 @@ public class ItemDatabase : MonoBehaviour
 				return ItemType.Undefined;
 		}
 	}
-	
+
 	/// <summary>
 	/// Initializes the database
 	/// </summary>
@@ -87,9 +107,17 @@ public class ItemDatabase : MonoBehaviour
 			// Initializations.
 			items = new Dictionary<int, Item>(itemsNumber);
 			itemSprites = new Dictionary<string, Sprite>(itemsNumber);
+			itemModels = new Dictionary<string, GameObject>(itemsNumber);
 			containerModels = new Dictionary<string, GameObject>(itemsNumber);
+			
+			// Load model prefabs from location.
+			GameObject[] tmpItemModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
+			foreach (GameObject itemModel in tmpItemModels)
+			{
+				itemModels.Add(itemModel.name, itemModel);
+			}
 
-			// Load prefabs from location.
+			// Load container prefabs from location.
 			GameObject[] tmpContainerModels = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
 			foreach (GameObject containerModel in tmpContainerModels)
 			{
@@ -120,6 +148,7 @@ public class ItemDatabase : MonoBehaviour
 					tmpItem.id = int.Parse(entries[i++]);
 					tmpItem.name = entries[i++];
 					tmpItem.sprite = FindSprite(entries[i++]);
+					tmpItem.model = FindModel(entries[i++]);
 					tmpItem.container = FindContainer(entries[i++]);
 					tmpItem.minPrice = float.Parse(entries[i++]);
 					tmpItem.maxPrice = float.Parse(entries[i++]);

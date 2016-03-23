@@ -28,6 +28,7 @@ public class Item
 			containerID = value.name;
 		}
 	}
+	public GameObject model;
 	public float minPrice;
 	public float maxPrice;
 	public float volume;

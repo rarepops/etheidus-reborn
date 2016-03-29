@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-[AddComponentMenu("Cells/3D Matrix Spawner")]
+//[AddComponentMenu("Cells/3D Matrix Spawner")]
 public class Spawn3DMatrix : MonoBehaviour
 {
 	public GameObject theObject;

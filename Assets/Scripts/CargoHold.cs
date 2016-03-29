@@ -1,56 +1,82 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
+/// <summary>
+/// Class that manages the Cargo Hold of ships/stations (theoretically).
+/// </summary>
 public class CargoHold : MonoBehaviour
 {
-	public SystemsManager sm;
+	private SystemsManager _sm;
+	public SystemsManager sm
+	{
+		get
+		{
+			return _sm;
+		}
+		set
+		{
+			_sm = value;
+		}
+	}
 
-	public float totalVolume;
-	public GameObject container;
-	public Dictionary<Item, int> items;
+	private Dictionary<Item, int> items;
+
+	[SerializeField()]
+	private float _totalVolume;
+	public float totalVolume
+	{
+		get
+		{
+			return _totalVolume;
+		}
+		set
+		{
+			_totalVolume = value;
+		}
+	}
+
 	public float currentVolume
 	{
 		get
 		{
-			float volume = 0;
+			float _volume = 0;
 			foreach (Item item in items.Keys)
 			{
-				volume += item.volume * items[item];
+				_volume += item.volume * items[item];
 			}
-			return volume;
+			return _volume;
 		}
 	}
-	public float totalMass
+	public float currentMass
 	{
 		get
 		{
-			float mass = 0;
+			float _mass = 0;
 			foreach (Item item in items.Keys)
 			{
-				mass += item.mass * items[item];
+				_mass += item.mass * items[item];
 			}
-			return mass;
+			return _mass;
 		}
 	}
 
-	
+
 	public void AddItem (Item item, int quantity, out int addedQuantity)
 	{
 		addedQuantity = 0;
-		if (currentVolume + item.volume * quantity <= totalVolume)
+		if (currentVolume + item.volume * quantity <= _totalVolume)
 		{
 			addedQuantity = quantity;
 		}
 		else
 		{
-			if (currentVolume + item.volume <= totalVolume)
+			if (currentVolume + item.volume <= _totalVolume)
 			{
 				int quantityAdded = 0;
 				do
 				{
 					++quantityAdded;
-				} while (currentVolume + item.volume <= totalVolume);
+				} while (currentVolume + item.volume <= _totalVolume);
 				addedQuantity = quantityAdded;
 			}
 		}
@@ -81,7 +107,11 @@ public class CargoHold : MonoBehaviour
 
 	public void EjectItem (Item item, int quantity)
 	{
-		GameObject tmpContainer = (GameObject) Instantiate(container, transform.position, transform.rotation);
+		if (quantity == 0)
+		{
+			return;
+		}
+		GameObject tmpContainer = (GameObject) Instantiate(item.container, transform.position, transform.rotation);
 		tmpContainer.GetComponent<Container>().SetContainer(item, quantity);
 		if (items[item] == quantity)
 		{

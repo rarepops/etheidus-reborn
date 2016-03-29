@@ -3,18 +3,35 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 
-
+/// <summary>
+/// Class that manages factions.
+/// </summary>
+/// TODO: 1) Rename these fucking methods, they suck dick
+/// TODO: 2) Aid Faction class in implementing it's shit
 public class FactionManager : MonoBehaviour
 {
 	public static FactionManager FM;
 
-	public int factionsNumber;
-	public List<string> factionNames;
-	public List<string> factionDescriptions;
-	public List<string> factionAllies;
-	public List<string> factionEnemies;
-	public Dictionary<string, Sprite> factionSprites;
-	public float[][] factionStandings;
+	[SerializeField()]
+	private int _factionsNumber;
+	public int factionsNumber
+	{
+		get
+		{
+			return _factionsNumber;
+		}
+		set
+		{
+			_factionsNumber = value;
+		}
+	}
+
+	private List<string> factionNames;
+	private List<string> factionDescriptions;
+	private List<string> factionAllies;
+	private List<string> factionEnemies;
+	private Dictionary<string, Sprite> factionSprites;
+	private float[][] factionStandings;
 
 
 	void Awake ()
@@ -32,18 +49,34 @@ public class FactionManager : MonoBehaviour
 		Load();
 	}
 
-	public float GetStanding (Faction fa1, Faction fa2)
+	public string GetFactionName (int factionID)
 	{
-		return fa1.standing[fa2.mainFaction];
+		return factionNames[factionID];
 	}
 
-	public void CopyStanding (ref Faction fa, int factionID)
+	public string GetFactionDescription (int factionID)
 	{
-		fa.standing = new float[factionsNumber];
-		for (int i = 0; i < factionsNumber; i++)
-		{
-			fa.standing[i] = factionStandings[factionID][i];
-		}
+		return factionDescriptions[factionID];
+	}
+
+	public string GetFactionAllies (int factionID)
+	{
+		return factionAllies[factionID];
+	}
+
+	public string GetFactionEnemies (int factionID)
+	{
+		return factionEnemies[factionID];
+	}
+
+	public float GetStanding (Faction fa1, Faction fa2)
+	{
+		return fa1.GetStanding(fa2.mainFaction);
+	}
+
+	public void InitializeStanding (ref Faction fa, int factionID)
+	{
+		fa.SetStanding(factionStandings[factionID], factionsNumber);
 	}
 
 	public void CopyStanding (ref float[] standing, int factionID)

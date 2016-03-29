@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
-using System;
 
 public class Item
 {
@@ -10,22 +8,22 @@ public class Item
 	{
 		get
 		{
-			return ItemDatabase.ID.FindSprite(spriteID);
+			return ItemDatabase.ID.FindSprite(_spriteID);
 		}
 		set
 		{
-			spriteID = value.name;
+			_spriteID = value.name;
 		}
 	}
 	public GameObject container
 	{
 		get
 		{
-			return ItemDatabase.ID.FindContainer(containerID);
+			return ItemDatabase.ID.FindContainer(_containerID);
 		}
 		set
 		{
-			containerID = value.name;
+			_containerID = value.name;
 		}
 	}
 	public GameObject model;
@@ -36,16 +34,16 @@ public class Item
 	public ItemType type;
 	public string description;
 
-	private string spriteID;
-	private string containerID;
+	private string _spriteID;
+	private string _containerID;
 
 
 	public Item ()
 	{
 		this.id = 0;
 		this.name = "";
-		this.spriteID = "";
-		this.containerID = "";
+		this._spriteID = "";
+		this._containerID = "";
 		this.minPrice = 0;
 		this.maxPrice = 0;
 		this.volume = 0;
@@ -58,8 +56,8 @@ public class Item
 	{
 		this.id = id;
 		this.name = name;
-		this.spriteID = spriteID;
-		this.containerID = containerID;
+		this._spriteID = spriteID;
+		this._containerID = containerID;
 		this.minPrice = minPrice;
 		this.maxPrice = maxPrice;
 		this.volume = volume;
@@ -72,8 +70,8 @@ public class Item
 	{
 		this.id = item.id;
 		this.name = item.name;
-		this.spriteID = item.spriteID;
-		this.containerID = item.containerID;
+		this._spriteID = item._spriteID;
+		this._containerID = item._containerID;
 		this.minPrice = item.minPrice;
 		this.maxPrice = item.maxPrice;
 		this.volume = item.volume;

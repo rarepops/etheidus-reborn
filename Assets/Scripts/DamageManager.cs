@@ -1,17 +1,48 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+/// <summary>
+/// Manages the damage that is dealt to the object in question.
+/// </summary>
+/// TODO: 1) Implement a way to change standing towards an entity if fired upon (% based)
+/// TODO: 2) Implement a way to monitor damage taken from collisions
 public class DamageManager : MonoBehaviour
 {
-	public Dictionary<GameObject, float> damageDictionary=new Dictionary<GameObject, float>();
-	public float cyclesPerSecond = 2;
+	private SystemsManager _sm;
+	public SystemsManager sm
+	{
+		get
+		{
+			return _sm;
+		}
+		set
+		{
+			_sm = value;
+		}
+	}
 
-	private bool isCleaning;
+	private Dictionary<GameObject, float> damageDictionary=new Dictionary<GameObject, float>();
+
+	[SerializeField()]
+	private float _cyclesPerSecond = 2;
+	public float cyclesPerSecond
+	{
+		get
+		{
+			return _cyclesPerSecond;
+		}
+		set
+		{
+			_cyclesPerSecond = value;
+		}
+	}
+
+	private bool _isCleaning;
 
 
 	void OnEnable ()
 	{
-		InvokeRepeating("Cleanup", 0, 1 / cyclesPerSecond);
+		InvokeRepeating("Cleanup", 0, 1 / _cyclesPerSecond);
 	}
 
 	void OnDisable ()
@@ -36,9 +67,9 @@ public class DamageManager : MonoBehaviour
 
 	void Cleanup ()
 	{
-		if (!isCleaning)
+		if (!_isCleaning)
 		{
-			isCleaning = true;
+			_isCleaning = true;
 			int n = 0;
 			List<GameObject> tmpList = new List<GameObject>(damageDictionary.Count);
 			foreach (GameObject tmp in damageDictionary.Keys)
@@ -53,7 +84,7 @@ public class DamageManager : MonoBehaviour
 			{
 				damageDictionary.Remove(tmpList[i]);
 			}
-			isCleaning = false;
+			_isCleaning = false;
 		}
 	}
 }

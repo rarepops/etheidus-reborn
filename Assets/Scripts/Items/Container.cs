@@ -1,9 +1,24 @@
 using UnityEngine;
-using System.Collections;
 
+/// <summary>
+/// Class that manages item containers.
+/// </summary>
 public class Container : MonoBehaviour
 {
-	public int quantity;
+	[SerializeField()]
+	private int _quantity;
+	public int quantity
+	{
+		get
+		{
+			return _quantity;
+		}
+		set
+		{
+			_quantity = value;
+		}
+	}
+
 	public float mass
 	{
 		get

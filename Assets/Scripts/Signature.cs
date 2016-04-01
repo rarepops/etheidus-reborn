@@ -3,19 +3,36 @@ using System.Collections;
 
 public class Signature : MonoBehaviour
 {
-	public int factionIdInit;
-	public Faction faction;
-	public SignatureType st;
-	public string factionName;
-	public bool isPlayer;
+	[SerializeField()]
+	private int _factionIdInit;
+	public int factionIdInit
+    {
+        get
+        {
+            return _factionIdInit;
+        }
+        set
+        {
+            _factionIdInit = value;
+        }
+    }
+	
 
-	void Start ()
-	{
-		Initialize();
-	}
+	public Faction faction
+    {
+        get
+        {
+            return new Faction(factionIdInit);
+        }
+    }
+    
+    public SignatureType st;
 
-	public void Initialize ()
-	{
-		faction = new Faction(factionIdInit);
-	}
+    [SerializeField()]
+    private bool _isPlayer;
+
+    public bool IsPlayer ()
+    {
+        return _isPlayer;
+    }
 }

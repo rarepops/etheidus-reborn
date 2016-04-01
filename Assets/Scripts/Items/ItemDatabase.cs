@@ -1,15 +1,29 @@
 using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using System;
 
+/// <summary>
+/// Class that manages items.
+/// </summary>
 public class ItemDatabase : MonoBehaviour
 {
 	public static ItemDatabase ID;
 
-	public int itemsNumber;
-	public Dictionary<int, Item> items;
+	[SerializeField()]
+	private int _itemsNumber;
+	public int itemsNumber
+	{
+		get
+		{
+			return _itemsNumber;
+		}
+		set
+		{
+			_itemsNumber = value;
+		}
+	}
+
+	private Dictionary<int, Item> items;
 	private Dictionary<string, Sprite> itemSprites;
 	private Dictionary<string, GameObject> itemModels;
 	private Dictionary<string, GameObject> containerModels;
@@ -89,42 +103,32 @@ public class ItemDatabase : MonoBehaviour
 				return ItemType.Undefined;
 		}
 	}
-
-	/// <summary>
-	/// Initializes the database
-	/// </summary>
+	
 	void Load ()
 	{
-		// Try to load text file.
 		TextAsset file = (TextAsset) Resources.Load("Text/Items");
-		// If file is opened...
 		if (file != null)
 		{
-			// Initialize reader.
 			StringReader theReader = new StringReader(file.text);
-			// Get number of items from the file.
-			itemsNumber = int.Parse(theReader.ReadLine());
-			// Initializations.
-			items = new Dictionary<int, Item>(itemsNumber);
-			itemSprites = new Dictionary<string, Sprite>(itemsNumber);
-			itemModels = new Dictionary<string, GameObject>(itemsNumber);
-			containerModels = new Dictionary<string, GameObject>(itemsNumber);
+			_itemsNumber = int.Parse(theReader.ReadLine());
+
+			items = new Dictionary<int, Item>(_itemsNumber);
+			itemSprites = new Dictionary<string, Sprite>(_itemsNumber);
+			itemModels = new Dictionary<string, GameObject>(_itemsNumber);
+			containerModels = new Dictionary<string, GameObject>(_itemsNumber);
 			
-			// Load model prefabs from location.
 			GameObject[] tmpItemModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
 			foreach (GameObject itemModel in tmpItemModels)
 			{
 				itemModels.Add(itemModel.name, itemModel);
 			}
-
-			// Load container prefabs from location.
+			
 			GameObject[] tmpContainerModels = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
 			foreach (GameObject containerModel in tmpContainerModels)
 			{
 				containerModels.Add(containerModel.name, containerModel);
 			}
-
-			// Load sprites from location.
+			
 			Sprite[] tmpSprites = Resources.LoadAll<Sprite>("Sprites/Items");
 			foreach (Sprite sprite in tmpSprites)
 			{
@@ -136,14 +140,12 @@ public class ItemDatabase : MonoBehaviour
 			{
 				string line;
 				Item tmpItem = new Item();
-				// Read next line.
+
 				line = theReader.ReadLine();
-				// Split line by character.
 				string[] entries = line.Split(',');
-				// If there are entries...
+
 				if (entries.Length > 0)
 				{
-					// Assign values to the temporary item.
 					int i = 0;
 					tmpItem.id = int.Parse(entries[i++]);
 					tmpItem.name = entries[i++];
@@ -157,8 +159,7 @@ public class ItemDatabase : MonoBehaviour
 					int typeID = int.Parse(entries[i++]);
 					tmpItem.type = FindItemType(typeID);
 					tmpItem.description = entries[i];
-
-					// Add item to the item dictionary.
+					
 					items.Add(tmpItem.id, tmpItem);
 				}
 				else
@@ -166,7 +167,7 @@ public class ItemDatabase : MonoBehaviour
 					Debug.LogError("Items.txt compromised at line " + (n + 1) + ".");
 				}
 				++n;
-			} while (n < itemsNumber);
+			} while (n < _itemsNumber);
 			theReader.Close();
 		}
 		else

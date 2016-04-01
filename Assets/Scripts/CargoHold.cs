@@ -19,7 +19,7 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	private Dictionary<Item, int> items;
+	private Dictionary<Item, int> items=new Dictionary<Item, int>(20);
 
 	[SerializeField()]
 	private float _totalVolume;

@@ -104,7 +104,6 @@ GameObject:
   serializedVersion: 4
   m_Component:
   - 4: {fileID: 418898}
-  - 95: {fileID: 9531458}
   - 205: {fileID: 20539342}
   m_Layer: 0
   m_Name: Container1
@@ -158,7 +157,7 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 196008}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 3.2550797, y: 4.0718656, z: 1.4610491}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 409988}
@@ -302,23 +301,6 @@ MeshFilter:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 122586}
   m_Mesh: {fileID: 4300006, guid: 29c9fc8fb634dc04886ccfb6e96b55ee, type: 3}
---- !u!95 &9531458
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 1
-  m_PrefabParentObject: {fileID: 0}
-  m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 196008}
-  m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: 29c9fc8fb634dc04886ccfb6e96b55ee, type: 3}
-  m_Controller: {fileID: 0}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
 --- !u!205 &20539342
 LODGroup:
   m_ObjectHideFlags: 1

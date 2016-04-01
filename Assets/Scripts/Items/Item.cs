@@ -1,9 +1,40 @@
 using UnityEngine;
 
+/// <summary>
+/// Class that holds information about an item.
+/// </summary>
 public class Item
 {
-	public int id;
-	public string name;
+	[SerializeField()]
+	private int _id;
+	public int id
+	{
+		get
+		{
+			return _id;
+		}
+		set
+		{
+			_id = value;
+		}
+	}
+
+	[SerializeField()]
+	private string _name;
+	public string name
+	{
+		get
+		{
+			return _name;
+		}
+		set
+		{
+			_name = value;
+		}
+	}
+	
+	[SerializeField()]
+	private string _spriteID;
 	public Sprite sprite
 	{
 		get
@@ -15,6 +46,9 @@ public class Item
 			_spriteID = value.name;
 		}
 	}
+
+	[SerializeField()]
+	private string _containerID;
 	public GameObject container
 	{
 		get
@@ -26,18 +60,83 @@ public class Item
 			_containerID = value.name;
 		}
 	}
+
+
 	public GameObject model;
-	public float minPrice;
-	public float maxPrice;
-	public float volume;
-	public float mass;
+
+	[SerializeField()]
+	private float _minPrice;
+	public float minPrice
+	{
+		get
+		{
+			return _minPrice;
+		}
+		set
+		{
+			_minPrice = value;
+		}
+	}
+
+	[SerializeField()]
+	private float _maxPrice;
+	public float maxPrice
+	{
+		get
+		{
+			return _maxPrice;
+		}
+		set
+		{
+			_maxPrice = value;
+		}
+	}
+
+	[SerializeField()]
+	private float _volume;
+	public float volume
+	{
+		get
+		{
+			return _volume;
+		}
+		set
+		{
+			_volume = value;
+		}
+	}
+
+	[SerializeField()]
+	private float _mass;
+	public float mass
+	{
+		get
+		{
+			return _mass;
+		}
+		set
+		{
+			_mass = value;
+		}
+	}
+
 	public ItemType type;
-	public string description;
 
-	private string _spriteID;
-	private string _containerID;
+	[SerializeField()]
+	private string _description;
+	public string description
+	{
+		get
+		{
+			return _description;
+		}
+		set
+		{
+			_description = value;
+		}
+	}
 
-
+	
 	public Item ()
 	{
 		this.id = 0;

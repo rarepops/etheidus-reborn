@@ -4,30 +4,31 @@ using System.Collections;
 
 public class ButtonItem : MonoBehaviour
 {
-	public Item item = new Item();
-	private ScrollViewItemDescription svid;
+    public Commodity commodity = new Commodity();
+    private ScrollViewItemDescription svid;
 
-	void Start ()
-	{
-		Button button = transform.GetComponent<Button>();
-		//next, any of these will work:
-		button.onClick.RemoveAllListeners();
-		button.onClick.AddListener(() => {
-			svid.SetDescription(item);
-		});
-	}
+    void Start ()
+    {
+        Button button = transform.GetComponent<Button>();
+        //next, any of these will work:
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() =>
+        {
+            svid.SetDescription(commodity);
+        });
+    }
 
-	public void Initialize ()
-	{
-		transform.GetChild(0).GetComponent<Text>().text = item.name;
-		transform.GetChild(1).GetComponent<Image>().sprite = item.sprite;
-	}
+    public void Initialize ()
+    {
+        transform.GetChild(0).GetComponent<Text>().text = commodity.name;
+        transform.GetChild(1).GetComponent<Image>().sprite = commodity.icon;
+    }
 
-	public void Initialize (Item item, ScrollViewItemDescription svid)
-	{
-		this.svid = svid;
-		this.item = item;
-		transform.GetChild(0).GetComponent<Text>().text = item.name;
-		transform.GetChild(1).GetComponent<Image>().sprite = item.sprite;
-	}
+    public void Initialize (Commodity commodity, ScrollViewItemDescription svid)
+    {
+        this.svid = svid;
+        this.commodity = commodity;
+        transform.GetChild(0).GetComponent<Text>().text = commodity.name;
+        transform.GetChild(1).GetComponent<Image>().sprite = commodity.icon;
+    }
 }

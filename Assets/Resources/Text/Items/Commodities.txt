@@ -1,0 +1,5 @@
+ID	|NAME				|SPRITE_ID	|ITEM_MODEL_ID		|CONTAINER_ID	|MIN_PRICE	|VOLUME	|MASS	|DESCRIPTION
+1	|Microprocessors	|1			|Yes				|test			|250		|1		|1		|Made from silicon
+2	|Wheat				|2			|IAmAModel			|test			|25			|1		|1		|Base for most foodstuffs
+3	|Pharmaceuticals	|3			|TheModelsAreReal	|test			|600		|1		|1		|Used to combat disease
+EOF

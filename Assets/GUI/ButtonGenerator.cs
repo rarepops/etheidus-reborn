@@ -11,8 +11,11 @@ public class ButtonGenerator : MonoBehaviour
 		int i = 1;
 		foreach (Transform child in transform)
 		{
-			Item tmpItem = ItemDatabase.ID.GetItem(i++);
-			child.GetComponent<ButtonItem>().Initialize(tmpItem,svid);
+            Commodity tmpCommodity = (Commodity)ItemDatabase.ID.FindItem(i++);
+            if(tmpCommodity != null)
+            {
+                child.GetComponent<ButtonItem>().Initialize(tmpCommodity, svid);
+            }
 		}
 	}
 }

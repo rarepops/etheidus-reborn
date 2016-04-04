@@ -7,172 +7,231 @@ using System.IO;
 /// </summary>
 public class ItemDatabase : MonoBehaviour
 {
-	public static ItemDatabase ID;
+    public static ItemDatabase ID;
 
-	[SerializeField()]
-	private int _itemsNumber;
-	public int itemsNumber
-	{
-		get
-		{
-			return _itemsNumber;
-		}
-		set
-		{
-			_itemsNumber = value;
-		}
-	}
-
-	private Dictionary<int, Item> items;
-	private Dictionary<string, Sprite> itemSprites;
-	private Dictionary<string, GameObject> itemModels;
-	private Dictionary<string, GameObject> containerModels;
+    private Dictionary<int, Item> items = new Dictionary<int, Item>();
+    private Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
+    private Dictionary<string, GameObject> models = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> containers = new Dictionary<string, GameObject>();
 
 
-	void Awake ()
-	{
-		if (ID != null)
-		{
-			Destroy(ID);
-		}
-		else
-		{
-			ID = this;
-		}
-		DontDestroyOnLoad(this);
+    void Awake ()
+    {
+        if(ID != null)
+        {
+            Destroy(ID);
+        }
+        else
+        {
+            ID = this;
+        }
+        DontDestroyOnLoad(this);
 
-		Load();
-	}
+        Initialize();
+    }
 
-	public Item GetItem (int itemID)
-	{
-		if (items.ContainsKey(itemID))
-		{
-			return items[itemID];
-		}
-		return new Item();
-	}
+    private void Initialize ()
+    {
+        LoadIcons();
+        LoadModels();
+        LoadContainers();
+        LoadCommodities();
+        LoadWeapons();
+    }
 
-	public Sprite FindSprite (string spriteID)
-	{
-		if (itemSprites.ContainsKey(spriteID))
-		{
-			return itemSprites[spriteID];
-		}
-		Debug.LogWarning(spriteID + " doest not have a sprite.");
-		return itemSprites["Unassigned"];
-	}
+    public bool ContainsItem (int itemID)
+    {
+        if(items.ContainsKey(itemID))
+        {
+            return true;
+        }
+        return false;
+    }
 
-	public GameObject FindContainer (string containerID)
-	{
-		if (containerModels.ContainsKey(containerID))
-		{
-			return containerModels[containerID];
-		}
-		Debug.LogWarning(containerID + " doest not have a container prefab.");
-		return containerModels["Unassigned"];
-	}
+    public Item FindItem (int itemID)
+    {
+        if(items.ContainsKey(itemID))
+        {
+            return items[itemID];
+        }
+        Debug.LogWarning("The item with the ID '" + itemID + "' does not exist.");
+        return null;
+    }
 
-	public GameObject FindModel (string modelID)
-	{
-		if (itemModels.ContainsKey(modelID))
-		{
-			return itemModels[modelID];
-		}
-		Debug.LogWarning(modelID + " doest not have a model prefab.");
-		return itemModels["Unassigned"];
-	}
+    public Sprite FindSprite (int itemID, string iconID)
+    {
+        if(icons.ContainsKey(iconID))
+        {
+            return icons[iconID];
+        }
+        Debug.LogWarning("The item with the ID '" + itemID + "' with the icon '" + iconID + "' does not have a sprite.");
+        return icons["Unassigned"];
+    }
 
-	public ItemType FindItemType (int typeID)
-	{
-		switch (typeID)
-		{
-			case 1:
-				return ItemType.Bio;
-			case 2:
-				return ItemType.Energy;
-			case 3:
-				return ItemType.Food;
-			case 4:
-				return ItemType.Ore;
-			case 5:
-				return ItemType.Natural;
-			case 6:
-				return ItemType.Tech;
-			default:
-				return ItemType.Undefined;
-		}
-	}
-	
-	void Load ()
-	{
-		TextAsset file = (TextAsset) Resources.Load("Text/Items");
-		if (file != null)
-		{
-			StringReader theReader = new StringReader(file.text);
-			_itemsNumber = int.Parse(theReader.ReadLine());
+    public GameObject FindContainer (int itemID, string containerID)
+    {
+        if(containers.ContainsKey(containerID))
+        {
+            return containers[containerID];
+        }
+        Debug.LogWarning("The item with the ID '" + itemID + "' with the container '" + containerID + "' does not have a container prefab.");
+        return containers["Unassigned"];
+    }
 
-			items = new Dictionary<int, Item>(_itemsNumber);
-			itemSprites = new Dictionary<string, Sprite>(_itemsNumber);
-			itemModels = new Dictionary<string, GameObject>(_itemsNumber);
-			containerModels = new Dictionary<string, GameObject>(_itemsNumber);
-			
-			GameObject[] tmpItemModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
-			foreach (GameObject itemModel in tmpItemModels)
-			{
-				itemModels.Add(itemModel.name, itemModel);
-			}
-			
-			GameObject[] tmpContainerModels = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
-			foreach (GameObject containerModel in tmpContainerModels)
-			{
-				containerModels.Add(containerModel.name, containerModel);
-			}
-			
-			Sprite[] tmpSprites = Resources.LoadAll<Sprite>("Sprites/Items");
-			foreach (Sprite sprite in tmpSprites)
-			{
-				itemSprites.Add(sprite.name, sprite);
-			}
+    public GameObject FindModel (int itemID, string modelID)
+    {
+        if(models.ContainsKey(modelID))
+        {
+            return models[modelID];
+        }
+        Debug.LogWarning("The item with the ID '" + itemID + "' with the model '" + modelID + "' does not have a model prefab.");
+        return models["Unassigned"];
+    }
 
-			int n = 0;
-			do
-			{
-				string line;
-				Item tmpItem = new Item();
+    private void LoadIcons ()
+    {
+        Sprite[] tmpIcons = Resources.LoadAll<Sprite>("Sprites/Items");
+        foreach(Sprite icon in tmpIcons)
+        {
+            icons.Add(icon.name, icon);
+        }
+    }
 
-				line = theReader.ReadLine();
-				string[] entries = line.Split(',');
+    private void LoadContainers ()
+    {
+        GameObject[] tmpContainers = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
+        foreach(GameObject container in tmpContainers)
+        {
+            containers.Add(container.name, container);
+        }
+    }
 
-				if (entries.Length > 0)
-				{
-					int i = 0;
-					tmpItem.id = int.Parse(entries[i++]);
-					tmpItem.name = entries[i++];
-					tmpItem.sprite = FindSprite(entries[i++]);
-					tmpItem.model = FindModel(entries[i++]);
-					tmpItem.container = FindContainer(entries[i++]);
-					tmpItem.minPrice = float.Parse(entries[i++]);
-					tmpItem.maxPrice = float.Parse(entries[i++]);
-					tmpItem.volume = float.Parse(entries[i++]);
-					tmpItem.mass = float.Parse(entries[i++]);
-					int typeID = int.Parse(entries[i++]);
-					tmpItem.type = FindItemType(typeID);
-					tmpItem.description = entries[i];
-					
-					items.Add(tmpItem.id, tmpItem);
-				}
-				else
-				{
-					Debug.LogError("Items.txt compromised at line " + (n + 1) + ".");
-				}
-				++n;
-			} while (n < _itemsNumber);
-			theReader.Close();
-		}
-		else
-		{
-			Debug.LogError("One or more text file were not loaded correctly!");
-		}
-	}
+    private void LoadModels ()
+    {
+        GameObject[] tmpModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
+        foreach(GameObject model in tmpModels)
+        {
+            models.Add(model.name, model);
+        }
+    }
+
+    private void LoadCommodities ()
+    {
+        TextAsset file = (TextAsset) Resources.Load("Text/Items/Commodities");
+        if(file != null)
+        {
+            StringReader theReader = new StringReader(file.text);
+            int fields = theReader.ReadLine().Split('|').Length;
+            int n = 1;
+            do
+            {
+                string line;
+                Commodity tmpCommodity = new Commodity();
+
+                line = theReader.ReadLine();
+                string[] entries = line.Split('|');
+                if(entries[0] == "EOF")
+                {
+                    break;
+                }
+
+                if(entries.Length == fields)
+                {
+                    int i = 0;
+                    tmpCommodity.id = int.Parse(RemoveTabs(entries[i++]));
+                    if(!ContainsItem(tmpCommodity.id))
+                    {
+                        tmpCommodity.name = RemoveTabs(entries[i++]);
+                        tmpCommodity.icon = FindSprite(tmpCommodity.id, RemoveTabs(entries[i++]));
+                        tmpCommodity.model = FindModel(tmpCommodity.id, RemoveTabs(entries[i++]));
+                        tmpCommodity.container = FindContainer(tmpCommodity.id, RemoveTabs(entries[i++]));
+                        tmpCommodity.minPrice = float.Parse(RemoveTabs(entries[i++]));
+                        tmpCommodity.volume = float.Parse(RemoveTabs(entries[i++]));
+                        tmpCommodity.mass = float.Parse(RemoveTabs(entries[i++]));
+                        tmpCommodity.type = ItemType.Commodity;
+                        tmpCommodity.description = RemoveTabs(entries[i]);
+
+                        items.Add(tmpCommodity.id, tmpCommodity);
+                    }
+                    else
+                    {
+                        Debug.LogError("The item dictionary already contains an item with the ID '" + tmpCommodity.id + "' - LoadCommodity().");
+                    }
+                }
+                else
+                {
+                    Debug.LogError("Commodities.txt compromised at line " + n + ".");
+                }
+                n++;
+            } while(true);
+            theReader.Close();
+        }
+        else
+        {
+            Debug.LogError("Commodities.txt was not loaded successfully!");
+        }
+    }
+
+    private void LoadWeapons ()
+    {
+        TextAsset file = (TextAsset) Resources.Load("Text/Items/Weapons");
+        if(file != null)
+        {
+            StringReader theReader = new StringReader(file.text);
+            int fields = theReader.ReadLine().Split('|').Length;
+            int n = 1;
+            do
+            {
+                string line;
+                Weapon tmpWeapon = new Weapon();
+
+                line = theReader.ReadLine();
+                string[] entries = line.Split('|');
+                if(entries[0] == "EOF")
+                {
+                    break;
+                }
+
+                if(entries.Length == fields)
+                {
+                    int i = 0;
+                    tmpWeapon.id = int.Parse(RemoveTabs(entries[i++]));
+                    if(!ContainsItem(tmpWeapon.id))
+                    {
+                        tmpWeapon.name = RemoveTabs(entries[i++]);
+                        tmpWeapon.icon = FindSprite(tmpWeapon.id, RemoveTabs(entries[i++]));
+                        tmpWeapon.model = FindModel(tmpWeapon.id, RemoveTabs(entries[i++]));
+                        tmpWeapon.container = FindContainer(tmpWeapon.id, RemoveTabs(entries[i++]));
+                        tmpWeapon.minPrice = float.Parse(RemoveTabs(entries[i++]));
+                        tmpWeapon.volume = float.Parse(RemoveTabs(entries[i++]));
+                        tmpWeapon.mass = float.Parse(RemoveTabs(entries[i++]));
+                        tmpWeapon.type = ItemType.Weapon;
+                        tmpWeapon.description = RemoveTabs(entries[i++]);
+                        tmpWeapon.test = RemoveTabs(entries[i]);
+
+                        items.Add(tmpWeapon.id, tmpWeapon);
+                    }
+                    else
+                    {
+                        Debug.LogError("The item dictionary already contains an item with the ID '" + tmpWeapon.id + "' - LoadWeapons().");
+                    }
+                }
+                else
+                {
+                    Debug.LogError("Weapons.txt compromised at line " + n + ".");
+                }
+                n++;
+            } while(true);
+            theReader.Close();
+        }
+        else
+        {
+            Debug.LogError("Weapons.txt was not loaded successfully!");
+        }
+    }
+    
+    private string RemoveTabs (string str)
+    {
+        return str.Replace("\t", "");
+    }
 }

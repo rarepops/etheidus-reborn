@@ -58,7 +58,7 @@ public class ItemDatabase : MonoBehaviour
         return null;
     }
 
-    public Sprite FindSprite (int itemID, string iconID)
+    public Sprite FindIcon (int itemID, string iconID)
     {
         if(icons.ContainsKey(iconID))
         {
@@ -142,7 +142,7 @@ public class ItemDatabase : MonoBehaviour
                     if(!ContainsItem(tmpCommodity.id))
                     {
                         tmpCommodity.name = RemoveTabs(entries[i++]);
-                        tmpCommodity.icon = FindSprite(tmpCommodity.id, RemoveTabs(entries[i++]));
+                        tmpCommodity.icon = FindIcon(tmpCommodity.id, RemoveTabs(entries[i++]));
                         tmpCommodity.model = FindModel(tmpCommodity.id, RemoveTabs(entries[i++]));
                         tmpCommodity.container = FindContainer(tmpCommodity.id, RemoveTabs(entries[i++]));
                         tmpCommodity.minPrice = float.Parse(RemoveTabs(entries[i++]));
@@ -183,7 +183,7 @@ public class ItemDatabase : MonoBehaviour
             do
             {
                 string line;
-                Weapon tmpWeapon = new Weapon();
+                Turret tmpWeapon = new Turret();
 
                 line = theReader.ReadLine();
                 string[] entries = line.Split('|');
@@ -199,7 +199,7 @@ public class ItemDatabase : MonoBehaviour
                     if(!ContainsItem(tmpWeapon.id))
                     {
                         tmpWeapon.name = RemoveTabs(entries[i++]);
-                        tmpWeapon.icon = FindSprite(tmpWeapon.id, RemoveTabs(entries[i++]));
+                        tmpWeapon.icon = FindIcon(tmpWeapon.id, RemoveTabs(entries[i++]));
                         tmpWeapon.model = FindModel(tmpWeapon.id, RemoveTabs(entries[i++]));
                         tmpWeapon.container = FindContainer(tmpWeapon.id, RemoveTabs(entries[i++]));
                         tmpWeapon.minPrice = float.Parse(RemoveTabs(entries[i++]));
@@ -207,7 +207,6 @@ public class ItemDatabase : MonoBehaviour
                         tmpWeapon.mass = float.Parse(RemoveTabs(entries[i++]));
                         tmpWeapon.type = ItemType.Weapon;
                         tmpWeapon.description = RemoveTabs(entries[i++]);
-                        tmpWeapon.test = RemoveTabs(entries[i]);
 
                         items.Add(tmpWeapon.id, tmpWeapon);
                     }

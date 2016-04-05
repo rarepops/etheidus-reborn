@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class TurretTargeting : MonoBehaviour
 {
-	public Turret turret;
+	public TurretSystemManager turret;
 	public List<GameObject> targets = new List<GameObject>();
 
 	private FactionManager FM;

@@ -1,6 +1,7 @@
 using UnityEngine;
+using System.Collections;
 
-public class Weapon : Item
+public abstract class Weapon : Item
 {
-    public string test;
+    
 }

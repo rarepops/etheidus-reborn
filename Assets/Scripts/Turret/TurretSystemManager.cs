@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Turret : MonoBehaviour
+public class TurretSystemManager : MonoBehaviour
 {
 	public GameObject target;
 	public SystemsManager sm;

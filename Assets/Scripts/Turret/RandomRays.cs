@@ -3,7 +3,7 @@ using System.Collections;
 
 public class RandomRays : MonoBehaviour
 {
-	public Turret turret;
+	public TurretSystemManager turret;
 
 
 	void Update ()

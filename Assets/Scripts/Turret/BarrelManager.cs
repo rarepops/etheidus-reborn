@@ -4,7 +4,7 @@ using System.Collections;
 public class BarrelManager : MonoBehaviour
 {
 	public Barrel[] barrels;
-	public Turret turret;
+	public TurretSystemManager turret;
 
 	private int barrelCount;
 	private int barrelIterator;

@@ -39,7 +39,7 @@ public abstract class Item
     {
         get
         {
-            return ItemDatabase.ID.FindSprite(_id, _iconID);
+            return ItemDatabase.ID.FindIcon(_id, _iconID);
         }
         set
         {
@@ -125,7 +125,18 @@ public abstract class Item
         }
     }
 
-    public ItemType type;
+    public int _typeID;
+    public ItemType type
+    {
+        get
+        {
+            return (ItemType)_typeID;
+        }
+        set
+        {
+            _typeID = (int) value;
+        }
+    }
 
     [SerializeField()]
     protected string _description;
@@ -155,12 +166,13 @@ public abstract class Item
         this.description = "";
     }
 
-    public Item (string name, int id, string spriteID, string containerID, float minPrice, float volume, float mass, ItemType type, string description)
+    public Item (string name, int id, Sprite icon, GameObject container,GameObject model, float minPrice, float volume, float mass, ItemType type, string description)
     {
         this.id = id;
         this.name = name;
-        this._iconID = spriteID;
-        this._containerID = containerID;
+        this.icon = icon;
+        this.container = container;
+        this.model = model;
         this.minPrice = minPrice;
         this.volume = volume;
         this.mass = mass;
@@ -172,8 +184,9 @@ public abstract class Item
     {
         this.id = item.id;
         this.name = item.name;
-        this._iconID = item._iconID;
-        this._containerID = item._containerID;
+        this.icon = item.icon;
+        this.container = item.container;
+        this.model = item.model;
         this.minPrice = item.minPrice;
         this.volume = item.volume;
         this.mass = item.mass;

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class TurretTargeting : MonoBehaviour
 {
-	public TurretSystemManager turret;
+	public TurretSystemsManager TSM;
 	public List<GameObject> targets = new List<GameObject>();
 
 	private FactionManager FM;
@@ -12,40 +12,40 @@ public class TurretTargeting : MonoBehaviour
 	void Start ()
 	{
 		this.FM = FactionManager.FM;
-		turret.fire = false;
+		TSM.fire = false;
 	}
 
 	void Update ()
 	{
 		RaycastHit hit;
-		Ray targetRay = new Ray(transform.position, transform.forward * turret.range);
+		Ray targetRay = new Ray(transform.position, transform.forward * TSM.range);
 
 
-		if (Physics.Raycast(targetRay, out hit, turret.range))
+		if (Physics.Raycast(targetRay, out hit, TSM.range))
 		{
-			if (hit.collider.gameObject == turret.target && hit.collider != null)
+			if (hit.collider.gameObject == TSM.target && hit.collider != null)
 			{
-				turret.fire = true;
-				if (turret.debugDraw)
+				TSM.fire = true;
+				if (TSM.debugDraw)
 				{
-					Debug.DrawRay(transform.position, transform.forward * turret.range, Color.green);
+					Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.green);
 				}
 			}
 			else
 			{
-				turret.fire = false;
-				if (turret.debugDraw)
+				TSM.fire = false;
+				if (TSM.debugDraw)
 				{
-					Debug.DrawRay(transform.position, transform.forward * turret.range, Color.grey);
+					Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.grey);
 				}
 			}
 		}
 		else
 		{
-			turret.fire = false;
-			if (turret.debugDraw)
+			TSM.fire = false;
+			if (TSM.debugDraw)
 			{
-				Debug.DrawRay(transform.position, transform.forward * turret.range, Color.red);
+				Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.red);
 			}
 		}
 	}
@@ -53,16 +53,16 @@ public class TurretTargeting : MonoBehaviour
 	public void FetchTargets ()
 	{
 		targets.Clear();
-		if (turret.sm.radar != null)
+		if (TSM.sm.radar != null)
 		{
-			foreach (Collider col in turret.sm.radar.sr.triggerList)
+			foreach (Collider col in TSM.sm.radar.sr.triggerList)
 			{
 				if (col != null)
 				{
 					Signature targetSignature = col.gameObject.GetComponent<Signature>();
-					if (targetSignature != null && turret.sm.signature != null)
+					if (targetSignature != null && TSM.sm.signature != null)
 					{
-						float fs = FM.GetStanding(targetSignature.faction, turret.sm.signature.faction);
+						float fs = FM.GetStanding(targetSignature.faction, TSM.sm.signature.faction);
 
 						if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
 						{
@@ -78,7 +78,7 @@ public class TurretTargeting : MonoBehaviour
 	{
 		if (targets.Count == 0)
 		{
-			turret.target = null;
+			TSM.target = null;
 			return;
 		}
 		float minDistance = float.MaxValue;
@@ -97,6 +97,6 @@ public class TurretTargeting : MonoBehaviour
 			//ComputeClosestTarget();
 			return;
 		}
-		turret.target = tmp.transform.parent.gameObject;
+		TSM.target = tmp.transform.parent.gameObject;
 	}
 }

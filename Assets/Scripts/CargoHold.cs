@@ -19,7 +19,7 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	private Dictionary<Item, int> items=new Dictionary<Item, int>(20);
+	private Dictionary<ItemC, int> items=new Dictionary<ItemC, int>(20);
 
 	[SerializeField()]
 	private float _totalVolume;
@@ -40,7 +40,7 @@ public class CargoHold : MonoBehaviour
 		get
 		{
 			float _volume = 0;
-			foreach (Item item in items.Keys)
+			foreach (ItemC item in items.Keys)
 			{
 				_volume += item.volume * items[item];
 			}
@@ -52,7 +52,7 @@ public class CargoHold : MonoBehaviour
 		get
 		{
 			float _mass = 0;
-			foreach (Item item in items.Keys)
+			foreach (ItemC item in items.Keys)
 			{
 				_mass += item.mass * items[item];
 			}
@@ -61,7 +61,7 @@ public class CargoHold : MonoBehaviour
 	}
 
 
-	public void AddItem (Item item, int quantity, out int addedQuantity)
+	public void AddItem (ItemC item, int quantity, out int addedQuantity)
 	{
 		addedQuantity = 0;
 		if (currentVolume + item.volume * quantity <= _totalVolume)
@@ -93,7 +93,7 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	public void RemoveItem (Item item, int quantity)
+	public void RemoveItem (ItemC item, int quantity)
 	{
 		if (items[item] == quantity)
 		{
@@ -105,14 +105,14 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	public void EjectItem (Item item, int quantity)
+	public void EjectItem (ItemC item, int quantity)
 	{
 		if (quantity == 0)
 		{
 			return;
 		}
 		GameObject tmpContainer = (GameObject) Instantiate(item.container, transform.position, transform.rotation);
-		tmpContainer.GetComponent<Container>().SetContainer(item, quantity);
+		tmpContainer.GetComponent<CargoPod>().SetContainer(item, quantity);
 		if (items[item] == quantity)
 		{
 			items.Remove(item);
@@ -123,7 +123,7 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	public bool ContainsItem (Item item)
+	public bool ContainsItem (ItemC item)
 	{
 		if (items.ContainsKey(item))
 		{

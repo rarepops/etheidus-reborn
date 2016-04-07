@@ -4,7 +4,7 @@ using System.Collections;
 
 public class ButtonItem : MonoBehaviour
 {
-    public Commodity commodity = new Commodity();
+    public CommodityC commodity = new CommodityC();
     private ScrollViewItemDescription svid;
 
     void Start ()
@@ -24,7 +24,7 @@ public class ButtonItem : MonoBehaviour
         transform.GetChild(1).GetComponent<Image>().sprite = commodity.icon;
     }
 
-    public void Initialize (Commodity commodity, ScrollViewItemDescription svid)
+    public void Initialize (CommodityC commodity, ScrollViewItemDescription svid)
     {
         this.svid = svid;
         this.commodity = commodity;

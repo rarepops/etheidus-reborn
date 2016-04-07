@@ -9,7 +9,7 @@ public class ItemDatabase : MonoBehaviour
 {
     public static ItemDatabase ID;
 
-    private Dictionary<int, Item> items = new Dictionary<int, Item>();
+    private Dictionary<int, ItemC> items = new Dictionary<int, ItemC>();
     private Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
     private Dictionary<string, GameObject> models = new Dictionary<string, GameObject>();
     private Dictionary<string, GameObject> containers = new Dictionary<string, GameObject>();
@@ -48,7 +48,7 @@ public class ItemDatabase : MonoBehaviour
         return false;
     }
 
-    public Item FindItem (int itemID)
+    public ItemC FindItem (int itemID)
     {
         if(items.ContainsKey(itemID))
         {
@@ -126,7 +126,7 @@ public class ItemDatabase : MonoBehaviour
             do
             {
                 string line;
-                Commodity tmpCommodity = new Commodity();
+                CommodityC tmpCommodity = new CommodityC();
 
                 line = theReader.ReadLine();
                 string[] entries = line.Split('|');
@@ -183,7 +183,7 @@ public class ItemDatabase : MonoBehaviour
             do
             {
                 string line;
-                Turret tmpWeapon = new Turret();
+                WeaponC tmpWeapon = new WeaponC();
 
                 line = theReader.ReadLine();
                 string[] entries = line.Split('|');

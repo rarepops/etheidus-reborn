@@ -4,7 +4,7 @@ using System.Collections;
 public class BarrelManager : MonoBehaviour
 {
 	public Barrel[] barrels;
-	public TurretSystemManager turret;
+	public TurretSystemsManager TSM;
 
 	private int barrelCount;
 	private int barrelIterator;
@@ -20,7 +20,7 @@ public class BarrelManager : MonoBehaviour
 			{
 				barrels[i] = transform.GetChild(i).GetChild(0).GetComponent<Barrel>();
 			}
-			barrels[i].turret = this.turret;
+			barrels[i].turret = this.TSM;
 		}
 	}
 
@@ -38,31 +38,31 @@ public class BarrelManager : MonoBehaviour
 	{
 		while (true)
 		{
-			if (turret.fire)
+			if (TSM.fire)
 			{
-				if (turret.fireAllBarrels)
+				if (TSM.fireAllBarrels)
 				{
-					if (turret.sm.pp.HasCapacity(turret.calculatedEnergyRequired))
+					if (TSM.weaponHardpoint.sm.pp.HasCapacity(TSM.calculatedEnergyRequired))
 					{
-						turret.sm.pp.RemoveUnits(turret.calculatedEnergyRequired);
+						TSM.sm.pp.RemoveUnits(TSM.calculatedEnergyRequired);
 						FireAllBarrels();
 					}
 				}
 				else
 				{
-					if (turret.sm.pp.HasCapacity(turret.calculatedEnergyRequired))
+					if (TSM.sm.pp.HasCapacity(TSM.calculatedEnergyRequired))
 					{
-						turret.sm.pp.RemoveUnits(turret.calculatedEnergyRequired / barrelCount);
-					StartCoroutine(GetNextBarrel().FireVolley(turret.bulletCount));
+						TSM.sm.pp.RemoveUnits(TSM.calculatedEnergyRequired / barrelCount);
+					StartCoroutine(GetNextBarrel().FireVolley(TSM.bulletCount));
 					}
 				}
 				
-				float computeFireRate = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
-				if (turret.fireAllBarrels)
+				float computeFireRate = 60 / (TSM.fireRate - Random.Range(0, TSM.fireRate * TSM.fireRateErrorPercent / 100f));
+				if (TSM.fireAllBarrels)
 				{
 					for (int i = 1; i <= barrelCount - 1; i++)
 					{
-						float tmpCFR = 60 / (turret.fireRate - Random.Range(0, turret.fireRate * turret.fireRateErrorPercent / 100f));
+						float tmpCFR = 60 / (TSM.fireRate - Random.Range(0, TSM.fireRate * TSM.fireRateErrorPercent / 100f));
 						if (tmpCFR > computeFireRate)
 						{
 							computeFireRate = tmpCFR;
@@ -76,8 +76,8 @@ public class BarrelManager : MonoBehaviour
 				}
 			}
 			yield return new WaitForEndOfFrame();
-			turret.tt.FetchTargets();
-			turret.tt.ComputeClosestTarget();
+			TSM.tt.FetchTargets();
+			TSM.tt.ComputeClosestTarget();
 		}
 	}
 
@@ -85,7 +85,7 @@ public class BarrelManager : MonoBehaviour
 	{
 		for (int i = 0; i < barrelCount; i++)
 		{
-			StartCoroutine(barrels[i].FireVolley(turret.bulletCount));
+			StartCoroutine(barrels[i].FireVolley(TSM.bulletCount));
 		}
 	}
 

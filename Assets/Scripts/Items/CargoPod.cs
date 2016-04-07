@@ -1,9 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Class that manages item containers.
+/// Class that manages item pods.
 /// </summary>
-public class Container : MonoBehaviour
+public class CargoPod : MonoBehaviour
 {
 	[SerializeField()]
 	private int _quantity;
@@ -27,7 +27,7 @@ public class Container : MonoBehaviour
 		}
 	}
 
-	private Item item;
+	private ItemC item;
 	private GameObject containerModel;
 
 
@@ -42,7 +42,7 @@ public class Container : MonoBehaviour
 		containerModel.transform.parent = transform;
 	}
 
-	public void SetContainer (Item item, int quantity)
+	public void SetContainer (ItemC item, int quantity)
 	{
 		this.item = item;
 		this.quantity = quantity;
@@ -50,7 +50,7 @@ public class Container : MonoBehaviour
 		GenerateContainer();
 	}
 
-	public void SetContainer (Container container)
+	public void SetContainer (CargoPod container)
 	{
 		this.item = container.item;
 		this.quantity = container.quantity;

@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>
 /// Class that holds information about an item.
 /// </summary>
-public abstract class Item
+public abstract class ItemC
 {
     [SerializeField()]
     protected int _id;
@@ -153,12 +153,12 @@ public abstract class Item
     }
 
 
-    public Item ()
+    public ItemC ()
     {
         this.id = 0;
         this.name = "";
-        this._iconID = "";
-        this._containerID = "";
+        this.icon = ItemDatabase.ID.FindIcon(id,"Undefined");
+        this.container = ItemDatabase.ID.FindContainer(id, "Undefined");
         this.minPrice = 0;
         this.volume = 0;
         this.mass = 0;
@@ -166,7 +166,7 @@ public abstract class Item
         this.description = "";
     }
 
-    public Item (string name, int id, Sprite icon, GameObject container,GameObject model, float minPrice, float volume, float mass, ItemType type, string description)
+    public ItemC (string name, int id, Sprite icon, GameObject container,GameObject model, float minPrice, float volume, float mass, ItemType type, string description)
     {
         this.id = id;
         this.name = name;
@@ -180,7 +180,7 @@ public abstract class Item
         this.description = description;
     }
 
-    public Item (Item item)
+    public ItemC (ItemC item)
     {
         this.id = item.id;
         this.name = item.name;

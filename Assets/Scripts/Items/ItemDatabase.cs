@@ -14,6 +14,12 @@ public class ItemDatabase : MonoBehaviour
     private Dictionary<string, GameObject> models = new Dictionary<string, GameObject>();
     private Dictionary<string, GameObject> containers = new Dictionary<string, GameObject>();
 
+    private string textDatabaseLocation = "Text/Items/";
+    private string prefabDatabaseLocation = "Prefabs/Items/";
+
+    private string[] prefabsToLoad = { "Containers", "Models" };
+    private string[] textToLoad = { "Commodities", "Weapons" };
+
 
     void Awake ()
     {
@@ -32,11 +38,21 @@ public class ItemDatabase : MonoBehaviour
 
     private void Initialize ()
     {
+        items.Clear();
+        icons.Clear();
+        models.Clear();
+        containers.Clear();
+
         LoadIcons();
-        LoadModels();
-        LoadContainers();
-        LoadCommodities();
-        LoadWeapons();
+
+        for(int i = 0; i < prefabsToLoad.Length; i++)
+        {
+            LoadPrefabs(prefabsToLoad[i]);
+        }
+        for(int i = 0; i < textToLoad.Length; i++)
+        {
+            LoadFromText(textToLoad[i]);
+        }
     }
 
     public bool ContainsItem (int itemID)
@@ -97,27 +113,109 @@ public class ItemDatabase : MonoBehaviour
         }
     }
 
-    private void LoadContainers ()
+    private void LoadPrefabs (string toLoad)
     {
-        GameObject[] tmpContainers = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
-        foreach(GameObject container in tmpContainers)
+        GameObject[] tmpPrefabs = Resources.LoadAll<GameObject>(prefabDatabaseLocation + toLoad);
+        foreach(GameObject prefab in tmpPrefabs)
         {
-            containers.Add(container.name, container);
+            switch(toLoad)
+            {
+                case "Containers":
+                {
+                    containers.Add(prefab.name, prefab);
+                    break;
+                }
+                case "Models":
+                {
+                    models.Add(prefab.name, prefab);
+                    break;
+                }
+                default:
+                {
+                    Debug.LogError("Unknown prefab: " + toLoad);
+                    break;
+                }
+            }
         }
     }
 
-    private void LoadModels ()
-    {
-        GameObject[] tmpModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
-        foreach(GameObject model in tmpModels)
-        {
-            models.Add(model.name, model);
-        }
-    }
+    //private void LoadContainers ()
+    //{
+    //    GameObject[] tmpContainers = Resources.LoadAll<GameObject>("Prefabs/Items/Containers");
+    //    foreach(GameObject container in tmpContainers)
+    //    {
+    //        containers.Add(container.name, container);
+    //    }
+    //}
 
-    private void LoadCommodities ()
+    //private void LoadModels ()
+    //{
+    //    GameObject[] tmpModels = Resources.LoadAll<GameObject>("Prefabs/Items/Models");
+    //    foreach(GameObject model in tmpModels)
+    //    {
+    //        models.Add(model.name, model);
+    //    }
+    //}
+
+    //private void LoadCommodities ()
+    //{
+    //    TextAsset file = (TextAsset) Resources.Load("Text/Items/Commodities");
+    //    if(file != null)
+    //    {
+    //        StringReader theReader = new StringReader(file.text);
+    //        int fields = theReader.ReadLine().Split('|').Length;
+    //        int n = 1;
+    //        do
+    //        {
+    //            string line;
+    //            CommodityC tmpCommodity = new CommodityC();
+
+    //            line = theReader.ReadLine();
+    //            string[] entries = line.Split('|');
+    //            if(entries[0] == "EOF")
+    //            {
+    //                break;
+    //            }
+
+    //            if(entries.Length == fields)
+    //            {
+    //                int i = 0;
+    //                tmpCommodity.id = int.Parse(entries[i++]);
+    //                if(!ContainsItem(tmpCommodity.id))
+    //                {
+    //                    tmpCommodity.name = entries[i++];
+    //                    tmpCommodity.icon = FindIcon(tmpCommodity.id, entries[i++]);
+    //                    tmpCommodity.model = FindModel(tmpCommodity.id, entries[i++]);
+    //                    tmpCommodity.container = FindContainer(tmpCommodity.id, entries[i++]);
+    //                    tmpCommodity.minPrice = float.Parse(entries[i++]);
+    //                    tmpCommodity.volume = float.Parse(entries[i++]);
+    //                    tmpCommodity.mass = float.Parse(entries[i++]);
+    //                    tmpCommodity.description = RemoveTabs(entries[i]);
+
+    //                    items.Add(tmpCommodity.id, tmpCommodity);
+    //                }
+    //                else
+    //                {
+    //                    Debug.LogError("The item dictionary already contains an item with the ID '" + tmpCommodity.id + "' - LoadCommodity().");
+    //                }
+    //            }
+    //            else
+    //            {
+    //                Debug.LogError("Commodities.txt compromised at line " + n + ".");
+    //            }
+    //            n++;
+    //        } while(true);
+    //        theReader.Close();
+    //    }
+    //    else
+    //    {
+    //        Debug.LogError("Commodities.txt was not loaded successfully!");
+    //    }
+    //}
+
+    private void LoadFromText (string toLoad)
     {
-        TextAsset file = (TextAsset) Resources.Load("Text/Items/Commodities");
+        TextAsset file = (TextAsset) Resources.Load(textDatabaseLocation + toLoad);
         if(file != null)
         {
             StringReader theReader = new StringReader(file.text);
@@ -126,9 +224,8 @@ public class ItemDatabase : MonoBehaviour
             do
             {
                 string line;
-                CommodityC tmpCommodity = new CommodityC();
 
-                line = theReader.ReadLine();
+                line = RemoveTabs(theReader.ReadLine());
                 string[] entries = line.Split('|');
                 if(entries[0] == "EOF")
                 {
@@ -138,29 +235,28 @@ public class ItemDatabase : MonoBehaviour
                 if(entries.Length == fields)
                 {
                     int i = 0;
-                    tmpCommodity.id = int.Parse(RemoveTabs(entries[i++]));
-                    if(!ContainsItem(tmpCommodity.id))
+                    switch(toLoad)
                     {
-                        tmpCommodity.name = RemoveTabs(entries[i++]);
-                        tmpCommodity.icon = FindIcon(tmpCommodity.id, RemoveTabs(entries[i++]));
-                        tmpCommodity.model = FindModel(tmpCommodity.id, RemoveTabs(entries[i++]));
-                        tmpCommodity.container = FindContainer(tmpCommodity.id, RemoveTabs(entries[i++]));
-                        tmpCommodity.minPrice = float.Parse(RemoveTabs(entries[i++]));
-                        tmpCommodity.volume = float.Parse(RemoveTabs(entries[i++]));
-                        tmpCommodity.mass = float.Parse(RemoveTabs(entries[i++]));
-                        tmpCommodity.type = ItemType.Commodity;
-                        tmpCommodity.description = RemoveTabs(entries[i]);
-
-                        items.Add(tmpCommodity.id, tmpCommodity);
-                    }
-                    else
-                    {
-                        Debug.LogError("The item dictionary already contains an item with the ID '" + tmpCommodity.id + "' - LoadCommodity().");
+                        case "Commodity":
+                        {
+                            AddItem( new CommodityC(entries, out i));
+                            break;
+                        }
+                        case "Weapons":
+                        {
+                            AddItem( new CommodityC(entries, out i));
+                            break;
+                        }
+                        default:
+                        {
+                            Debug.LogError(" ");
+                            break;
+                        }
                     }
                 }
                 else
                 {
-                    Debug.LogError("Commodities.txt compromised at line " + n + ".");
+                    Debug.LogError(toLoad + ".txt compromised at line " + n + ".");
                 }
                 n++;
             } while(true);
@@ -168,69 +264,60 @@ public class ItemDatabase : MonoBehaviour
         }
         else
         {
-            Debug.LogError("Commodities.txt was not loaded successfully!");
+            Debug.LogError(toLoad + ".txt was not loaded successfully!");
         }
     }
 
-    private void LoadWeapons ()
-    {
-        TextAsset file = (TextAsset) Resources.Load("Text/Items/Weapons");
-        if(file != null)
-        {
-            StringReader theReader = new StringReader(file.text);
-            int fields = theReader.ReadLine().Split('|').Length;
-            int n = 1;
-            do
-            {
-                string line;
-                WeaponC tmpWeapon = new WeaponC();
+    //private CommodityC ProcessCommodity (string[] entries)
+    //{
+    //    CommodityC tmpCommodity = new CommodityC();
+    //    int i = 0;
 
-                line = theReader.ReadLine();
-                string[] entries = line.Split('|');
-                if(entries[0] == "EOF")
-                {
-                    break;
-                }
+    //    tmpCommodity.id = int.Parse(entries[i++]);
+    //    tmpCommodity.name = entries[i++];
+    //    tmpCommodity.icon = FindIcon(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.model = FindModel(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.container = FindContainer(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.minPrice = float.Parse(entries[i++]);
+    //    tmpCommodity.volume = float.Parse(entries[i++]);
+    //    tmpCommodity.mass = float.Parse(entries[i++]);
+    //    tmpCommodity.description = entries[i];
 
-                if(entries.Length == fields)
-                {
-                    int i = 0;
-                    tmpWeapon.id = int.Parse(RemoveTabs(entries[i++]));
-                    if(!ContainsItem(tmpWeapon.id))
-                    {
-                        tmpWeapon.name = RemoveTabs(entries[i++]);
-                        tmpWeapon.icon = FindIcon(tmpWeapon.id, RemoveTabs(entries[i++]));
-                        tmpWeapon.model = FindModel(tmpWeapon.id, RemoveTabs(entries[i++]));
-                        tmpWeapon.container = FindContainer(tmpWeapon.id, RemoveTabs(entries[i++]));
-                        tmpWeapon.minPrice = float.Parse(RemoveTabs(entries[i++]));
-                        tmpWeapon.volume = float.Parse(RemoveTabs(entries[i++]));
-                        tmpWeapon.mass = float.Parse(RemoveTabs(entries[i++]));
-                        tmpWeapon.type = ItemType.Weapon;
-                        tmpWeapon.description = RemoveTabs(entries[i++]);
+    //    return tmpCommodity;
+    //}
 
-                        items.Add(tmpWeapon.id, tmpWeapon);
-                    }
-                    else
-                    {
-                        Debug.LogError("The item dictionary already contains an item with the ID '" + tmpWeapon.id + "' - LoadWeapons().");
-                    }
-                }
-                else
-                {
-                    Debug.LogError("Weapons.txt compromised at line " + n + ".");
-                }
-                n++;
-            } while(true);
-            theReader.Close();
-        }
-        else
-        {
-            Debug.LogError("Weapons.txt was not loaded successfully!");
-        }
-    }
-    
+    //private WeaponC ProcessWeapon (string[] entries)
+    //{
+    //    WeaponC tmpCommodity = new WeaponC();
+    //    int i = 0;
+
+    //    tmpCommodity.id = int.Parse(entries[i++]);
+    //    tmpCommodity.name = entries[i++];
+    //    tmpCommodity.icon = FindIcon(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.model = FindModel(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.container = FindContainer(tmpCommodity.id, entries[i++]);
+    //    tmpCommodity.minPrice = float.Parse(entries[i++]);
+    //    tmpCommodity.volume = float.Parse(entries[i++]);
+    //    tmpCommodity.mass = float.Parse(entries[i++]);
+    //    tmpCommodity.description = entries[i];
+
+    //    return tmpCommodity;
+    //}
+
     private string RemoveTabs (string str)
     {
         return str.Replace("\t", "");
+    }
+
+    private void AddItem (ItemC item)
+    {
+        if(!ContainsItem(item.id))
+        {
+            items.Add(item.id, item);
+        }
+        else
+        {
+            Debug.LogError("The item dictionary already contains an item with the ID '" + item.id + "'");
+        }
     }
 }

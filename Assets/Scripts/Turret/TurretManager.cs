@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class TurretSystemsManager : Equipment, IDamageable, IDestroyable, IRepairable
+public class TurretManager : Equipment, IDamageable, IDestroyable, IRepairable
 {
     /*public GameObject target;
 	public SystemsManager sm;
@@ -10,29 +10,29 @@ public class TurretSystemsManager : Equipment, IDamageable, IDestroyable, IRepai
 	public GameObject gun;
 
 	[Space(10)]
-	//public bool fire;
-	//public bool fireAllBarrels;
+	public bool fire;
+	public bool fireAllBarrels;
 	[Range(15f, 3000f)]
-	//public float fireRate;
+	public float fireRate;
 	[Range(0, 50)]
-	//public float fireRateErrorPercent;
+	public float fireRateErrorPercent;
 	[Range(1, 24)]
-	//public int bulletCount;
-	//public float baseEnergyRequired;
+	public int bulletCount;
+	public float baseEnergyRequired;
 	public float calculatedEnergyRequired;
 
 	[Space(10)]
-	//public float degreesPerSecond;
-	//public float gunDegreesPerSecond;
-	//public float maxGunAngle;
+	public float degreesPerSecond;
+	public float gunDegreesPerSecond;
+	public float maxGunAngle;
 	[Range(1, 180)]
-	//public float maxTurretAngle;
+	public float maxTurretAngle;
 
 	[Space(10)]
 	[Range(1, 179)]
-	//public float spreadAngle;
-	//public float baseForce;
-	//public float force;
+	public float spreadAngle;
+	public float baseForce;
+	public float force;
     public bool advancedTargeting;
 	public bool debugDraw;
 
@@ -70,7 +70,7 @@ public class TurretSystemsManager : Equipment, IDamageable, IDestroyable, IRepai
 		force = baseForce;
 	}*/
     public WeaponHardpoint weaponHardpoint;
-    public bool isAttached
+    public bool isOccupied
     {
         get
         {

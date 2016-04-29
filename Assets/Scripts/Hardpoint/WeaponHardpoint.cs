@@ -17,8 +17,8 @@ public class WeaponHardpoint : Hardpoint
 			isOccupied = true;
 			equipmentInstance = (GameObject) Instantiate(equipmentPrefab, transform.position, transform.rotation);
 			equipmentInstance.transform.parent = transform;
-			equipmentInstance.GetComponent<TurretSystemsManager>().turret.maxTurretAngle = maxTurretAngle;
-            equipmentInstance.GetComponent<TurretSystemsManager>().weaponHardpoint = this;
+			equipmentInstance.GetComponent<TurretManager>().turret.maxTurretAngle = maxTurretAngle;
+            equipmentInstance.GetComponent<TurretManager>().weaponHardpoint = this;
         }
 	}
 
@@ -27,7 +27,7 @@ public class WeaponHardpoint : Hardpoint
 		if (equipmentInstance != null)
 		{
 			equipmentInstance.transform.parent = null;
-            equipmentInstance.GetComponent<TurretSystemsManager>().weaponHardpoint = null;
+            equipmentInstance.GetComponent<TurretManager>().weaponHardpoint = null;
 		}
 		isOccupied = false;
 	}

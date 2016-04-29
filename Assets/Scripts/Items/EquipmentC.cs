@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 public abstract class EquipmentC : ItemC
 {
@@ -17,18 +16,40 @@ public abstract class EquipmentC : ItemC
         }
     }
 
-    public EquipmentC () :base()
+    public int _equipmentTypeID;
+    public EquipmentType equipmentType
     {
-        health = 1;
+        get
+        {
+            return (EquipmentType) _equipmentTypeID;
+        }
+        set
+        {
+            _equipmentTypeID = (int) value;
+        }
     }
 
-    public EquipmentC (string name, int id,Sprite icon,GameObject container,GameObject model,float minPrice,float volume,float mass,ItemType type,string description,float health):base(name,id,icon,container,model,minPrice,volume,mass,type,description)
+    public EquipmentC () : base()
+    {
+        this.health = 1;
+        this.equipmentType = 0;
+    }
+
+    public EquipmentC (string name, int id, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass, string description, float health, EquipmentType equipmentType) : base(name, id, icon, container, model, minPrice, volume, mass, description)
     {
         this.health = health;
+        this.equipmentType = equipmentType;
     }
 
-    public EquipmentC (EquipmentC equipment):base(equipment)
+    public EquipmentC (EquipmentC equipment) : base(equipment)
     {
         this.health = equipment.health;
+        this.equipmentType = equipment.equipmentType;
+    }
+
+    public EquipmentC (string[] entries, out int i) : base(entries, out i)
+    {
+        this.health = float.Parse(entries[i++]);
+        this.equipmentType = (EquipmentType) int.Parse(entries[i++]);
     }
 }

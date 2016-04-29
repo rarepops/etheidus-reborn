@@ -4,7 +4,7 @@ using System.Collections;
 public class Barrel : MonoBehaviour
 {
 	public RandomRays rr;
-	public TurretSystemsManager turret;
+	public TurretManager turret;
 
 
 	void Start ()

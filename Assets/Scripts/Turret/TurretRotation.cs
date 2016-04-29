@@ -3,7 +3,7 @@ using System.Collections;
 
 public class TurretRotation : MonoBehaviour
 {
-    public TurretSystemsManager TSM;
+    public TurretManager TSM;
 
     private Quaternion qTurret;
     private Quaternion qGun;

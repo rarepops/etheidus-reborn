@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Class that holds information about an item.
-/// </summary>
 public abstract class ItemC
 {
     [SerializeField()]
@@ -25,6 +22,7 @@ public abstract class ItemC
     {
         get
         {
+            
             return _name;
         }
         set
@@ -125,19 +123,6 @@ public abstract class ItemC
         }
     }
 
-    public int _typeID;
-    public ItemType type
-    {
-        get
-        {
-            return (ItemType)_typeID;
-        }
-        set
-        {
-            _typeID = (int) value;
-        }
-    }
-
     [SerializeField()]
     protected string _description;
     public string description
@@ -157,16 +142,15 @@ public abstract class ItemC
     {
         this.id = 0;
         this.name = "";
-        this.icon = ItemDatabase.ID.FindIcon(id,"Undefined");
+        this.icon = ItemDatabase.ID.FindIcon(id, "Undefined");
         this.container = ItemDatabase.ID.FindContainer(id, "Undefined");
         this.minPrice = 0;
         this.volume = 0;
         this.mass = 0;
-        this.type = ItemType.Undefined;
         this.description = "";
     }
 
-    public ItemC (string name, int id, Sprite icon, GameObject container,GameObject model, float minPrice, float volume, float mass, ItemType type, string description)
+    public ItemC (string name, int id, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass, string description)
     {
         this.id = id;
         this.name = name;
@@ -176,7 +160,6 @@ public abstract class ItemC
         this.minPrice = minPrice;
         this.volume = volume;
         this.mass = mass;
-        this.type = type;
         this.description = description;
     }
 
@@ -190,7 +173,20 @@ public abstract class ItemC
         this.minPrice = item.minPrice;
         this.volume = item.volume;
         this.mass = item.mass;
-        this.type = item.type;
         this.description = item.description;
+    }
+
+    public ItemC (string[] entries, out int i)
+    {
+        i = 0;
+        this.id = int.Parse(entries[i++]);
+        this.name = entries[i++];
+        this.icon = ItemDatabase.ID.FindIcon(this.id, entries[i++]);
+        this.model = ItemDatabase.ID.FindModel(this.id, entries[i++]);
+        this.container = ItemDatabase.ID.FindContainer(this.id, entries[i++]);
+        this.minPrice = float.Parse(entries[i++]);
+        this.volume = float.Parse(entries[i++]);
+        this.mass = float.Parse(entries[i++]);
+        this.description = entries[i++];
     }
 }

@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b51e8b0b120d7d6449f7555450f8735d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  TSM: {fileID: 0}
   targets: []
 --- !u!114 &11447880
 MonoBehaviour:
@@ -595,7 +595,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   barrels: []
-  turret: {fileID: 0}
+  TSM: {fileID: 0}
 --- !u!114 &11467504
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -619,7 +619,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36063a6a16b70c4a8e5d0073bee4ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  TSM: {fileID: 0}
 --- !u!114 &11496444
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -631,29 +631,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a2de8b47f8fc184d845398bfda006a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  sm: {fileID: 0}
-  projectile: {fileID: 105488, guid: 8f9c1932e002387458a8053500877964, type: 2}
+  weaponHardpoint: {fileID: 0}
   gun: {fileID: 115656}
-  fire: 0
-  fireAllBarrels: 0
-  fireRate: 90
-  fireRateErrorPercent: 5
-  bulletCount: 3
-  baseEnergyRequired: 125
-  calculatedEnergyRequired: 0
-  degreesPerSecond: 45
-  gunDegreesPerSecond: 45
-  maxGunAngle: 15
-  maxTurretAngle: 90
-  spreadAngle: 10
-  baseForce: 10
-  force: 0
-  advancedTargeting: 0
-  debugDraw: 1
-  tr: {fileID: 11493816}
-  tt: {fileID: 11417364}
-  bm: {fileID: 11447880}
+  debugDraw: 0
 --- !u!1001 &100100000
 Prefab:
   m_ObjectHideFlags: 1

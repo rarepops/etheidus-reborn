@@ -4,12 +4,12 @@ using System.Collections;
 
 public class ScrollViewItemDescription : MonoBehaviour
 {
-	public GameObject textArea;
+    public GameObject textArea;
 
 
-	public void SetDescription (ItemC item)
-	{
-		string tmpString = string.Format("Name:{0}\nDescription:{1}\nItem Type:{2}\nMin Price:{3}\nMaxPrice:{4}\nMass:{5}\nVolume:{6}", item.name,item.description,item.minPrice,item.maxPrice,item.mass,item.volume);
-		textArea.GetComponent<Text>().text = tmpString;
-	}
+    public void SetDescription (ItemC item)
+    {
+        string tmpString = string.Format("Name:{0}\nDescription:{1}\nMin Price:{2}\nMaxPrice:{3}\nMass:{4}\nVolume:{5}", item.name, item.description, item.minPrice, item.maxPrice, item.mass, item.volume);
+        textArea.GetComponent<Text>().text = tmpString;
+    }
 }

@@ -4,7 +4,7 @@ using System.Collections;
 
 public class ButtonItem : MonoBehaviour
 {
-    public CommodityC commodity = new CommodityC();
+    public CommodityC commodity;
     private ScrollViewItemDescription svid;
 
     void Start ()

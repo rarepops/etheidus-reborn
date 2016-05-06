@@ -41,7 +41,7 @@ public class Barrel : MonoBehaviour
 
 	void FireProjectile ()
 	{
-		GameObject tmp = (GameObject) Instantiate(turret.projectile, transform.position, transform.rotation);
-		tmp.GetComponent<Projectile>().SetAfterFire(turret.force, turret.target.transform,rr.GetV3(),transform.root.gameObject);
+		//GameObject tmp = (GameObject) Instantiate(turret.projectile, transform.position, transform.rotation);
+		//tmp.GetComponent<Projectile>().SetAfterFire(turret.force, turret.target.transform,rr.GetV3(),transform.root.gameObject);
 	}
 }

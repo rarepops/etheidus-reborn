@@ -11,67 +11,67 @@ public class TurretTargeting : MonoBehaviour
 
 	void Start ()
 	{
-		this.FM = FactionManager.FM;
+		this.FM = FactionManager.instance;
 		TSM.fire = false;
 	}
 
 	void Update ()
 	{
 		RaycastHit hit;
-		Ray targetRay = new Ray(transform.position, transform.forward * TSM.range);
+		//Ray targetRay = new Ray(transform.position, transform.forward * TSM.range);
 
 
-		if (Physics.Raycast(targetRay, out hit, TSM.range))
-		{
-			if (hit.collider.gameObject == TSM.target && hit.collider != null)
-			{
-				TSM.fire = true;
-				if (TSM.debugDraw)
-				{
-					Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.green);
-				}
-			}
-			else
-			{
-				TSM.fire = false;
-				if (TSM.debugDraw)
-				{
-					Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.grey);
-				}
-			}
-		}
-		else
-		{
-			TSM.fire = false;
-			if (TSM.debugDraw)
-			{
-				Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.red);
-			}
-		}
-	}
+        //if(Physics.Raycast(targetRay, out hit, TSM.range))
+        //{
+        //    if(hit.collider.gameObject == TSM.target && hit.collider != null)
+        //    {
+        //        TSM.fire = true;
+        //        if(TSM.debugDraw)
+        //        {
+        //            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.green);
+        //        }
+        //    }
+        //    else
+        //    {
+        //        TSM.fire = false;
+        //        if(TSM.debugDraw)
+        //        {
+        //            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.grey);
+        //        }
+        //    }
+        //}
+        //else
+        //{
+        //    TSM.fire = false;
+        //    if(TSM.debugDraw)
+        //    {
+        //        Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.red);
+        //    }
+        //}
+    }
 
 	public void FetchTargets ()
 	{
 		targets.Clear();
-		if (TSM.sm.radar != null)
-		{
-			foreach (Collider col in TSM.sm.radar.sr.triggerList)
-			{
-				if (col != null)
-				{
-					Signature targetSignature = col.gameObject.GetComponent<Signature>();
-					if (targetSignature != null && TSM.sm.signature != null)
-					{
-						float fs = FM.GetStanding(targetSignature.faction, TSM.sm.signature.faction);
+		//if (TSM.sm.radar != null)
+		//{
+		//	foreach (Collider col in TSM.sm.radar.sr.triggerList)
+		//	{
+		//		if (col != null)
+		//		{
+		//			Signature targetSignature = col.gameObject.GetComponent<Signature>();
+		//			if (targetSignature != null && TSM.sm.signature != null)
+		//			{
+		//				float fs = FM.GetStanding(targetSignature.faction, TSM.sm.signature.faction);
 
-						if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
-						{
-							targets.Add(col.gameObject);
-						}
-					}
-				}
-			}
-		}
+		//				if (FM.FloatToStanding(fs) == FactionStanding.Hostile)
+		//				{
+		//					targets.Add(col.gameObject);
+		//				}
+		//			}
+		//		}
+		//	}
+		//}
 	}
 
 	public void ComputeClosestTarget ()

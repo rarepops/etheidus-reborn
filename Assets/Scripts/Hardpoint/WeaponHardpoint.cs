@@ -12,12 +12,11 @@ public class WeaponHardpoint : Hardpoint
 
 	public override void Attach ()
 	{
-		if (equipmentPrefab != null && !isOccupied)
+		if (equipmentPrefab != null && !isOccupied && equipmentPrefab.activeSelf==true)
 		{
 			isOccupied = true;
 			equipmentInstance = (GameObject) Instantiate(equipmentPrefab, transform.position, transform.rotation);
 			equipmentInstance.transform.parent = transform;
-			equipmentInstance.GetComponent<TurretManager>().turret.maxTurretAngle = maxTurretAngle;
             equipmentInstance.GetComponent<TurretManager>().weaponHardpoint = this;
         }
 	}

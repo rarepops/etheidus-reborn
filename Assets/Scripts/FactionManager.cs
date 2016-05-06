@@ -10,7 +10,7 @@ using System.IO;
 /// TODO: 2) Aid Faction class in implementing it's shit
 public class FactionManager : MonoBehaviour
 {
-	public static FactionManager FM;
+	public static FactionManager instance;
 
 	[SerializeField()]
 	private int _factionsNumber;
@@ -35,16 +35,16 @@ public class FactionManager : MonoBehaviour
 
 
 	void Awake ()
-	{
-		if (FM != null)
-		{
-			Destroy(FM);
-		}
-		else
-		{
-			FM = this;
-		}
-		DontDestroyOnLoad(this);
+    {
+        if(instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(this);
+        }
+        DontDestroyOnLoad(this);
 
 		Load();
 	}

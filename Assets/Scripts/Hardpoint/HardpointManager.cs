@@ -33,21 +33,21 @@ public class HardpointManager : MonoBehaviour
 				Hardpoint tmpH = tmpChild.GetComponent<Hardpoint>();
 				if (tmpH != null)
 				{
-					if (tmpH.type == HardpointType.Radar)
+					if (tmpH.type == EquipmentType.Radar)
 					{
 						radar = tmpH;
 						radar.sm = sm;
 					}
 					else
 					{
-						if (tmpH.type == HardpointType.Shield)
+						if (tmpH.type == EquipmentType.Shield)
 						{
 							shield = tmpH;
 							shield.sm = sm;
 						}
 						else
 						{
-							if (tmpH.type == HardpointType.Afterburner)
+							if (tmpH.type == EquipmentType.Afterburner)
 							{
 								afterburner = tmpH;
 								afterburner.sm = sm;

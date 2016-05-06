@@ -26,42 +26,42 @@ public class Faction
 	{
 		get
 		{
-			return FactionManager.FM.GetFactionName(mainFaction);
+			return FactionManager.instance.GetFactionName(mainFaction);
 		}
 	}
 	public string description
 	{
 		get
 		{
-			return FactionManager.FM.GetFactionDescription(mainFaction);
+			return FactionManager.instance.GetFactionDescription(mainFaction);
 		}
 	}
 	public string allies
 	{
 		get
 		{
-			return FactionManager.FM.GetFactionAllies(mainFaction);
+			return FactionManager.instance.GetFactionAllies(mainFaction);
 		}
 	}
 	public string enemies
 	{
 		get
 		{
-			return FactionManager.FM.GetFactionEnemies(mainFaction);
+			return FactionManager.instance.GetFactionEnemies(mainFaction);
 		}
 	}
 	public Sprite sprite
 	{
 		get
 		{
-			return FactionManager.FM.FindSprite(name);
+			return FactionManager.instance.FindSprite(name);
 		}
 	}
 
 	
 	public void InitializeStanding ()
 	{
-		FactionManager.FM.CopyStanding(ref standing, mainFaction);
+		FactionManager.instance.CopyStanding(ref standing, mainFaction);
 	}
 
 	public float GetStanding (int factionID)

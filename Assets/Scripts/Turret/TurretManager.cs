@@ -107,9 +107,9 @@ public class TurretManager : Equipment, IDamageable, IDestroyable, IRepairable
         {
             if(weaponHardpoint != null)
             {
-                return (weaponHardpoint.maxTurretAngle < turret.maxTurretAngle ? weaponHardpoint.maxTurretAngle : turret.maxTurretAngle);
+				return weaponHardpoint.maxTurretAngle;
             }
-            return turret.maxTurretAngle;
+            return 180;
         }
     }
 

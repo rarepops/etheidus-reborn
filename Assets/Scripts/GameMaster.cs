@@ -9,13 +9,13 @@ public class GameMaster : MonoBehaviour
 
     void Awake()
     {
-        if(instance != null)
+        if(instance == null)
         {
-            Destroy(instance);
+            instance = this;
         }
         else
         {
-            instance = this;
+            Destroy(this);
         }
     }
 }

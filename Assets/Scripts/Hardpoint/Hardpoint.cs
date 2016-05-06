@@ -6,7 +6,7 @@ public class Hardpoint : MonoBehaviour
 	public SystemsManager sm;
 	public GameObject equipmentPrefab;
 	public bool isOccupied;
-	public HardpointType type;
+	public EquipmentType type;
 	protected GameObject equipmentInstance;
 
 
@@ -17,7 +17,7 @@ public class Hardpoint : MonoBehaviour
 			isOccupied = true;
 			equipmentInstance = (GameObject) Instantiate(equipmentPrefab, transform.position, transform.rotation);
 			equipmentInstance.transform.parent = transform;
-			if (type == HardpointType.Radar)
+			if (type == EquipmentType.Radar)
 			{
 				equipmentInstance.GetComponent<Radar>().sm = sm;
 			}

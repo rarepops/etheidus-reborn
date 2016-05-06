@@ -40,7 +40,7 @@ public class TurretRotation : MonoBehaviour
             qTurret = Quaternion.LookRotation(planePoint - transform.position, transform.up);
             Quaternion qForward = Quaternion.LookRotation(transform.parent.forward, transform.parent.up);
 
-            if(Quaternion.Angle(qTurret, qForward) <= TSM.turret.maxTurretAngle)
+            if(Quaternion.Angle(qTurret, qForward) <= TSM.maxTurretAngle)
             {
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, TSM.turret.turretDegreesPerSecond * Time.deltaTime);
             }

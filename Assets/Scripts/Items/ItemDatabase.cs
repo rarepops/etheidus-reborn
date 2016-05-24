@@ -52,7 +52,7 @@ public class ItemDatabase : MonoBehaviour
 		}
 		for(int i = 0; i < textToLoad.Length; i++)
 		{
-			LoadFromText(textToLoad[i]);
+			LoadItemsFromText(textToLoad[i]);
 		}
 	}
 	private void AddItem (ItemC item)
@@ -225,7 +225,7 @@ public class ItemDatabase : MonoBehaviour
 	//    }
 	//}
 
-	private void LoadFromText (string toLoad)
+	private void LoadItemsFromText (string toLoad)
 	{
 		TextAsset file = (TextAsset) Resources.Load(_textsLocation + toLoad);
 		if(file != null)
@@ -245,9 +245,16 @@ public class ItemDatabase : MonoBehaviour
 				}
 
 				if(entries.Length == fields)
-				{
-					int i = 0;
-					switch(toLoad)
+                {
+                    string tmpDescription = entries[fields - 1];
+                    int i = 0;
+                    for(i = entries.Length - 1; i > 0; --i)
+                    {
+                        entries[i] = entries[i - 1];
+                    }
+                    entries[0] = tmpDescription;
+                    i = 0;
+                    switch(toLoad)
 					{
 						case "Commodities":
 							{
@@ -261,7 +268,7 @@ public class ItemDatabase : MonoBehaviour
 							}
 						default:
 							{
-								Debug.LogError("OMG WTF" + toLoad);
+								Debug.LogError("ItemDatabase call error: " + toLoad);
 								break;
 							}
 					}
@@ -270,7 +277,7 @@ public class ItemDatabase : MonoBehaviour
 				{
 					Debug.LogError(toLoad + ".txt compromised at line " + n + ".");
 				}
-				n++;
+				++n;
 			} while(true);
 			theReader.Close();
 		}
@@ -319,5 +326,19 @@ public class ItemDatabase : MonoBehaviour
 	private string RemoveTabs (string str)
 	{
 		return str.Replace("\t", "");
+	}
+
+	/// <summary>
+	/// Swaps the variables
+	/// </summary>
+	/// <typeparam name="T"></typeparam>
+	/// <param name="lhs"></param>
+	/// <param name="rhs"></param>
+	public static void SwapVariables<T> (ref T lhs,ref T rhs)
+	{
+		T temp;
+		temp = lhs;
+		lhs = rhs;
+		rhs = temp;
 	}
 }

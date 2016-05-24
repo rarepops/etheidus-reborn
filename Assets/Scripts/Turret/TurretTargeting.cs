@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class TurretTargeting : MonoBehaviour
 {
-	public TurretManager TSM;
+	public TurretManager TM;
 	public List<GameObject> targets = new List<GameObject>();
 
 	private FactionManager FM;
@@ -12,7 +12,7 @@ public class TurretTargeting : MonoBehaviour
 	void Start ()
 	{
 		this.FM = FactionManager.instance;
-		TSM.fire = false;
+		//TSM.fire = false;
 	}
 
 	void Update ()
@@ -21,34 +21,34 @@ public class TurretTargeting : MonoBehaviour
 		//Ray targetRay = new Ray(transform.position, transform.forward * TSM.range);
 
 
-        //if(Physics.Raycast(targetRay, out hit, TSM.range))
-        //{
-        //    if(hit.collider.gameObject == TSM.target && hit.collider != null)
-        //    {
-        //        TSM.fire = true;
-        //        if(TSM.debugDraw)
-        //        {
-        //            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.green);
-        //        }
-        //    }
-        //    else
-        //    {
-        //        TSM.fire = false;
-        //        if(TSM.debugDraw)
-        //        {
-        //            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.grey);
-        //        }
-        //    }
-        //}
-        //else
-        //{
-        //    TSM.fire = false;
-        //    if(TSM.debugDraw)
-        //    {
-        //        Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.red);
-        //    }
-        //}
-    }
+		//if(Physics.Raycast(targetRay, out hit, TSM.range))
+		//{
+		//    if(hit.collider.gameObject == TSM.target && hit.collider != null)
+		//    {
+		//        TSM.fire = true;
+		//        if(TSM.debugDraw)
+		//        {
+		//            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.green);
+		//        }
+		//    }
+		//    else
+		//    {
+		//        TSM.fire = false;
+		//        if(TSM.debugDraw)
+		//        {
+		//            Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.grey);
+		//        }
+		//    }
+		//}
+		//else
+		//{
+		//    TSM.fire = false;
+		//    if(TSM.debugDraw)
+		//    {
+		//        Debug.DrawRay(transform.position, transform.forward * TSM.range, Color.red);
+		//    }
+		//}
+	}
 
 	public void FetchTargets ()
 	{
@@ -76,27 +76,27 @@ public class TurretTargeting : MonoBehaviour
 
 	public void ComputeClosestTarget ()
 	{
-		if (targets.Count == 0)
+		if(targets.Count == 0)
 		{
-			TSM.target = null;
+			TM.target = null;
 			return;
 		}
 		float minDistance = float.MaxValue;
 		GameObject tmp = null;
-		foreach (GameObject col in targets)
+		foreach(GameObject col in targets)
 		{
 			float distance = Vector3.Distance(col.transform.position, transform.position);
-			if (distance < minDistance)
+			if(distance < minDistance)
 			{
 				minDistance = distance;
 				tmp = col;
 			}
 		}
-		if (tmp == null)
+		if(tmp == null)
 		{
 			//ComputeClosestTarget();
 			return;
 		}
-		TSM.target = tmp.transform.parent.gameObject;
+		TM.target = tmp.transform.parent.gameObject;
 	}
 }

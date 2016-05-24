@@ -3,6 +3,7 @@ using System.Collections;
 
 public abstract class Equipment : MonoBehaviour
 {
+	Equipment equipment;
     private float _maxHealth;
     public float maxHealth
     {
@@ -36,7 +37,7 @@ public abstract class Equipment : MonoBehaviour
     {
         get
         {
-            return health / maxHealth;
+            return equipment.health / maxHealth;
         }
     }
 

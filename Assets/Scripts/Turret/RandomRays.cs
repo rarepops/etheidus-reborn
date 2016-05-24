@@ -10,23 +10,22 @@ public class RandomRays : MonoBehaviour
 	{
 		//GetComponent<Light>().range = turret.range;
 		//GetComponent<Light>().spotAngle = turret.spreadAngle;
-		if (turret.debugDraw)
+#if UNITY_EDITOR
+		for(int i = 0; i < 200; i++)
 		{
-			for (int i = 0; i < 200; i++)
-			{
-				Vector3 target;
-				//if (turret.advancedTargeting)
-				//{
-				//	target = RandomV3Concentrated(GetComponent<Light>());
+			Vector3 target;
+			//if (turret.advancedTargeting)
+			//{
+			//	target = RandomV3Concentrated(GetComponent<Light>());
 
-				//}
-				//else
-				//{
-				//	target = RandomV3Uniform(GetComponent<Light>());
-				//}
-				//Debug.DrawLine(target, target + Vector3.forward * -0.01f, Color.red, 0.5f);
-			}
+			//}
+			//else
+			//{
+			//	target = RandomV3Uniform(GetComponent<Light>());
+			//}
+			//Debug.DrawLine(target, target + Vector3.forward * -0.01f, Color.red, 0.5f);
 		}
+#endif
 	}
 
 	public Vector3 GetV3 ()

@@ -1,7 +1,9 @@
 using UnityEngine;
 
-public class ShotC
+[System.Serializable()]
+public class ShotC : ItemC
 {
+	[SerializeField()]
 	private float _shieldDamage;
 	public float shieldDamage
 	{
@@ -15,6 +17,7 @@ public class ShotC
 		}
 	}
 
+	[SerializeField()]
 	private float _hullDamage;
 	public float hullDamage
 	{
@@ -28,6 +31,7 @@ public class ShotC
 		}
 	}
 
+	[SerializeField()]
 	private float _lifetime;
 	public float lifetime
 	{
@@ -43,8 +47,22 @@ public class ShotC
 
 	public ShotC ()
 	{
-		lifetime = 0;
 		hullDamage = 0;
 		shieldDamage = 0;
+		lifetime = 0;
+	}
+
+	public ShotC (ShotC shot)
+	{
+		this.hullDamage = shot.hullDamage;
+		this.shieldDamage = shot.shieldDamage;
+		this.lifetime = shot.lifetime;
+	}
+
+	public ShotC (string[] entries, out int i) : base(entries, out i)
+	{
+		this.hullDamage = float.Parse(entries[i++]);
+		this.shieldDamage = float.Parse(entries[i++]);
+		this.lifetime = float.Parse(entries[i++]);
 	}
 }

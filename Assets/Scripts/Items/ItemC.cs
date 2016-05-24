@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[System.Serializable()]
 public abstract class ItemC
 {
 	[SerializeField()]
@@ -142,17 +143,21 @@ public abstract class ItemC
 	{
 		this.id = 0;
 		this.name = "";
-		this.icon = ItemDatabase.instance.FindIcon(id, "Undefined");
-		this.model = ItemDatabase.instance.FindModel(id, "Undefined");
-		this.container = ItemDatabase.instance.FindContainer(id, "Undefined");
+		if(ItemDatabase.instance != null)
+		{
+			this.icon = ItemDatabase.instance.FindIcon(id, "Undefined");
+			this.model = ItemDatabase.instance.FindModel(id, "Undefined");
+			this.container = ItemDatabase.instance.FindContainer(id, "Undefined");
+		}
 		this.minPrice = 0;
 		this.volume = 0;
 		this.mass = 0;
 		this.description = "";
 	}
 
-	public ItemC (string name, int id, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass, string description)
+	public ItemC (string description, int id, string name, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass)
 	{
+		this.description = description;
 		this.id = id;
 		this.name = name;
 		this.icon = icon;
@@ -161,11 +166,11 @@ public abstract class ItemC
 		this.minPrice = minPrice;
 		this.volume = volume;
 		this.mass = mass;
-		this.description = description;
 	}
 
 	public ItemC (ItemC item)
 	{
+		this.description = item.description;
 		this.id = item.id;
 		this.name = item.name;
 		this.icon = item.icon;
@@ -174,12 +179,12 @@ public abstract class ItemC
 		this.minPrice = item.minPrice;
 		this.volume = item.volume;
 		this.mass = item.mass;
-		this.description = item.description;
 	}
 
 	public ItemC (string[] entries, out int i)
 	{
 		i = 0;
+		this.description = entries[i++];
 		this.id = int.Parse(entries[i++]);
 		this.name = entries[i++];
 		this.icon = ItemDatabase.instance.FindIcon(this.id, entries[i++]);
@@ -188,6 +193,5 @@ public abstract class ItemC
 		this.minPrice = float.Parse(entries[i++]);
 		this.volume = float.Parse(entries[i++]);
 		this.mass = float.Parse(entries[i++]);
-		this.description = entries[i++];
 	}
 }

@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public abstract class EquipmentC : ItemC
+[System.Serializable()]
+public class EquipmentC : ItemC
 {
 	[SerializeField()]
 	private float _health;
@@ -13,6 +14,20 @@ public abstract class EquipmentC : ItemC
 		set
 		{
 			_health = value;
+		}
+	}
+
+	[SerializeField()]
+	private float _maxHealth;
+	public float maxHealth
+	{
+		get
+		{
+			return _maxHealth;
+		}
+		set
+		{
+			_maxHealth = value;
 		}
 	}
 
@@ -32,25 +47,33 @@ public abstract class EquipmentC : ItemC
 
 	public EquipmentC () : base()
 	{
-		this.health = 1;
+		this.maxHealth = 0;
 		this.equipmentType = 0;
 	}
 
-	public EquipmentC (string name, int id, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass, string description, float health, EquipmentType equipmentType) : base(name, id, icon, container, model, minPrice, volume, mass, description)
+	public EquipmentC (string description, int id, string name, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass, float maxHealth, EquipmentType equipmentType) : base(description, id, name, icon, container, model, minPrice, volume, mass)
 	{
-		this.health = health;
+		this.container = model;
+		this.maxHealth = maxHealth;
 		this.equipmentType = equipmentType;
 	}
 
 	public EquipmentC (EquipmentC equipment) : base(equipment)
 	{
-		this.health = equipment.health;
+		this.container = equipment.model;
+		this.maxHealth = equipment.health;
 		this.equipmentType = equipment.equipmentType;
 	}
 
 	public EquipmentC (string[] entries, out int i) : base(entries, out i)
 	{
-		this.health = float.Parse(entries[i++]);
+		this.container = model;
+		this.maxHealth = float.Parse(entries[i++]);
 		this.equipmentType = (EquipmentType) int.Parse(entries[i++]);
+	}
+
+	public void Initialize ()
+	{
+		health = maxHealth;
 	}
 }

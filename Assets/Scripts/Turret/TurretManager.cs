@@ -1,156 +1,164 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class TurretManager : Equipment, IDamageable, IDestroyable, IRepairable
+public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairable
 {
-    /*public GameObject target;
-	public SystemsManager sm;
-	[Space(10)]
-	public GameObject projectile;
-	public GameObject gun;
+	[SerializeField()]
+	public TurretC turret;
 
-	[Space(10)]
-	public bool fire;
-	public bool fireAllBarrels;
-	[Range(15f, 3000f)]
-	public float fireRate;
-	[Range(0, 50)]
-	public float fireRateErrorPercent;
-	[Range(1, 24)]
-	public int bulletCount;
-	public float baseEnergyRequired;
-	public float calculatedEnergyRequired;
+	[SerializeField()]
+	public WeaponHardpoint weaponHardpoint;
 
-	[Space(10)]
-	public float degreesPerSecond;
-	public float gunDegreesPerSecond;
-	public float maxGunAngle;
-	[Range(1, 180)]
-	public float maxTurretAngle;
-
-	[Space(10)]
-	[Range(1, 179)]
-	public float spreadAngle;
-	public float baseForce;
-	public float force;
-    public bool advancedTargeting;
-	public bool debugDraw;
-
-	[Space(10)]
-	public TurretRotation tr;
-	public TurretTargeting tt;
-	public BarrelManager bm;
-
-	public float projectileLifetime
+	public bool isAttached
 	{
 		get
 		{
-			if (projectile != null)
+			if(weaponHardpoint != null)
 			{
-				return projectile.GetComponent<Projectile>().lifetime;
+				return true;
+			}
+			return false;
+		}
+	}
+
+	public float maxTurretAngle
+	{
+		get
+		{
+			if(isAttached)
+			{
+				return weaponHardpoint.maxTurretAngle;
+			}
+			return 180;
+		}
+	}
+
+	public float calculatedFireRate
+	{
+		get
+		{
+			if(turret != null && isAttached)
+			{
+				return turret.fireRate + turret.fireRate * turret.fireRateReliability;
 			}
 			return 0;
 		}
 	}
 
-	public float range
+	public float calculatedEnergyRequired
 	{
 		get
 		{
-			return projectileLifetime * force;
+			if(turret != null && isAttached)
+			{
+				if(fireAllBarrels)
+				{
+					return turret.baseEnergyRequired * turret.barrelCount;
+				}
+				return turret.baseEnergyRequired;
+			}
+			return 0;
+		}
+	}
+
+	[SerializeField()]
+	private GameObject _target;
+	public GameObject target
+	{
+		get
+		{
+			return _target;
+		}
+		set
+		{
+			_target = value;
+		}
+	}
+
+	[SerializeField()]
+	private GameObject _gun;
+	public GameObject gun
+	{
+		get
+		{
+			return _gun;
+		}
+		set
+		{
+			_gun = value;
+		}
+	}
+
+	[SerializeField()]
+	private GameObject _projectile;
+	public GameObject projectile
+	{
+		get
+		{
+			return _projectile;
+		}
+		set
+		{
+			_projectile = value;
+		}
+	}
+
+	private bool _canFire;
+	public bool canFire
+	{
+		get
+		{
+			return _canFire;
+		}
+		set
+		{
+			_canFire = value;
+		}
+	}
+
+	private bool _fireAllBarrels;
+	public bool fireAllBarrels
+	{
+		get
+		{
+			return _fireAllBarrels;
+		}
+		set
+		{
+			_fireAllBarrels = value;
 		}
 	}
 
 	void Awake ()
 	{
-		calculatedEnergyRequired = baseEnergyRequired;
-		tr.turret = this;
-		tt.turret = this;
-		bm.turret = this;
-		force = baseForce;
-	}*/
-    public WeaponHardpoint weaponHardpoint;
-    public bool isOccupied
-    {
-        get
-        {
-            if(weaponHardpoint != null)
-            {
-                return true;
-            }
-            return false;
-        }
-    }
+		gun = transform.GetChild(0).gameObject;
+		weaponHardpoint = transform.parent.GetComponent<WeaponHardpoint>();
+	}
 
-    private GameObject _target;
-    public GameObject target
-    {
-        get
-        {
-            return _target;
-        }
-        set
-        {
-            _target = value;
-        }
-    }
+	private List<GameObject> targets = new List<GameObject>(1);
 
-    public GameObject gun;
+	public void TakeDamage (GameObject source, float amount)
+	{
+		//TODO: Implement
+	}
 
-    public TurretC turret;
+	public void DestroySequence ()
+	{
+		//TODO: Implement
+	}
 
-    public bool debugDraw;
+	public void Repair (float amount)
+	{
+		//TODO: implement
+	}
 
-    public float maxTurretAngle
-    {
-        get
-        {
-            if(weaponHardpoint != null)
-            {
-				return weaponHardpoint.maxTurretAngle;
-            }
-            return 180;
-        }
-    }
+	private void FetchTargets ()
+	{
 
-    private bool _fire;
-    public bool fire
-    {
-        get
-        {
-            return _fire;
-        }
-        set
-        {
-            _fire = value;
-        }
-    }
+	}
 
-    private bool _fireAllBarrels;
-    public bool fireAllBarrels
-    {
-        get
-        {
-            return _fireAllBarrels;
-        }
-        set
-        {
-            _fireAllBarrels = value;
-        }
-    }
+	private void ComputeClosestTarget ()
+	{
 
-    public void TakeDamage (GameObject source, float amount)
-    {
-        //TODO: Implement
-    }
-
-    public void DestroySequence ()
-    {
-        //TODO: Implement
-    }
-
-    public void Repair (float amount)
-    {
-        //TODO: implement
-    }
+	}
 }

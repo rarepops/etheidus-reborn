@@ -76,12 +76,12 @@ public class SystemsManager : MonoBehaviour, IDamageable
 	{
 		while (true)
 		{
-			pp.AddUnitCycle();
+			//pp.AddUnitCycle();
 			if (sg != null)
 			{
 				sg.AddUnitCycle();
 			}
-			hull.AddUnitCycle();
+			//hull.AddUnitCycle();
 			isUpdating = true;
 			yield return new WaitForSeconds(1f / cyclesPerSecond);
 		}

@@ -633,6 +633,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponHardpoint: {fileID: 0}
   gun: {fileID: 115656}
+  turret:
+    _id: 0
+    _name: 
+    _iconID: 
+    _containerID: 
+    _modelID: 
+    _minPrice: 0
+    _volume: 0
+    _mass: 0
+    _description: 
+    _health: 0
+    _equipmentTypeID: 0
+    _fireRate: 0
+    _fireRateErrorPercent: 0
+    _barrelCount: 0
+    _shotsPerVolley: 0
+    _baseEnergyRequired: 0
+    _spreadAngle: 0
+    _weaponTypeID: 0
+    _shotTypeID: 0
+    _turretDegreesPerSecond: 0
+    _gunDegreesPerSecond: 0
+    _maxGunAngle: 0
   debugDraw: 0
 --- !u!1001 &100100000
 Prefab:

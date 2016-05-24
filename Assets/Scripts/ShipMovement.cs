@@ -27,7 +27,7 @@ public class ShipMovement : SubSystem
 		{
 			Vector3 v3Pos = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, 100.0f));
 			qTo = Quaternion.LookRotation(v3Pos - transform.position);
-			transform.rotation = Quaternion.Slerp(transform.rotation, qTo, Time.deltaTime * speed / 100);
+			transform.rotation = Quaternion.Slerp(transform.rotation, qTo, Time.deltaTime * speed / 50);
 		}
 	}
 	

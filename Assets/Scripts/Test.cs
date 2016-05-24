@@ -1,3 +1,19 @@
+using UnityEngine;
+
+public class Test : MonoBehaviour
+{
+	void Start ()
+	{
+		int a = 3;
+		int b = (a = 2) * a;
+		int c = b * (b = 5);
+		Debug.Log(a);
+		Debug.Log(b);
+		Debug.Log(c);
+	}
+}
+
+
 //using UnityEngine;
 
 //if ENABLE_MULTIPLAYER

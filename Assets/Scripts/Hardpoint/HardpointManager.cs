@@ -66,6 +66,6 @@ public class HardpointManager : MonoBehaviour
 		{
 			wh.Attach();
 		}
-		radar.Attach();
+		//radar.Attach();
 	}
 }

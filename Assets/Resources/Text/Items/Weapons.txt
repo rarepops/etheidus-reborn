@@ -1,5 +1,5 @@
-ID	|NAME				|SPRITE_ID	|ITEM_MODEL_ID		|CONTAINER_ID	|MIN_PRICE	|VOLUME	|MASS	|DESCRIPTION				|TestString
-4	|Microprocessors	|1			|Yes				|test			|250		|1		|1		|Made from silicon			|Weapon1
-5	|Wheat				|2			|IAmAModel			|test			|25			|1		|1		|Base for most foodstuffs	|Weapon2
-6	|Pharmaceuticals	|3			|TheModelsAreReal	|test			|600		|1		|1		|Used to combat disease		|Weapon3
+ID	|NAME				|SPRITE_ID	|ITEM_MODEL_ID		|CONTAINER_ID	|MIN_PRICE	|VOLUME	|MASS	|TestString	|DESCRIPTION				
+4	|Microprocessors	|1			|Yes				|test			|250		|1		|1		|Weapon1	|Made from silicon			
+5	|Wheat				|2			|IAmAModel			|test			|25			|1		|1		|Weapon2	|Base for most foodstuffs	
+6	|Pharmaceuticals	|3			|TheModelsAreReal	|test			|600		|1		|1		|Weapon3	|Used to combat disease		
 EOF

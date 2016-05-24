@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[System.Serializable()]
 public abstract class WeaponC : EquipmentC
 {
 	[SerializeField()]
@@ -17,16 +18,30 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private float _fireRateErrorPercent;
-	public float fireRateErrorPercent
+	private float _fireRateReliability;
+	public float fireRateReliability
 	{
 		get
 		{
-			return _fireRateErrorPercent;
+			return _fireRateReliability;
 		}
 		set
 		{
-			_fireRateErrorPercent = value;
+			_fireRateReliability = value;
+		}
+	}
+
+	[SerializeField()]
+	private int _barrelCount;
+	public int barrelCount
+	{
+		get
+		{
+			return _barrelCount;
+		}
+		set
+		{
+			_barrelCount = value;
 		}
 	}
 
@@ -59,6 +74,20 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
+	private bool _trueShot;
+	public bool trueShot
+	{
+		get
+		{
+			return _trueShot;
+		}
+		set
+		{
+			_trueShot = value;
+		}
+	}
+
+	[SerializeField()]
 	private float _spreadAngle;
 	public float spreadAngle
 	{
@@ -71,7 +100,7 @@ public abstract class WeaponC : EquipmentC
 			_spreadAngle = value;
 		}
 	}
-	
+
 	[SerializeField()]
 	private int _weaponTypeID;
 	public WeaponType weaponType
@@ -99,32 +128,44 @@ public abstract class WeaponC : EquipmentC
 			_shotTypeID = (int) value;
 		}
 	}
-	
 
-	public WeaponC ():base()
-    {
+	
+	public WeaponC () : base()
+	{
 		this.fireRate = 0;
-		this.fireRateErrorPercent = 0;
+		this.fireRateReliability = 0;
+		this.barrelCount = 0;
 		this.shotsPerVolley = 0;
 		this.baseEnergyRequired = 0;
+		this.trueShot = false;
 		this.spreadAngle = 0;
 		this.weaponType = 0;
 		this.shotType = 0;
-    }
+	}
 
-    public WeaponC (WeaponC weaponC) : base(weaponC)
-    {
+	public WeaponC (WeaponC weaponC) : base(weaponC)
+	{
 		this.fireRate = weaponC.fireRate;
-		this.fireRateErrorPercent = weaponC.fireRateErrorPercent;
+		this.fireRateReliability = weaponC.fireRateReliability;
+		this.barrelCount = weaponC.barrelCount;
 		this.shotsPerVolley = weaponC.shotsPerVolley;
 		this.baseEnergyRequired = weaponC.baseEnergyRequired;
+		this.trueShot = weaponC.trueShot;
 		this.spreadAngle = weaponC.spreadAngle;
 		this.weaponType = weaponC.weaponType;
 		this.shotType = weaponC.shotType;
 	}
 
-    public WeaponC (string[] entries, out int i) : base(entries, out i)
-    {
-		// TODO: HERE
-    }
+	public WeaponC (string[] entries, out int i) : base(entries, out i)
+	{
+		this.fireRate = float.Parse(entries[i++]);
+		this.fireRateReliability = float.Parse(entries[i++]);
+		this.barrelCount = int.Parse(entries[i++]);
+		this.shotsPerVolley = int.Parse(entries[i++]);
+		this.baseEnergyRequired = float.Parse(entries[i++]);
+		this.trueShot = bool.Parse(entries[i++]);
+		this.spreadAngle = float.Parse(entries[i++]);
+		this.weaponType = (WeaponType) int.Parse(entries[i++]);
+		this.shotType = (ShotType) int.Parse(entries[i++]);
+	}
 }

@@ -230,7 +230,7 @@ Transform:
   m_LocalScale: {x: 0.05, y: 0.4, z: 0.6}
   m_Children: []
   m_Father: {fileID: 465736}
-  m_RootOrder: 0
+  m_RootOrder: 1
 --- !u!4 &402860
 Transform:
   m_ObjectHideFlags: 1
@@ -292,7 +292,7 @@ Transform:
   m_LocalScale: {x: 1, y: 0.01, z: 1}
   m_Children: []
   m_Father: {fileID: 465736}
-  m_RootOrder: 1
+  m_RootOrder: 2
 --- !u!4 &446524
 Transform:
   m_ObjectHideFlags: 1
@@ -326,12 +326,12 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 113666}
   m_LocalRotation: {x: -0.34202018, y: 0, z: 0, w: 0.9396926}
-  m_LocalPosition: {x: 0, y: 0.25, z: -0.165}
+  m_LocalPosition: {x: 0, y: 0.267, z: -0.173}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 447336}
   m_Father: {fileID: 465736}
-  m_RootOrder: 2
+  m_RootOrder: 0
 --- !u!4 &465736
 Transform:
   m_ObjectHideFlags: 1
@@ -339,12 +339,12 @@ Transform:
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 101592}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.9, y: 0.05, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children:
+  - {fileID: 448792}
   - {fileID: 400780}
   - {fileID: 421648}
-  - {fileID: 448792}
   m_Father: {fileID: 0}
   m_RootOrder: 0
 --- !u!4 &470784
@@ -630,7 +630,7 @@ Light:
   m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_Intensity: 0
   m_Range: 6
-  m_SpotAngle: 15
+  m_SpotAngle: 1
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -663,7 +663,7 @@ Light:
   m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_Intensity: 0
   m_Range: 6
-  m_SpotAngle: 15
+  m_SpotAngle: 1
   m_CookieSize: 10
   m_Shadows:
     m_Type: 0
@@ -698,7 +698,8 @@ MonoBehaviour:
   barrels:
   - {fileID: 0}
   - {fileID: 0}
-  turret: {fileID: 0}
+  TM: {fileID: 0}
+  nextShot: 0
 --- !u!114 &11410626
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -710,7 +711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e64dcc2c03483494983884867c65cdf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  barrel: {fileID: 0}
 --- !u!114 &11415078
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -722,7 +723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e64dcc2c03483494983884867c65cdf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  barrel: {fileID: 0}
 --- !u!114 &11425374
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -734,29 +735,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a2de8b47f8fc184d845398bfda006a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
-  sm: {fileID: 0}
-  projectile: {fileID: 105488, guid: 8f9c1932e002387458a8053500877964, type: 2}
-  gun: {fileID: 113666}
-  fire: 0
-  fireAllBarrels: 0
-  fireRate: 95
-  fireRateErrorPercent: 10
-  bulletCount: 1
-  baseEnergyRequired: 50
-  calculatedEnergyRequired: 0
-  degreesPerSecond: 45
-  gunDegreesPerSecond: 45
-  maxGunAngle: 50
-  maxTurretAngle: 90
-  spreadAngle: 8
-  baseForce: 10
-  force: 0
-  advancedTargeting: 1
-  debugDraw: 0
-  tr: {fileID: 11466908}
-  tt: {fileID: 11470120}
-  bm: {fileID: 11400274}
+  BM: {fileID: 11400274}
+  turret:
+    _id: 0
+    _name: 
+    _iconID: 
+    _containerID: 
+    _modelID: 
+    _minPrice: 0
+    _volume: 0
+    _mass: 0
+    _description: 
+    _health: 0
+    _maxHealth: 0
+    _equipmentType: 1
+    _fireRate: 240
+    _fireRateErrorPercent: 0
+    _shotsPerVolley: 1
+    _baseEnergyRequired: 0
+    _trueShot: 0
+    _spreadAngle: 23
+    _weaponType: 2
+    _supportedShotType: 2
+    _turretDegreesPerSecond: 45
+    _gunDegreesPerSecond: 45
+    _maxGunAngle: 45
+  weaponHardpoint: {fileID: 0}
+  _range: 7
+  _force: 3
+  _barrelCount: 0
+  _target: {fileID: 0}
+  _gun: {fileID: 0}
+  _projectile: {fileID: 105488, guid: 8f9c1932e002387458a8053500877964, type: 2}
+  _canFire: 0
+  _fireAllBarrels: 0
 --- !u!114 &11466908
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -768,7 +780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36063a6a16b70c4a8e5d0073bee4ea6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  TM: {fileID: 0}
 --- !u!114 &11467832
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -780,20 +792,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab4b42b996ba44945b45d84ea92ef62b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rr: {fileID: 0}
-  turret: {fileID: 0}
+  RR: {fileID: 0}
+  BM: {fileID: 0}
 --- !u!114 &11470120
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_GameObject: {fileID: 133796}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b51e8b0b120d7d6449f7555450f8735d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  turret: {fileID: 0}
+  TM: {fileID: 0}
   targets: []
 --- !u!114 &11477868
 MonoBehaviour:
@@ -806,8 +818,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab4b42b996ba44945b45d84ea92ef62b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rr: {fileID: 0}
-  turret: {fileID: 0}
+  RR: {fileID: 0}
+  BM: {fileID: 0}
 --- !u!1001 &100100000
 Prefab:
   m_ObjectHideFlags: 1

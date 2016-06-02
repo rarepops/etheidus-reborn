@@ -47,20 +47,6 @@ public abstract class ItemC
 	}
 
 	[SerializeField()]
-	protected string _containerID;
-	public GameObject container
-	{
-		get
-		{
-			return ItemDatabase.instance.FindContainer(_id, _containerID);
-		}
-		set
-		{
-			_containerID = value.name;
-		}
-	}
-
-	[SerializeField()]
 	protected string _modelID;
 	public GameObject model
 	{
@@ -138,6 +124,18 @@ public abstract class ItemC
 		}
 	}
 
+	public GameObject container
+	{
+		get
+		{
+			if(this.GetType() == typeof(CommodityC))
+			{
+				return ((CommodityC) this).container;
+			}
+			return this.model;
+		}
+	}
+
 
 	public ItemC ()
 	{
@@ -147,7 +145,6 @@ public abstract class ItemC
 		{
 			this.icon = ItemDatabase.instance.FindIcon(id, "Undefined");
 			this.model = ItemDatabase.instance.FindModel(id, "Undefined");
-			this.container = ItemDatabase.instance.FindContainer(id, "Undefined");
 		}
 		this.minPrice = 0;
 		this.volume = 0;
@@ -155,13 +152,12 @@ public abstract class ItemC
 		this.description = "";
 	}
 
-	public ItemC (string description, int id, string name, Sprite icon, GameObject container, GameObject model, float minPrice, float volume, float mass)
+	public ItemC (string description, int id, string name, Sprite icon, GameObject model, float minPrice, float volume, float mass)
 	{
 		this.description = description;
 		this.id = id;
 		this.name = name;
 		this.icon = icon;
-		this.container = container;
 		this.model = model;
 		this.minPrice = minPrice;
 		this.volume = volume;
@@ -175,7 +171,6 @@ public abstract class ItemC
 		this.name = item.name;
 		this.icon = item.icon;
 		this.model = item.model;
-		this.container = item.container;
 		this.minPrice = item.minPrice;
 		this.volume = item.volume;
 		this.mass = item.mass;
@@ -189,7 +184,6 @@ public abstract class ItemC
 		this.name = entries[i++];
 		this.icon = ItemDatabase.instance.FindIcon(this.id, entries[i++]);
 		this.model = ItemDatabase.instance.FindModel(this.id, entries[i++]);
-		this.container = ItemDatabase.instance.FindContainer(this.id, entries[i++]);
 		this.minPrice = float.Parse(entries[i++]);
 		this.volume = float.Parse(entries[i++]);
 		this.mass = float.Parse(entries[i++]);

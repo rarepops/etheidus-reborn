@@ -65,26 +65,28 @@ public class CargoPod : MonoBehaviour, IDamageable, IDestroyable
 		transform.rotation = UnityEngine.Random.rotation;
 	}
 
-	void GenerateContainer ()
+	protected void ActivateCollider ()
 	{
-		containerModel = (GameObject) Instantiate(item.container, transform.position, transform.rotation);
-		containerModel.transform.parent = transform;
+		GetComponent<Collider>().isTrigger = false;
+		GetComponent<Rigidbody>().mass = mass;
+		gameObject.AddComponent<Signature>().factionIdInit = 1;
+
 	}
 
-	public void SetContainer (ItemC item, int quantity)
+	public void SetCargoPod (ItemC item, int quantity)
 	{
 		this.item = item;
 		this.quantity = quantity;
 
-		GenerateContainer();
+		ActivateCollider();
 	}
 
-	public void SetContainer (CargoPod container)
+	public void SetCargoPod (CargoPod container)
 	{
 		this.item = container.item;
 		this.quantity = container.quantity;
 
-		GenerateContainer();
+		ActivateCollider();
 	}
 
 	public void DestroySequence ()

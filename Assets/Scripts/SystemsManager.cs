@@ -59,6 +59,7 @@ public class SystemsManager : MonoBehaviour, IDamageable
 
 	public void TakeDamage (GameObject source, float amount)
 	{
+		Debug.Log("YES");
 		if (sg != null)
 		{
 			if (sg.Level() != 0)
@@ -68,8 +69,8 @@ public class SystemsManager : MonoBehaviour, IDamageable
 				return;
 			}
 		}
-		dm.MonitorDamage(source, amount);
-		hull.RemoveUnits(amount);
+		//dm.MonitorDamage(source, amount);
+		//hull.RemoveUnits(amount);
 	}
 
 	IEnumerator UpdateCycle ()

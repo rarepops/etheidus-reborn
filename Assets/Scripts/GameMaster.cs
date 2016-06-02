@@ -5,7 +5,7 @@ public class GameMaster : MonoBehaviour
 {
 	public static GameMaster instance;
 
-	public const float GLOBAL_SCALE = 0.1f;
+	public const float GLOBAL_SCALE = 1f;
 
 	void Awake ()
 	{

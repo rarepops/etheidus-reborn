@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [System.Serializable()]
-public class ShotC : ItemC
+public abstract class ShotC : ItemC
 {
 	[SerializeField()]
 	private float _shieldDamage;
@@ -32,37 +32,88 @@ public class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private float _lifetime;
-	public float lifetime
+	private DamageType _damageType;
+	public DamageType damageType
 	{
 		get
 		{
-			return _lifetime;
+			if(_damageType == DamageType.Undefined)
+			{
+				Debug.LogWarning(this + " enum is Undefined.");
+			}
+			return _damageType;
 		}
 		set
 		{
-			_lifetime = value;
+			_damageType = value;
 		}
 	}
 
-	public ShotC ()
+	[SerializeField()]
+	private ShotType _shotType;
+	public ShotType shotType
+	{
+		get
+		{
+			if(_shotType == ShotType.Undefined)
+			{
+				Debug.LogWarning(this + " enum is Undefined.");
+			}
+			return _shotType;
+		}
+		set
+		{
+			_shotType = value;
+		}
+	}
+
+	[SerializeField()]
+	private GameObject _muzzleFlash;
+	public GameObject muzzleFlash
+	{
+		get
+		{
+			return _muzzleFlash;
+		}
+		set
+		{
+			_muzzleFlash = value;
+		}
+	}
+
+	[SerializeField()]
+	private GameObject _explosion;
+	public GameObject explosion
+	{
+		get
+		{
+			return _explosion;
+		}
+		set
+		{
+			_explosion = value;
+		}
+	}
+
+
+	public ShotC ():base()
 	{
 		hullDamage = 0;
 		shieldDamage = 0;
-		lifetime = 0;
+		shotType = ShotType.Undefined;
 	}
 
-	public ShotC (ShotC shot)
+	public ShotC (ShotC shot) :base(shot)
 	{
 		this.hullDamage = shot.hullDamage;
 		this.shieldDamage = shot.shieldDamage;
-		this.lifetime = shot.lifetime;
+		this.shotType = shot.shotType;
 	}
 
 	public ShotC (string[] entries, out int i) : base(entries, out i)
 	{
 		this.hullDamage = float.Parse(entries[i++]);
 		this.shieldDamage = float.Parse(entries[i++]);
-		this.lifetime = float.Parse(entries[i++]);
+		this.shotType = (ShotType) int.Parse(entries[i++]);
 	}
 }

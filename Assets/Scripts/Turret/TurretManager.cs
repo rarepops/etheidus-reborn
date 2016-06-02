@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairable
 {
+	public BarrelManager BM;
+
 	[SerializeField()]
 	public TurretC turret;
 
@@ -33,13 +35,87 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+	[SerializeField()]
+	private float _range;
+	public float range
+	{
+		get
+		{
+			if(turret != null)
+			{
+				if(projectile.GetComponent<Projectile>().projectile.shotType == ShotType.Projectile)
+				{
+					return force * projectile.GetComponent<Projectile>().projectile.lifetime * GameMaster.GLOBAL_SCALE;
+				}
+				else
+				{
+					return _range * GameMaster.GLOBAL_SCALE;
+				}
+			}
+			return float.MaxValue;
+		}
+	}
+
+	[SerializeField()]
+	private float _force;
+	public float force
+	{
+		get
+		{
+			return _force;
+		}
+		set
+		{
+			_force = value;
+		}
+	}
+
+	[SerializeField()]
+	private int _barrelCount;
+	public int barrelCount
+	{
+		get
+		{
+			return _barrelCount;
+		}
+		set
+		{
+			_barrelCount = value;
+		}
+	}
+
+	/// <summary>
+	/// Converts fireRateErrorPercent into fireRateError 
+	/// </summary>
+	public float calculatedFireRateError
+	{
+		get
+		{
+			if(turret != null)
+			{
+				return Random.Range(0f, turret.fireRate * turret.fireRateErrorPercent / 100f);
+			}
+			return 0;
+		}
+	}
+
+	/// <summary>
+	/// Calculates the actual fire rate, accounting for the fireRateError. 
+	/// Returns the delay between shots.
+	/// <para>60 shots/minute -> 1 second between shots</para>
+	/// <para>180 shots/minute -> 0.33 seconds between shots</para>
+	/// </summary>
 	public float calculatedFireRate
 	{
 		get
 		{
 			if(turret != null && isAttached)
 			{
-				return turret.fireRate + turret.fireRate * turret.fireRateReliability;
+				if(fireAllBarrels)
+				{
+					return 60 / (turret.fireRate / barrelCount - calculatedFireRateError);
+				}
+				return 60 / (turret.fireRate - calculatedFireRateError);
 			}
 			return 0;
 		}
@@ -53,7 +129,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 			{
 				if(fireAllBarrels)
 				{
-					return turret.baseEnergyRequired * turret.barrelCount;
+					return turret.baseEnergyRequired * barrelCount;
 				}
 				return turret.baseEnergyRequired;
 			}
@@ -103,6 +179,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+	[SerializeField()]
 	private bool _canFire;
 	public bool canFire
 	{
@@ -116,6 +193,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+	[SerializeField()]
 	private bool _fireAllBarrels;
 	public bool fireAllBarrels
 	{
@@ -129,13 +207,13 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+
 	void Awake ()
 	{
 		gun = transform.GetChild(0).gameObject;
 		weaponHardpoint = transform.parent.GetComponent<WeaponHardpoint>();
+		BM.TM = this;
 	}
-
-	private List<GameObject> targets = new List<GameObject>(1);
 
 	public void TakeDamage (GameObject source, float amount)
 	{

@@ -1,7 +1,8 @@
 public enum ShotType
 {
 	Undefined = 0,
-	Beam = 1,
-	Particle = 2,
-	Projectile = 3
+	Raycast = 1,
+	Projectile = 2,
+	Pulse = 3,
+	Beam = 4
 }

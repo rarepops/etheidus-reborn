@@ -201,10 +201,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 743335de014022e429fab7c52f6405fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  projectile:
+    _id: 0
+    _name: 
+    _iconID: 
+    _modelID: 
+    _minPrice: 0
+    _volume: 0
+    _mass: 0
+    _description: 
+    _shieldDamage: 5
+    _hullDamage: 5
+    _damageType: 0
+    _shotType: 2
+    _muzzleFlash: {fileID: 0}
+    _explosion: {fileID: 0}
+    _lifetime: 1
   damage: 50
   calculatedDamage: 0
-  force: 10
-  lifetime: 3
+  force: 1
+  lifetime: 1
   target: {fileID: 0}
   homingDelay: 0.04
   isHoming: 1

@@ -5,7 +5,7 @@ public enum EquipmentType
 	Shield = 2,
 	Radar = 3,
 	Afterburner = 4,
-	ExpansionModule = 5,
+	TractorBeam = 5,
 	Ammunition = 6,
 	Battery = 7
 }

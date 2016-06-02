@@ -19,7 +19,7 @@ public class CargoHold : MonoBehaviour
 		}
 	}
 
-	private Dictionary<ItemC, int> items=new Dictionary<ItemC, int>(20);
+	private Dictionary<ItemC, int> items = new Dictionary<ItemC, int>(20);
 
 	[SerializeField()]
 	private float _totalVolume;
@@ -40,7 +40,7 @@ public class CargoHold : MonoBehaviour
 		get
 		{
 			float _volume = 0;
-			foreach (ItemC item in items.Keys)
+			foreach(ItemC item in items.Keys)
 			{
 				_volume += item.volume * items[item];
 			}
@@ -52,7 +52,7 @@ public class CargoHold : MonoBehaviour
 		get
 		{
 			float _mass = 0;
-			foreach (ItemC item in items.Keys)
+			foreach(ItemC item in items.Keys)
 			{
 				_mass += item.mass * items[item];
 			}
@@ -64,25 +64,25 @@ public class CargoHold : MonoBehaviour
 	public void AddItem (ItemC item, int quantity, out int addedQuantity)
 	{
 		addedQuantity = 0;
-		if (currentVolume + item.volume * quantity <= _totalVolume)
+		if(currentVolume + item.volume * quantity <= _totalVolume)
 		{
 			addedQuantity = quantity;
 		}
 		else
 		{
-			if (currentVolume + item.volume <= _totalVolume)
+			if(currentVolume + item.volume <= _totalVolume)
 			{
 				int quantityAdded = 0;
 				do
 				{
 					++quantityAdded;
-				} while (currentVolume + item.volume <= _totalVolume);
+				} while(currentVolume + item.volume <= _totalVolume);
 				addedQuantity = quantityAdded;
 			}
 		}
-		if (addedQuantity != 0)
+		if(addedQuantity != 0)
 		{
-			if (ContainsItem(item))
+			if(ContainsItem(item))
 			{
 				items[item] += addedQuantity;
 			}
@@ -95,7 +95,7 @@ public class CargoHold : MonoBehaviour
 
 	public void RemoveItem (ItemC item, int quantity)
 	{
-		if (items[item] == quantity)
+		if(items[item] == quantity)
 		{
 			items.Remove(item);
 		}
@@ -107,13 +107,17 @@ public class CargoHold : MonoBehaviour
 
 	public void EjectItem (ItemC item, int quantity)
 	{
-		if (quantity == 0)
+		if(quantity == 0)
 		{
 			return;
 		}
+
 		GameObject tmpContainer = (GameObject) Instantiate(item.container, transform.position, transform.rotation);
-		tmpContainer.GetComponent<CargoPod>().SetContainer(item, quantity);
-		if (items[item] == quantity)
+		tmpContainer.AddComponent<CargoPod>();
+		CargoPod tmpCargoPod = tmpContainer.GetComponent<CargoPod>();
+		tmpCargoPod.SetCargoPod(item, quantity);
+
+		if(items[item] == quantity)
 		{
 			items.Remove(item);
 		}
@@ -125,7 +129,7 @@ public class CargoHold : MonoBehaviour
 
 	public bool ContainsItem (ItemC item)
 	{
-		if (items.ContainsKey(item))
+		if(items.ContainsKey(item))
 		{
 			return true;
 		}

@@ -3,8 +3,14 @@ using System.Collections;
 
 public class Projectile : MonoBehaviour
 {
+	[SerializeField()]
+	public ProjectileC projectile;
+
+	[System.Obsolete()]
 	public float damage;
+	[System.Obsolete()]
 	public float calculatedDamage;
+	[System.Obsolete()]
 	public float range
 	{
 		get
@@ -12,10 +18,14 @@ public class Projectile : MonoBehaviour
 			return force * lifetime;
 		}
 	}
+	[System.Obsolete()]
 	public float force;
+	[System.Obsolete()]
 	public float lifetime;
 	public Transform target;
+	[System.Obsolete()]
 	public float homingDelay;
+	[System.Obsolete()]
 	public bool isHoming;
 
 	private GameObject parent;
@@ -30,12 +40,12 @@ public class Projectile : MonoBehaviour
 
 	void Start ()
 	{
-		rb.AddForce(transform.forward * force,ForceMode.Impulse);
+		rb.AddForce(transform.forward * force, ForceMode.Impulse);
 	}
 
 	void Update ()
 	{
-		if (homing && target != null)
+		if(homing && target != null)
 		{
 			transform.LookAt(target);
 		}
@@ -48,12 +58,12 @@ public class Projectile : MonoBehaviour
 
 	void OnTriggerEnter (Collider col)
 	{
-		if (col.tag != "Projectile")
+		if(col.tag != "Projectile")
 		{
-			SystemsManager tmpSM = col.transform.root.GetComponent<SystemsManager>();
-			if (tmpSM != null)
+			IDamageable iDamageable = col.transform.root.GetComponent<IDamageable>();
+			if(iDamageable != null)
 			{
-				tmpSM.TakeDamage(parent,calculatedDamage);
+				iDamageable.TakeDamage(parent, calculatedDamage);
 			}
 			Destroy();
 		}
@@ -68,14 +78,14 @@ public class Projectile : MonoBehaviour
 		Destroy(gameObject, 25);
 	}
 
-	public void SetAfterFire (float force,Transform target,Vector3 lookAt,GameObject parent)
+	public void SetAfterFire (float force, Transform target, Vector3 lookAt, GameObject parent)
 	{
 		this.parent = parent;
 		this.force = force;
 		this.target = target;
 		transform.LookAt(lookAt);
 		Invoke("Destroy", lifetime);
-		if (isHoming)
+		if(isHoming)
 		{
 			Invoke("EnableHoming", homingDelay);
 		}

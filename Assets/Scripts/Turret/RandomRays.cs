@@ -3,37 +3,28 @@ using System.Collections;
 
 public class RandomRays : MonoBehaviour
 {
-	public TurretManager turret;
+	public Barrel barrel;
 
 
 	void Update ()
 	{
-		//GetComponent<Light>().range = turret.range;
-		//GetComponent<Light>().spotAngle = turret.spreadAngle;
+		GetComponent<Light>().range = barrel.BM.TM.range;
+		GetComponent<Light>().spotAngle = barrel.BM.TM.turret.spreadAngle;
 #if UNITY_EDITOR
 		for(int i = 0; i < 200; i++)
 		{
-			Vector3 target;
-			//if (turret.advancedTargeting)
-			//{
-			//	target = RandomV3Concentrated(GetComponent<Light>());
-
-			//}
-			//else
-			//{
-			//	target = RandomV3Uniform(GetComponent<Light>());
-			//}
-			//Debug.DrawLine(target, target + Vector3.forward * -0.01f, Color.red, 0.5f);
+			Vector3 tmpV3 = GetV3();
+			Debug.DrawLine(tmpV3, tmpV3 + Vector3.forward * -0.01f, Color.red, 0.5f);
 		}
 #endif
 	}
 
 	public Vector3 GetV3 ()
 	{
-		//if (turret.advancedTargeting)
-		//{
-		//	return RandomV3Concentrated(GetComponent<Light>());
-		//}
+		if(barrel.BM.TM.turret.trueShot)
+		{
+			return RandomV3Concentrated(GetComponent<Light>());
+		}
 		return RandomV3Uniform(GetComponent<Light>());
 	}
 

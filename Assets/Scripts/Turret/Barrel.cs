@@ -3,14 +3,14 @@ using System.Collections;
 
 public class Barrel : MonoBehaviour
 {
-	public RandomRays rr;
-	public TurretManager turret;
+	public RandomRays RR;
+	public BarrelManager BM;
 
 
-	void Start ()
+	void Awake ()
 	{
-		rr = transform.GetChild(0).GetComponent<RandomRays>();
-		rr.turret = turret;
+		RR = transform.GetChild(0).GetComponent<RandomRays>();
+		RR.barrel = this;
 	}
 
 	void OnDisable ()
@@ -21,10 +21,10 @@ public class Barrel : MonoBehaviour
 	public IEnumerator FireVolley (int bulletCount)
 	{
 		int actualBulletCount = 0;
-		for (int i = 1; i <= 3; i++)
+		for(int i = 1; i <= 3; i++)
 		{
 			yield return new WaitForEndOfFrame();
-			for (int j = 1; j <= Random.Range(bulletCount / 4, bulletCount / 3 + 1); j++)
+			for(int j = 1; j <= Random.Range(bulletCount / 4, bulletCount / 3 + 1); j++)
 			{
 				FireProjectile();
 				++actualBulletCount;
@@ -32,7 +32,7 @@ public class Barrel : MonoBehaviour
 		}
 		bulletCount -= actualBulletCount;
 		yield return new WaitForEndOfFrame();
-		for (int i = 1; i <= bulletCount; i++)
+		for(int i = 1; i <= bulletCount; i++)
 		{
 			FireProjectile();
 			++actualBulletCount;
@@ -41,7 +41,7 @@ public class Barrel : MonoBehaviour
 
 	void FireProjectile ()
 	{
-		//GameObject tmp = (GameObject) Instantiate(turret.projectile, transform.position, transform.rotation);
-		//tmp.GetComponent<Projectile>().SetAfterFire(turret.force, turret.target.transform,rr.GetV3(),transform.root.gameObject);
+		GameObject tmp = (GameObject) Instantiate(BM.TM.projectile, transform.position, transform.localRotation);
+		tmp.GetComponent<Projectile>().SetAfterFire(BM.TM.force,BM.TM.target.transform,RR.GetV3(),transform.root.gameObject);
 	}
 }

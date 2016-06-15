@@ -25,6 +25,7 @@ public class Signature : MonoBehaviour
 		}
 	}
 
+	[EnumFlag()]
 	public SignatureType signatureType;
 
 	[SerializeField()]

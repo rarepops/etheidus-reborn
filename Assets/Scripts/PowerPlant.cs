@@ -1,86 +1,122 @@
 using UnityEngine;
-using System.Collections;
 using UnityEngine.UI;
 
-public class PowerPlant : SubSystem
+[System.Serializable()]
+public class PowerPlant : MonoBehaviour
 {
-	public float maxCapacity;
 	[SerializeField()]
-	private float currentCapacity;
-
-	public float restartTimer;
-	public float unitsPerSecond;
-	private IEnumerator restartTimed;
-
-	void Start ()
+	private float _maxCapacity;
+	public float maxCapacity
 	{
-		restartTimed = RestartAfterSeconds();
-		currentCapacity = 0;
+		get
+		{
+			return _maxCapacity;
+		}
+		set
+		{
+			_maxCapacity = value;
+		}
 	}
+
+	[SerializeField()]
+	private float _currentCapacity;
+	public float currentCapacity
+	{
+		get
+		{
+			return _currentCapacity;
+		}
+		set
+		{
+			_currentCapacity = value;
+		}
+	}
+
+	/// <summary>
+	/// Returns a value between 0 and 1.
+	/// </summary>
+	public float percentageCapacity
+	{
+		get
+		{
+			return currentCapacity / maxCapacity;
+		}
+	}
+
+	[SerializeField()]
+	private float _baseUnitsPerSecond;
+	public float baseUnitsPerSecond
+	{
+		get
+		{
+			if (_baseUnitsPerSecond == 0)
+			{
+				return maxCapacity / 45f;
+			}
+			return _baseUnitsPerSecond;
+		}
+		set
+		{
+			_baseUnitsPerSecond = value;
+		}
+	}
+
+	[SerializeField()]
+	private float _deltaUnitsPerSecond;
+	public float deltaUnitsPerSecond
+	{
+		get
+		{
+			return _deltaUnitsPerSecond;
+		}
+		set
+		{
+			_deltaUnitsPerSecond = value;
+		}
+	}
+
+	public float calculatedUnitsPerSecond
+	{
+		get
+		{
+			return baseUnitsPerSecond + deltaUnitsPerSecond;
+		}
+	}
+
+	[SerializeField()]
+	private float _regenTimeDisabled;
+	public float regenTimeDisabled
+	{
+		get
+		{
+			return _regenTimeDisabled;
+		}
+		set
+		{
+			_regenTimeDisabled = value;
+		}
+	}
+
+	public bool isRegenDisabled
+	{
+		get
+		{
+			return regenTimeDisabled > 0 ? true : false;
+		}
+	}
+	
 
 	void Update ()
 	{
-		if (currentCapacity < 0)
+		if (isRegenDisabled)
 		{
-			currentCapacity = 0;
-			if (IsUpdating() && (!IsRestarting() || !IsDisabled()))
-			{
-				restartTimed = RestartAfterSeconds();
-				StartCoroutine(restartTimed);
-			}
+			regenTimeDisabled -= Time.deltaTime;
 		}
-		if (currentCapacity != 0 && IsDisabled())
+		else
 		{
-			currentCapacity = 0;
+			regenTimeDisabled = 0;
+			AddUnits(calculatedUnitsPerSecond * Time.deltaTime);
 		}
-	}
-
-	public void AddUnitCycle ()
-	{
-		if (IsDisabled() || IsRestarting() || IsRechargeDisabled())
-		{
-			return;
-		}
-		if (currentCapacity < maxCapacity)
-		{
-			float unitsPerCycle = unitsPerSecond / sm.cyclesPerSecond;
-			if (IsRechargeDisabled())
-			{
-				unitsPerCycle = 0;
-			}
-			AddUnits(unitsPerCycle);
-		}
-		SetUpdating(true);
-	}
-
-	void RestartImmediate ()
-	{
-		StopAddUnitCycle();
-		StartAddUnitCycle();
-	}
-
-	IEnumerator RestartAfterSeconds ()
-	{
-		SetRestarting(true);
-		StopAddUnitCycle();
-		yield return new WaitForSeconds(restartTimer);
-		if (!IsDisabled())
-		{
-			StartAddUnitCycle();
-		}
-		SetRestarting(false);
-	}
-
-	IEnumerator DisableSeconds (float timeDisable)
-	{
-		SetDisabled(true);
-		StopAddUnitCycle();
-		float savedCapacity = currentCapacity;
-		currentCapacity = 0;
-		yield return new WaitForSeconds(timeDisable);
-		AddUnits(savedCapacity);
-		StartAddUnitCycle();
-		SetDisabled(false);
 	}
 
 	public void AddUnits (float units)
@@ -92,31 +128,13 @@ public class PowerPlant : SubSystem
 		}
 	}
 
-	public void RemoveUnits (float units)
+	public void RemoveUnits (float units, out bool unitsRemoved)
 	{
+		unitsRemoved = false;
 		if (HasCapacity(units))
 		{
 			currentCapacity -= units;
-		}
-		else
-		{
-			currentCapacity = -1;
-		}
-	}
-
-	void StartAddUnitCycle ()
-	{
-		if (!IsUpdating())
-		{
-			SetUpdating(true);
-		}
-	}
-
-	void StopAddUnitCycle ()
-	{
-		if (IsUpdating())
-		{
-			SetUpdating(false);
+			unitsRemoved = true;
 		}
 	}
 
@@ -127,15 +145,5 @@ public class PowerPlant : SubSystem
 			return true;
 		}
 		return false;
-	}
-
-	public float Level ()
-	{
-		return currentCapacity;
-	}
-
-	public float Percentage ()
-	{
-		return currentCapacity / maxCapacity;
 	}
 }

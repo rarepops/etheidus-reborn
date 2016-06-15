@@ -31,7 +31,9 @@ public class EnumFlagsAttributeDrawer : PropertyDrawer
 			buttonPressed[i] = GUI.Toggle(buttonPos, buttonPressed[i], _property.enumNames[i], "Button");
 
 			if (buttonPressed[i])
+			{
 				buttonsIntValue += 1 << i;
+			}
 		}
 
 		if (EditorGUI.EndChangeCheck())

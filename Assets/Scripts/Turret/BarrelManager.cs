@@ -12,14 +12,14 @@ public class BarrelManager : MonoBehaviour
 	private float timeUntilFire;
 
 
-	void Awake ()
+	void Start ()
 	{
 		TM.barrelCount = transform.childCount;
 		barrels = new Barrel[TM.barrelCount];
-		for(int i = 0; i < TM.barrelCount; i++)
+		for (int i = 0; i < TM.barrelCount; i++)
 		{
 			barrels[i] = transform.GetChild(i).GetComponent<Barrel>();
-			if(barrels[i] == null)
+			if (barrels[i] == null)
 			{
 				barrels[i] = transform.GetChild(i).GetChild(0).GetComponent<Barrel>();
 			}
@@ -35,18 +35,17 @@ public class BarrelManager : MonoBehaviour
 	private void Fire ()
 	{
 		timeUntilFire -= Time.deltaTime;
-		timeUntilFire %= 10;
-		if(TM.canFire)
+		if (TM.canFire)
 		{
-			if(timeUntilFire < 0)
+			if (timeUntilFire < 0)
 			{
 				timeUntilFire = TM.calculatedFireRate;
 				//if(TM.weaponHardpoint.sm.pp.HasCapacity(TM.calculatedEnergyRequired))
 				//{
 				//TM.weaponHardpoint.sm.pp.RemoveUnits(TM.calculatedEnergyRequired);
-				if(TM.fireAllBarrels)
+				if (TM.fireAllBarrels)
 				{
-					for(int i = 0; i < TM.barrelCount; i++)
+					for (int i = 0; i < TM.barrelCount; i++)
 					{
 						StartCoroutine(barrels[i].FireVolley(TM.turret.shotsPerVolley));
 					}

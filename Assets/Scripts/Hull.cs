@@ -1,41 +1,62 @@
 using UnityEngine;
-using System.Collections;
 using UnityEngine.UI;
 
-public class Hull : SubSystem
+[System.Serializable()]
+public class Hull : MonoBehaviour
 {
-	public float maxCapacity;
-	public float armor;
 	[SerializeField()]
-	private float currentCapacity;
-	
-	public float unitsPerSecond;
-	private IEnumerator update;
-
-	void Update ()
+	private float _maxCapacity;
+	public float maxCapacity
 	{
-
-	}
-
-	void OnEnable ()
-	{
-		StartAddUnitCycle();
-	}
-
-	void OnDisable ()
-	{
-		StopAddUnitCycle();
-	}
-
-	public void AddUnitCycle ()
-	{
-		if (currentCapacity < maxCapacity)
+		get
 		{
-			float unitsPerCycle = unitsPerSecond / sm.cyclesPerSecond;
-			AddUnits(unitsPerCycle);
+			return _maxCapacity;
 		}
-		SetUpdating(true);
+		set
+		{
+			_maxCapacity = value;
+		}
 	}
+
+	[SerializeField()]
+	private float _currentCapacity;
+	public float currentCapacity
+	{
+		get
+		{
+			return _currentCapacity;
+		}
+		set
+		{
+			_currentCapacity = value;
+		}
+	}
+
+	/// <summary>
+	/// Returns a value between 0 and 1.
+	/// </summary>
+	public float percentageCapacity
+	{
+		get
+		{
+			return currentCapacity / maxCapacity;
+		}
+	}
+
+	[SerializeField()]
+	private float _armor;
+	public float armor
+	{
+		get
+		{
+			return _armor;
+		}
+		set
+		{
+			_armor = value;
+		}
+	}
+
 
 	public void AddUnits (float units)
 	{
@@ -44,12 +65,6 @@ public class Hull : SubSystem
 		{
 			currentCapacity = maxCapacity;
 		}
-	}
-
-	public void AddUnits (float units, float xi)
-	{
-		float calculatedUnits = units * (xi / armor);
-		AddUnits(calculatedUnits);
 	}
 
 	public void RemoveUnits (float units)
@@ -64,32 +79,27 @@ public class Hull : SubSystem
 		}
 	}
 
-	public void RemoveUnits (float units,float xi)
+	public void RemoveUnits (float units, float penetrationFactor)
 	{
 		if (HasCapacity(units))
 		{
-			float calculatedUnits = units * (xi / armor);
-			currentCapacity -= calculatedUnits;
+			if (armor != 0)
+			{
+				if (penetrationFactor != 0)
+				{
+					float calculatedUnits = units * (penetrationFactor / armor);
+					currentCapacity -= calculatedUnits;
+				}
+			}
+			else
+			{
+				Debug.LogWarning("Armor is 0!");
+				currentCapacity -= units;
+			}
 		}
 		else
 		{
 			currentCapacity = -1;
-		}
-	}
-
-	void StartAddUnitCycle ()
-	{
-		if (!IsUpdating())
-		{
-			SetUpdating(true);
-		}
-	}
-
-	void StopAddUnitCycle ()
-	{
-		if (IsUpdating())
-		{
-			SetUpdating(false);
 		}
 	}
 
@@ -100,15 +110,5 @@ public class Hull : SubSystem
 			return true;
 		}
 		return false;
-	}
-
-	public float Level ()
-	{
-		return currentCapacity;
-	}
-
-	public float Percentage ()
-	{
-		return currentCapacity / maxCapacity;
 	}
 }

@@ -215,7 +215,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		BM.TM = this;
 	}
 
-	public void TakeDamage (GameObject source, float amount)
+	public void TakeDamage (GameObject source, float amount, float penetrationFactor)
 	{
 		//TODO: Implement
 	}
@@ -227,7 +227,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 
 	public void Repair (float amount)
 	{
-		//TODO: implement
+		//TODO: Implement
 	}
 
 	private void FetchTargets ()

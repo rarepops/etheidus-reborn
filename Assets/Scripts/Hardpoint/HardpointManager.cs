@@ -45,14 +45,6 @@ public class HardpointManager : MonoBehaviour
 							shield = tmpH;
 							shield.sm = sm;
 						}
-						else
-						{
-							if (tmpH.type == EquipmentType.Afterburner)
-							{
-								afterburner = tmpH;
-								afterburner.sm = sm;
-							}
-						}
 					}
 				}
 			}

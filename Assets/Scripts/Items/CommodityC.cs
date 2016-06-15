@@ -17,8 +17,8 @@ public class CommodityC : ItemC
 		}
 	}
 
-	[SerializeField]
-	public CommodityType _commodityType;
+	[SerializeField()]
+	protected CommodityType _commodityType;
 	public CommodityType commodityType
 	{
 		get

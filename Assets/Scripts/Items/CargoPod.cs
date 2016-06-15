@@ -94,7 +94,7 @@ public class CargoPod : MonoBehaviour, IDamageable, IDestroyable
 		// TODO : Implement
 	}
 
-	public void TakeDamage (GameObject source, float amount)
+	public void TakeDamage (GameObject source, float amount, float penetrationFactor)
 	{
 		// TODO : Implement
 	}

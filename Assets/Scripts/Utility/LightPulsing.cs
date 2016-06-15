@@ -5,7 +5,9 @@ public class LightPulsing : MonoBehaviour
 {
 	public float rate;
 	public float medianIntensity;
-	public float range;
+	public float intensityRange;
+	[Range(0,360)]
+	public float offsetAngle;
 
 	private Light pointLight;
 	private float angle;
@@ -18,7 +20,7 @@ public class LightPulsing : MonoBehaviour
 
 	void Update ()
 	{
-		pointLight.intensity = medianIntensity + range * Mathf.Sin(angle * Mathf.PI / 180);
+		pointLight.intensity = medianIntensity + intensityRange * Mathf.Sin((offsetAngle + angle) * Mathf.PI / 180);
 		angle += 360 * rate * Time.deltaTime;
 		angle %= 360;
 	}

@@ -1,3 +1,6 @@
+// Upgrade NOTE: replaced '_Object2World' with 'unity_ObjectToWorld'
+// Upgrade NOTE: replaced '_World2Object' with 'unity_WorldToObject'
+
 Shader "Cg shader with refraction mapping" {
 	Properties{
 		_Cube("Reflection Map", Cube) = "" {}
@@ -30,8 +33,8 @@ Shader "Cg shader with refraction mapping" {
 	{
 		vertexOutput output;
 
-		float4x4 modelMatrix = _Object2World;
-		float4x4 modelMatrixInverse = _World2Object;
+		float4x4 modelMatrix = unity_ObjectToWorld;
+		float4x4 modelMatrixInverse = unity_WorldToObject;
 
 		output.viewDir = mul(modelMatrix, input.vertex).xyz
 			- _WorldSpaceCameraPos;

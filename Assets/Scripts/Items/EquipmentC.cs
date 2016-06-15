@@ -4,20 +4,6 @@ using UnityEngine;
 public class EquipmentC : ItemC
 {
 	[SerializeField()]
-	private float _health;
-	public float health
-	{
-		get
-		{
-			return _health;
-		}
-		set
-		{
-			_health = value;
-		}
-	}
-
-	[SerializeField()]
 	private float _maxHealth;
 	public float maxHealth
 	{
@@ -32,7 +18,32 @@ public class EquipmentC : ItemC
 	}
 
 	[SerializeField()]
-	public SizeClass _sizeClass;
+	private float _health;
+	public float currentHealth
+	{
+		get
+		{
+			return _health;
+		}
+		set
+		{
+			_health = value;
+		}
+	}
+
+	/// <summary>
+	/// Returns a value between 0 and 1.
+	/// </summary>
+	public float percentageHealth
+	{
+		get
+		{
+			return currentHealth / maxHealth;
+		}
+	}
+
+	[SerializeField()]
+	private SizeClass _sizeClass;
 	public SizeClass sizeClass
 	{
 		get
@@ -46,12 +57,12 @@ public class EquipmentC : ItemC
 	}
 
 	[SerializeField()]
-	public EquipmentType _equipmentType;
+	private EquipmentType _equipmentType;
 	public EquipmentType equipmentType
 	{
 		get
 		{
-			if(_equipmentType == EquipmentType.Undefined)
+			if (_equipmentType == EquipmentType.Undefined)
 			{
 				Debug.LogWarning(this + " enum is Undefined.");
 			}
@@ -69,7 +80,7 @@ public class EquipmentC : ItemC
 		this.equipmentType = 0;
 	}
 
-	public EquipmentC (string description, int id, string name, Sprite icon,  GameObject model, float minPrice, float volume, float mass, float maxHealth, EquipmentType equipmentType) : base(description, id, name, icon,  model, minPrice, volume, mass)
+	public EquipmentC (string description, int id, string name, Sprite icon, GameObject model, float minPrice, float volume, float mass, float maxHealth, EquipmentType equipmentType) : base(description, id, name, icon, model, minPrice, volume, mass)
 	{
 		this.maxHealth = maxHealth;
 		this.equipmentType = equipmentType;
@@ -77,7 +88,7 @@ public class EquipmentC : ItemC
 
 	public EquipmentC (EquipmentC equipment) : base(equipment)
 	{
-		this.maxHealth = equipment.health;
+		this.maxHealth = equipment.currentHealth;
 		this.equipmentType = equipment.equipmentType;
 	}
 
@@ -87,8 +98,8 @@ public class EquipmentC : ItemC
 		this.equipmentType = (EquipmentType) int.Parse(entries[i++]);
 	}
 
-	public void Initialize ()
+	public virtual void Initialize ()
 	{
-		health = maxHealth;
+		currentHealth = maxHealth;
 	}
 }

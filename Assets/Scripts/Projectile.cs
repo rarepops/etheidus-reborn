@@ -63,7 +63,7 @@ public class Projectile : MonoBehaviour
 			IDamageable iDamageable = col.transform.root.GetComponent<IDamageable>();
 			if(iDamageable != null)
 			{
-				iDamageable.TakeDamage(parent, calculatedDamage);
+				iDamageable.TakeDamage(parent, calculatedDamage,projectile.penetrationFactor);
 			}
 			Destroy();
 		}

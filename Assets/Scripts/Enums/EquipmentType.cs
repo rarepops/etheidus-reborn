@@ -4,8 +4,6 @@ public enum EquipmentType
 	Weapon = 1,
 	Shield = 2,
 	Radar = 3,
-	Afterburner = 4,
-	TractorBeam = 5,
-	Ammunition = 6,
-	Battery = 7
+	Ammunition = 4,
+	Battery = 5
 }

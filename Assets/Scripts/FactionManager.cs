@@ -26,9 +26,13 @@ public class FactionManager : MonoBehaviour
 		}
 	}
 
+	[SerializeField()]
 	private List<string> factionNames;
+	[SerializeField()]
 	private List<string> factionDescriptions;
+	[SerializeField()]
 	private List<string> factionAllies;
+	[SerializeField()]
 	private List<string> factionEnemies;
 	private Dictionary<string, Sprite> factionSprites;
 	private float[][] factionStandings;

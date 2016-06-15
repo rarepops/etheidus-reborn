@@ -23,15 +23,11 @@ public class SystemsManager : MonoBehaviour, IDamageable
 		updateCycle = UpdateCycle();
 		if (pp != null)
 		{
-			pp.sm = this;
+
 		}
 		if (sg != null)
 		{
-			sg.sm = this;
-		}
-		if (hull != null)
-		{
-			hull.sm = this;
+			//sg.sm = this;
 		}
 		if (hm != null)
 		{
@@ -57,18 +53,18 @@ public class SystemsManager : MonoBehaviour, IDamageable
 		StopUpdateCycle();
 	}
 
-	public void TakeDamage (GameObject source, float amount)
+	public void TakeDamage (GameObject source, float amount,float penetrationFactor)
 	{
 		Debug.Log("YES");
-		if (sg != null)
-		{
-			if (sg.Level() != 0)
-			{
-				dm.MonitorDamage(source, amount);
-				sg.RemoveUnits(amount);
-				return;
-			}
-		}
+		//if (sg != null)
+		//{
+		//	if (sg.Level() != 0)
+		//	{
+		//		dm.MonitorDamage(source, amount);
+		//		sg.RemoveUnits(amount);
+		//		return;
+		//	}
+		//}
 		//dm.MonitorDamage(source, amount);
 		//hull.RemoveUnits(amount);
 	}
@@ -77,12 +73,6 @@ public class SystemsManager : MonoBehaviour, IDamageable
 	{
 		while (true)
 		{
-			//pp.AddUnitCycle();
-			if (sg != null)
-			{
-				sg.AddUnitCycle();
-			}
-			//hull.AddUnitCycle();
 			isUpdating = true;
 			yield return new WaitForSeconds(1f / cyclesPerSecond);
 		}

@@ -23,7 +23,6 @@ public abstract class ItemC
 	{
 		get
 		{
-
 			return _name;
 		}
 		set
@@ -33,30 +32,30 @@ public abstract class ItemC
 	}
 
 	[SerializeField()]
-	protected string _iconID;
+	protected Sprite _icon;
 	public Sprite icon
 	{
 		get
 		{
-			return ItemDatabase.instance.FindIcon(_id, _iconID);
+			return _icon;
 		}
 		set
 		{
-			_iconID = value.name;
+			_icon = value;
 		}
 	}
 
 	[SerializeField()]
-	protected string _modelID;
+	protected GameObject _model;
 	public GameObject model
 	{
 		get
 		{
-			return ItemDatabase.instance.FindContainer(_id, _modelID);
+			return _model;
 		}
 		set
 		{
-			_modelID = value.name;
+			_model = value;
 		}
 	}
 

@@ -32,6 +32,25 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
+	private float _penetrationFactor;
+	public float penetrationFactor
+	{
+		get
+		{
+			if (_penetrationFactor == 0)
+			{
+				Debug.LogError(this + " penetration factor is 0!");
+				return 1;
+			}
+			return _penetrationFactor;
+		}
+		set
+		{
+			_penetrationFactor = value;
+		}
+	}
+
+	[SerializeField()]
 	private DamageType _damageType;
 	public DamageType damageType
 	{

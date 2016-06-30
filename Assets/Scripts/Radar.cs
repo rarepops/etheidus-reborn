@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Radar : SubSystem
+public class Radar : MonoBehaviour
 {
 	public float shortRange;
 	public float longRange;
@@ -32,43 +32,15 @@ public class Radar : SubSystem
 
 	void Start ()
 	{
-		sm.radar = this;
+		//sm.radar = this;
 	}
 
 	IEnumerator ScanCycle ()
 	{
 		while (true)
 		{
-			SetUpdating(true);
+			//SetUpdating(true);
 			yield return new WaitForSeconds(1f / cyclesPerSecond);
-		}
-	}
-
-	void OnEnable ()
-	{
-		StartUpdateCycle();
-	}
-
-	void OnDisable ()
-	{
-		StopUpdateCycle();
-	}
-
-	void StartUpdateCycle ()
-	{
-		if (!IsUpdating())
-		{
-			SetUpdating(true);
-			StartCoroutine(scanCycle);
-		}
-	}
-
-	void StopUpdateCycle ()
-	{
-		if (IsUpdating())
-		{
-			SetUpdating(false);
-			StopCoroutine(scanCycle);
 		}
 	}
 }

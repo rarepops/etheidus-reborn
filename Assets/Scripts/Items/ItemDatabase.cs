@@ -24,15 +24,15 @@ public class ItemDatabase : MonoBehaviour
 
 	void Awake ()
 	{
-		if(instance == null)
-		{
-			instance = this;
-		}
-		else
+		if (instance != null && instance != this)
 		{
 			Destroy(this);
 		}
-		DontDestroyOnLoad(this);
+		else
+		{
+			instance = this;
+			DontDestroyOnLoad(this);
+		}
 
 		Initialize();
 	}

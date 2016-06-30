@@ -20,7 +20,7 @@ public class ButtonItem : MonoBehaviour
 
     public void Initialize ()
     {
-        transform.GetChild(0).GetComponent<Text>().text = commodity.name;
+        transform.GetChild(0).GetComponent<Text>().text = commodity.itemName;
         transform.GetChild(1).GetComponent<Image>().sprite = commodity.icon;
     }
 
@@ -28,7 +28,7 @@ public class ButtonItem : MonoBehaviour
     {
         this.svid = svid;
         this.commodity = commodity;
-        transform.GetChild(0).GetComponent<Text>().text = commodity.name;
+        transform.GetChild(0).GetComponent<Text>().text = commodity.itemName;
         transform.GetChild(1).GetComponent<Image>().sprite = commodity.icon;
     }
 }

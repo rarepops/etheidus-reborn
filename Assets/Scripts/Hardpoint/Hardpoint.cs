@@ -1,35 +1,60 @@
 using UnityEngine;
-using System.Collections;
 
+[System.Serializable()]
 public class Hardpoint : MonoBehaviour
 {
-	public SystemsManager sm;
-	public GameObject equipmentPrefab;
-	public bool isOccupied;
-	public EquipmentType type;
+	public SystemsManager SM;
+
+	public EquipmentC equipment;
+
+	public EquipmentType supportedEquipment;
+
+	public SizeClass maximumClass;
+
 	protected GameObject equipmentInstance;
 
+	public bool isOccupied
+	{
+		get
+		{
+			if (equipmentInstance != null)
+			{
+				return true;
+			}
+			return false;
+		}
+	}
+
+
+	public bool CanAddEquipment (EquipmentC equipment)
+	{
+		if (equipment.sizeClass <= maximumClass)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public virtual void AddEquipment (EquipmentC equipment)
+	{
+		if (CanAddEquipment(equipment))
+		{
+			this.equipment = equipment;
+		}
+	}
 
 	public virtual void Attach ()
 	{
-		if (equipmentPrefab != null && !isOccupied)
-		{
-			isOccupied = true;
-			equipmentInstance = (GameObject) Instantiate(equipmentPrefab, transform.position, transform.rotation);
-			equipmentInstance.transform.parent = transform;
-			if (type == EquipmentType.Radar)
-			{
-				equipmentInstance.GetComponent<Radar>().sm = sm;
-			}
-		}
+
 	}
 
 	public virtual void Detach ()
 	{
-		if (equipmentInstance != null)
-		{
-			equipmentInstance.transform.parent = null;
-		}
-		isOccupied = false;
+
+	}
+
+	public virtual void Eject ()
+	{
+
 	}
 }

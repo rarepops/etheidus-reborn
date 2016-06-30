@@ -40,7 +40,7 @@ public class Projectile : MonoBehaviour
 
 	void Start ()
 	{
-		rb.AddForce(transform.forward * force, ForceMode.Impulse);
+
 	}
 
 	void Update ()
@@ -58,7 +58,7 @@ public class Projectile : MonoBehaviour
 
 	void OnTriggerEnter (Collider col)
 	{
-		if(col.tag != "Projectile")
+		if(col.tag != "Projectile" && col.transform.root.gameObject!=parent)
 		{
 			IDamageable iDamageable = col.transform.root.GetComponent<IDamageable>();
 			if(iDamageable != null)
@@ -69,22 +69,30 @@ public class Projectile : MonoBehaviour
 		}
 	}
 
-	void Destroy ()
+	private void Destroy ()
 	{
-		transform.GetChild(0).gameObject.SetActive(false);
-		GetComponent<SphereCollider>().enabled = false;
-		force = 0;
-		rb.Sleep();
-		Destroy(gameObject, 25);
+		GetComponent<TrailRenderer>().time = -1;
+		rb.velocity = Vector3.zero;
+		gameObject.DestroyPS();
+	}
+
+	IEnumerator DisableAFterTime (float time)
+	{
+		yield return new WaitForSeconds(time);
+		Destroy();
 	}
 
 	public void SetAfterFire (float force, Transform target, Vector3 lookAt, GameObject parent)
 	{
+		GetComponent<TrailRenderer>().time = 0.33f;
 		this.parent = parent;
 		this.force = force;
 		this.target = target;
 		transform.LookAt(lookAt);
-		Invoke("Destroy", lifetime);
+
+		rb.AddForce(transform.forward * force, ForceMode.Impulse);
+
+		StartCoroutine(DisableAFterTime(projectile.lifetime));
 		if(isHoming)
 		{
 			Invoke("EnableHoming", homingDelay);

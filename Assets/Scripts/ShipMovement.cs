@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class ShipMovement : SubSystem
+public class ShipMovement : MonoBehaviour
 {
 	public float currentForce;
 	public float maxSpeed;
@@ -25,9 +25,9 @@ public class ShipMovement : SubSystem
 	{
 		if (Input.GetKey(KeyCode.Space))
 		{
-			Vector3 v3Pos = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, 100.0f));
-			qTo = Quaternion.LookRotation(v3Pos - transform.position);
-			transform.rotation = Quaternion.Slerp(transform.rotation, qTo, Time.deltaTime * speed / 50);
+			float h = 2 * Input.GetAxis("Mouse X");
+			float v = 3 * Input.GetAxis("Mouse Y");
+			transform.Rotate(v, h, 0);
 		}
 	}
 	

@@ -1,33 +1,36 @@
 using UnityEngine;
-using System.Collections;
 
+[System.Serializable()]
 public class WeaponHardpoint : Hardpoint
 {
+	public new WeaponC equipment;
+
+	public WeaponType supportedWeapon;
+
 	[Range(1, 1000)]
 	public int orderNumber;
+
 	[Range(1, 180)]
 	public float maxTurretAngle;
-	public WeaponType weaponType;
-	
+
+
+	public override void AddEquipment (EquipmentC equipment)
+	{
+
+	}
 
 	public override void Attach ()
 	{
-		if (equipmentPrefab != null && !isOccupied && equipmentPrefab.activeSelf==true)
-		{
-			isOccupied = true;
-			equipmentInstance = (GameObject) Instantiate(equipmentPrefab, transform.position, transform.rotation);
-			equipmentInstance.transform.parent = transform;
-            equipmentInstance.GetComponent<TurretManager>().weaponHardpoint = this;
-        }
+		
 	}
 
 	public override void Detach ()
 	{
-		if (equipmentInstance != null)
-		{
-			equipmentInstance.transform.parent = null;
-            equipmentInstance.GetComponent<TurretManager>().weaponHardpoint = null;
-		}
-		isOccupied = false;
+		
+	}
+
+	public override void Eject ()
+	{
+
 	}
 }

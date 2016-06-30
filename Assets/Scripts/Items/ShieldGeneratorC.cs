@@ -4,7 +4,7 @@ using UnityEngine;
 public class ShieldGeneratorC : EquipmentC
 {
 	[SerializeField()]
-	private float _maxCapacity;
+	protected float _maxCapacity;
 	public float maxCapacity
 	{
 		get
@@ -18,7 +18,7 @@ public class ShieldGeneratorC : EquipmentC
 	}
 
 	[SerializeField()]
-	private float _currentCapacity;
+	protected float _currentCapacity;
 	public float currentCapacity
 	{
 		get
@@ -43,7 +43,7 @@ public class ShieldGeneratorC : EquipmentC
 	}
 
 	[SerializeField()]
-	private float _baseUnitsPerSecond;
+	protected float _baseUnitsPerSecond;
 	public float baseUnitsPerSecond
 	{
 		get
@@ -59,6 +59,7 @@ public class ShieldGeneratorC : EquipmentC
 			_baseUnitsPerSecond = value;
 		}
 	}
+
 
 	public ShieldGeneratorC () : base()
 	{

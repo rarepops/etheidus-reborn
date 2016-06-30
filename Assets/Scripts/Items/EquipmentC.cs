@@ -1,10 +1,10 @@
 using UnityEngine;
 
 [System.Serializable()]
-public class EquipmentC : ItemC
+public abstract class EquipmentC : ItemC
 {
 	[SerializeField()]
-	private float _maxHealth;
+	protected float _maxHealth;
 	public float maxHealth
 	{
 		get
@@ -18,7 +18,7 @@ public class EquipmentC : ItemC
 	}
 
 	[SerializeField()]
-	private float _health;
+	protected float _health;
 	public float currentHealth
 	{
 		get
@@ -43,7 +43,7 @@ public class EquipmentC : ItemC
 	}
 
 	[SerializeField()]
-	private SizeClass _sizeClass;
+	protected SizeClass _sizeClass;
 	public SizeClass sizeClass
 	{
 		get
@@ -57,7 +57,7 @@ public class EquipmentC : ItemC
 	}
 
 	[SerializeField()]
-	private EquipmentType _equipmentType;
+	protected EquipmentType _equipmentType;
 	public EquipmentType equipmentType
 	{
 		get
@@ -73,6 +73,7 @@ public class EquipmentC : ItemC
 			_equipmentType = value;
 		}
 	}
+
 
 	public EquipmentC () : base()
 	{

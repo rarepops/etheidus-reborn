@@ -9,7 +9,7 @@ public class ScrollViewItemDescription : MonoBehaviour
 
     public void SetDescription (ItemC item)
     {
-        string tmpString = string.Format("Name:{0}\nDescription:{1}\nMin Price:{2}\nMaxPrice:{3}\nMass:{4}\nVolume:{5}", item.name, item.description, item.minPrice, item.maxPrice, item.mass, item.volume);
+        string tmpString = string.Format("Name:{0}\nDescription:{1}\nMin Price:{2}\nMaxPrice:{3}\nMass:{4}\nVolume:{5}", item.itemName, item.description, item.minPrice, item.maxPrice, item.mass, item.volume);
         textArea.GetComponent<Text>().text = tmpString;
     }
 }

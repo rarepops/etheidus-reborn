@@ -4,7 +4,7 @@ using UnityEngine;
 public class ProjectileC : ShotC
 {
 	[SerializeField()]
-	private float _lifetime;
+	protected float _lifetime;
 	public float lifetime
 	{
 		get

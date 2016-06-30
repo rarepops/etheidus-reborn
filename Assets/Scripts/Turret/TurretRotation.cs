@@ -6,18 +6,19 @@ public class TurretRotation : MonoBehaviour
 
 	private Quaternion qForward;
 	private Quaternion qGunStart;
-	//private Quaternion qTurret;
-	//private Quaternion qGun;
-
-	private Vector3 planePoint;
+	
 	private float startingGunAngle;
 
 
-	void Start ()
+	void Awake ()
 	{
 		TM = GetComponent<TurretManager>();
+	}
+
+	void Start ()
+	{
 		float tmpAngle = TM.gun.transform.localEulerAngles.x;
-		if(tmpAngle > 0)
+		if (tmpAngle > 0)
 		{
 			startingGunAngle = tmpAngle - 360;
 		}
@@ -30,17 +31,20 @@ public class TurretRotation : MonoBehaviour
 
 	void Update ()
 	{
-		if(TM.target != null && TM.isAttached)
+		if (TM.isAttached)
 		{
-			LookAtTarget(TM.target);
+			if (TM.target != null)
+			{
+				LookAtTarget(TM.target);
 #if UNITY_EDITOR
-			Debug.DrawRay(TM.gun.transform.position, TM.target.transform.position - TM.gun.transform.position, new Color(1f, 0.5f, 0f, 0.5f));
+				Debug.DrawRay(TM.gun.transform.position, TM.target.transform.position - TM.gun.transform.position, new Color(1f, 0.5f, 0f, 0.5f));
 #endif
-		}
-		else
-		{
-			ParkTurret();
-			ParkGun();
+			}
+			else
+			{
+				ParkTurret();
+				ParkGun();
+			}
 		}
 	}
 
@@ -49,9 +53,9 @@ public class TurretRotation : MonoBehaviour
 		float uodT = Vector3.Dot(transform.parent.up, target.transform.position - transform.position); //up or down in respect to the turret
 
 		qForward = Quaternion.LookRotation(transform.parent.forward, transform.parent.up);
-		planePoint = target.transform.position - transform.up * uodT;
+		Vector3 planePoint = target.transform.position - transform.up * uodT;
 		qTurret = Quaternion.LookRotation(planePoint - transform.position, transform.up);
-		if(Quaternion.Angle(qTurret, qForward) <= TM.maxTurretAngle)
+		if (Quaternion.Angle(qTurret, qForward) <= TM.maxTurretAngle)
 		{
 			return true;
 		}
@@ -60,12 +64,13 @@ public class TurretRotation : MonoBehaviour
 
 	public bool CanGunLook (GameObject target, float uodG, out Quaternion qGun)
 	{
+		// TODO: Find out why the rotation of the Gun won't go past +-90 *
 		float fobG = Vector3.Dot(transform.parent.forward, target.transform.position - TM.gun.transform.position); //front or back in respect to the gun
 
-		planePoint = target.transform.position - transform.up * uodG;
+		Vector3 planePoint = target.transform.position - transform.up * uodG;
 		Vector3 relativeTargetPositionGun = new Vector3(0.0f, uodG, (planePoint - TM.gun.transform.position).magnitude);
 		qGun = Quaternion.LookRotation(relativeTargetPositionGun);
-		if(Quaternion.Angle(qGun, qGunStart) <= TM.turret.maxGunAngle)
+		if (Quaternion.Angle(qGun, qGunStart) <= TM.turret.maxGunAngle)
 		{
 			return true;
 		}
@@ -85,20 +90,20 @@ public class TurretRotation : MonoBehaviour
 		float lorT = Vector3.Dot(transform.parent.right, target.transform.position - transform.position); //left or right in respect to the turret
 
 
-		if(CanTurretLook(target, out qTurret))
+		if (CanTurretLook(target, out qTurret))
 		{
 			transform.rotation = Quaternion.RotateTowards(transform.rotation, qTurret, TM.turret.turretDegreesPerSecond * Time.deltaTime);
 		}
 		else
 		{
 			Quaternion qClampBase;
-			if(lorT > 0)
+			if (lorT > 0)
 			{
-				qClampBase = Quaternion.AngleAxis(TM.maxTurretAngle, transform.parent.up);
+				qClampBase = Quaternion.AngleAxis(TM.maxTurretAngle, Vector3.up);
 			}
 			else
 			{
-				qClampBase = Quaternion.AngleAxis(-TM.maxTurretAngle, transform.parent.up);
+				qClampBase = Quaternion.AngleAxis(-TM.maxTurretAngle, Vector3.up);
 			}
 			transform.localRotation = Quaternion.RotateTowards(transform.localRotation, qClampBase, TM.turret.turretDegreesPerSecond * Time.deltaTime);
 		}
@@ -111,14 +116,14 @@ public class TurretRotation : MonoBehaviour
 		float uodG = Vector3.Dot(transform.parent.up, target.transform.position - TM.gun.transform.position); //up or down in respect to the gun
 
 
-		if(CanGunLook(target, uodG, out qGun))
+		if (CanGunLook(target, uodG, out qGun))
 		{
 			TM.gun.transform.localRotation = Quaternion.RotateTowards(TM.gun.transform.localRotation, qGun, TM.turret.gunDegreesPerSecond * Time.deltaTime);
 		}
 		else
 		{
 			Quaternion qClampGun;
-			if(uodG > 0)
+			if (uodG > 0)
 			{
 				qClampGun = Quaternion.AngleAxis(startingGunAngle - TM.turret.maxGunAngle, Vector3.right); //max angle (up)
 			}

@@ -31,11 +31,11 @@ public class SystemsManager : MonoBehaviour, IDamageable
 		}
 		if (hm != null)
 		{
-			hm.sm = this;
+			hm.SM = this;
 		}
 		if (radar != null)
 		{
-			radar.sm = this;
+			//radar.sm = this;
 		}
 		if (ch != null)
 		{
@@ -55,7 +55,7 @@ public class SystemsManager : MonoBehaviour, IDamageable
 
 	public void TakeDamage (GameObject source, float amount,float penetrationFactor)
 	{
-		Debug.Log("YES");
+		Debug.Log(this + "YES");
 		//if (sg != null)
 		//{
 		//	if (sg.Level() != 0)

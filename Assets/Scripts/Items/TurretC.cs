@@ -4,7 +4,7 @@ using UnityEngine;
 public class TurretC : WeaponC
 {
 	[SerializeField()]
-	private float _turretDegreesPerSecond;
+	protected float _turretDegreesPerSecond;
 	public float turretDegreesPerSecond
 	{
 		get
@@ -18,7 +18,7 @@ public class TurretC : WeaponC
 	}
 
 	[SerializeField()]
-	private float _gunDegreesPerSecond;
+	protected float _gunDegreesPerSecond;
 	public float gunDegreesPerSecond
 	{
 		get
@@ -31,8 +31,9 @@ public class TurretC : WeaponC
 		}
 	}
 
+	[Range(0, 180)]
 	[SerializeField()]
-	private float _maxGunAngle;
+	protected float _maxGunAngle;
 	public float maxGunAngle
 	{
 		get

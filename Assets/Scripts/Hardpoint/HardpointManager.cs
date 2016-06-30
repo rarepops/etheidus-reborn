@@ -1,14 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable()]
 public class HardpointManager : MonoBehaviour
 {
-	public SystemsManager sm;
+	public SystemsManager SM;
 	public List<WeaponHardpoint> weaponHardpointList;
-	public List<Hardpoint> expansionModuleList;
 	public Hardpoint radar;
 	public Hardpoint shield;
-	public Hardpoint afterburner;
 
 
 	void Awake ()
@@ -26,24 +25,24 @@ public class HardpointManager : MonoBehaviour
 			if (tmpWH != null)
 			{
 				weaponHardpointList.Add(tmpWH);
-				tmpWH.sm = sm;
+				tmpWH.SM = SM;
 			}
 			else
 			{
 				Hardpoint tmpH = tmpChild.GetComponent<Hardpoint>();
 				if (tmpH != null)
 				{
-					if (tmpH.type == EquipmentType.Radar)
+					if (tmpH.supportedEquipment == EquipmentType.Shield)
 					{
-						radar = tmpH;
-						radar.sm = sm;
+						shield = tmpH;
+						shield.SM = SM;
 					}
 					else
 					{
-						if (tmpH.type == EquipmentType.Shield)
+						if (tmpH.supportedEquipment == EquipmentType.Radar)
 						{
-							shield = tmpH;
-							shield.sm = sm;
+							radar = tmpH;
+							radar.SM = SM;
 						}
 					}
 				}
@@ -58,6 +57,7 @@ public class HardpointManager : MonoBehaviour
 		{
 			wh.Attach();
 		}
-		//radar.Attach();
+		shield.Attach();
+		radar.Attach();
 	}
 }

@@ -17,13 +17,7 @@ public class Signature : MonoBehaviour
 		}
 	}
 
-	public Faction faction
-	{
-		get
-		{
-			return new Faction(factionIdInit);
-		}
-	}
+	public Faction faction;
 
 	[EnumFlag()]
 	public SignatureType signatureType;
@@ -41,5 +35,10 @@ public class Signature : MonoBehaviour
 	public Signature (int factionID)
 	{
 		factionIdInit = factionID;
+	}
+
+	void Start ()
+	{
+		faction = new Faction(factionIdInit);
 	}
 }

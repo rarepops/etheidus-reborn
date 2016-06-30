@@ -4,12 +4,17 @@ using UnityEngine;
 public abstract class WeaponC : EquipmentC
 {
 	[SerializeField()]
-	private float _fireRate;
+	protected float _fireRate;
 	public float fireRate
 	{
 		get
 		{
-			return _fireRate;
+			if (_fireRate >= 0.5f)
+			{
+				return _fireRate;
+			}
+			Debug.Log(itemName + " firerate is too low! ");
+			return 0.5f;
 		}
 		set
 		{
@@ -22,7 +27,7 @@ public abstract class WeaponC : EquipmentC
 	/// </summary>
 	[Range(0,50)]
 	[SerializeField()]
-	private float _fireRateErrorPercent;
+	protected float _fireRateErrorPercent;
 	public float fireRateErrorPercent
 	{
 		get
@@ -36,7 +41,7 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private int _shotsPerVolley;
+	protected int _shotsPerVolley;
 	public int shotsPerVolley
 	{
 		get
@@ -50,7 +55,7 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private float _baseEnergyRequired;
+	protected float _baseEnergyRequired;
 	public float baseEnergyRequired
 	{
 		get
@@ -64,7 +69,7 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private bool _trueShot;
+	protected bool _trueShot;
 	public bool trueShot
 	{
 		get
@@ -78,7 +83,7 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private float _spreadAngle;
+	protected float _spreadAngle;
 	public float spreadAngle
 	{
 		get
@@ -92,7 +97,7 @@ public abstract class WeaponC : EquipmentC
 	}
 
 	[SerializeField()]
-	private WeaponType _weaponType;
+	protected WeaponType _weaponType;
 	public WeaponType weaponType
 	{
 		get

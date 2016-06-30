@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairable
 {
+	[SerializeField()]
 	public BarrelManager BM;
 
 	[SerializeField()]
@@ -15,11 +16,29 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 	{
 		get
 		{
-			if(weaponHardpoint != null)
+			if (transform.parent != null)
 			{
-				return true;
+				if (weaponHardpoint != null)
+				{
+					return true;
+				}
+				Debug.LogError(this + " has a parent, but weaponHardpoint is null!");
+				return false;
 			}
+			Debug.LogError(this + "'s weapon hardpoint is not null, but it doesn't have a parent!");
 			return false;
+		}
+	}
+
+	protected SystemsManager SM
+	{
+		get
+		{
+			if (isAttached)
+			{
+				return weaponHardpoint.SM;
+			}
+			return null;
 		}
 	}
 
@@ -27,7 +46,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 	{
 		get
 		{
-			if(isAttached)
+			if (isAttached)
 			{
 				return weaponHardpoint.maxTurretAngle;
 			}
@@ -35,34 +54,46 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+	[Tooltip("If the shot type is Projectile, force will be used to calculate the range, otherwise the force is ignored.")]
 	[SerializeField()]
 	private float _range;
+	/// <summary>
+	/// If the shot type is Projectile, force will be used to calculate the range, otherwise the force is ignored.
+	/// </summary>
 	public float range
 	{
 		get
 		{
-			if(turret != null)
+			if (turret != null || _range >= 0.5f)
 			{
-				if(projectile.GetComponent<Projectile>().projectile.shotType == ShotType.Projectile)
+				if (projectile.GetComponent<Projectile>().projectile.shotType == ShotType.Projectile)
 				{
-					return force * projectile.GetComponent<Projectile>().projectile.lifetime * GameMaster.GLOBAL_SCALE;
+					return force * projectile.GetComponent<Projectile>().projectile.lifetime;
 				}
 				else
 				{
-					return _range * GameMaster.GLOBAL_SCALE;
+					return _range;
 				}
 			}
-			return float.MaxValue;
+			return 10000f;
 		}
 	}
 
+	[Tooltip("If the shot type is Projectile, force will be used to calculate the range, otherwise the force is ignored.")]
 	[SerializeField()]
 	private float _force;
+	/// <summary>
+	/// If the shot type is Projectile, force will be used to calculate the range, otherwise the force is ignored.
+	/// </summary>
 	public float force
 	{
 		get
 		{
-			return _force;
+			if (_force >= 1)
+			{
+				return _force;
+			}
+			return 1;
 		}
 		set
 		{
@@ -91,7 +122,7 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 	{
 		get
 		{
-			if(turret != null)
+			if (turret != null)
 			{
 				return Random.Range(0f, turret.fireRate * turret.fireRateErrorPercent / 100f);
 			}
@@ -109,15 +140,15 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 	{
 		get
 		{
-			if(turret != null && isAttached)
+			if (turret != null && isAttached)
 			{
-				if(fireAllBarrels)
+				if (fireAllBarrels)
 				{
 					return 60 / (turret.fireRate / barrelCount - calculatedFireRateError);
 				}
 				return 60 / (turret.fireRate - calculatedFireRateError);
 			}
-			return 0;
+			return 1;
 		}
 	}
 
@@ -125,15 +156,15 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 	{
 		get
 		{
-			if(turret != null && isAttached)
+			if (turret != null && isAttached)
 			{
-				if(fireAllBarrels)
+				if (fireAllBarrels)
 				{
 					return turret.baseEnergyRequired * barrelCount;
 				}
 				return turret.baseEnergyRequired;
 			}
-			return 0;
+			return 1;
 		}
 	}
 
@@ -179,13 +210,15 @@ public class TurretManager : MonoBehaviour, IDamageable, IDestroyable, IRepairab
 		}
 	}
 
+	public GameObject muzzle;
+
 	[SerializeField()]
 	private bool _canFire;
 	public bool canFire
 	{
 		get
 		{
-			return _canFire;
+			return _canFire & isAttached;
 		}
 		set
 		{

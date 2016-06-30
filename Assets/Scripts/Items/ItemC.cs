@@ -18,16 +18,16 @@ public abstract class ItemC
 	}
 
 	[SerializeField()]
-	protected string _name;
-	public string name
+	protected string _itemName;
+	public string itemName
 	{
 		get
 		{
-			return _name;
+			return _itemName;
 		}
 		set
 		{
-			_name = value;
+			_itemName = value;
 		}
 	}
 
@@ -139,12 +139,7 @@ public abstract class ItemC
 	public ItemC ()
 	{
 		this.id = 0;
-		this.name = "";
-		if(ItemDatabase.instance != null)
-		{
-			this.icon = ItemDatabase.instance.FindIcon(id, "Undefined");
-			this.model = ItemDatabase.instance.FindModel(id, "Undefined");
-		}
+		this.itemName = "";
 		this.minPrice = 0;
 		this.volume = 0;
 		this.mass = 0;
@@ -155,7 +150,7 @@ public abstract class ItemC
 	{
 		this.description = description;
 		this.id = id;
-		this.name = name;
+		this.itemName = name;
 		this.icon = icon;
 		this.model = model;
 		this.minPrice = minPrice;
@@ -167,7 +162,7 @@ public abstract class ItemC
 	{
 		this.description = item.description;
 		this.id = item.id;
-		this.name = item.name;
+		this.itemName = item.itemName;
 		this.icon = item.icon;
 		this.model = item.model;
 		this.minPrice = item.minPrice;
@@ -180,7 +175,7 @@ public abstract class ItemC
 		i = 0;
 		this.description = entries[i++];
 		this.id = int.Parse(entries[i++]);
-		this.name = entries[i++];
+		this.itemName = entries[i++];
 		this.icon = ItemDatabase.instance.FindIcon(this.id, entries[i++]);
 		this.model = ItemDatabase.instance.FindModel(this.id, entries[i++]);
 		this.minPrice = float.Parse(entries[i++]);

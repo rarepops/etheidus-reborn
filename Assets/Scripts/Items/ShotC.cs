@@ -4,7 +4,7 @@ using UnityEngine;
 public abstract class ShotC : ItemC
 {
 	[SerializeField()]
-	private float _shieldDamage;
+	protected float _shieldDamage;
 	public float shieldDamage
 	{
 		get
@@ -18,7 +18,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private float _hullDamage;
+	protected float _hullDamage;
 	public float hullDamage
 	{
 		get
@@ -32,7 +32,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private float _penetrationFactor;
+	protected float _penetrationFactor;
 	public float penetrationFactor
 	{
 		get
@@ -51,7 +51,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private DamageType _damageType;
+	protected DamageType _damageType;
 	public DamageType damageType
 	{
 		get
@@ -69,7 +69,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private ShotType _shotType;
+	protected ShotType _shotType;
 	public ShotType shotType
 	{
 		get
@@ -87,7 +87,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private GameObject _muzzleFlash;
+	protected GameObject _muzzleFlash;
 	public GameObject muzzleFlash
 	{
 		get
@@ -101,7 +101,7 @@ public abstract class ShotC : ItemC
 	}
 
 	[SerializeField()]
-	private GameObject _explosion;
+	protected GameObject _explosion;
 	public GameObject explosion
 	{
 		get

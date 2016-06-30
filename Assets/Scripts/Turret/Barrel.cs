@@ -20,6 +20,12 @@ public class Barrel : MonoBehaviour
 
 	public IEnumerator FireVolley (int bulletCount)
 	{
+		if(BM.TM.muzzle!=null)
+		{
+			//GameObject muzzle = (GameObject) Instantiate(BM.TM.muzzle, transform.position, transform.rotation);
+			//Destroy(muzzle, 5);
+		}
+
 		int actualBulletCount = 0;
 		for(int i = 1; i <= 3; i++)
 		{
@@ -39,9 +45,9 @@ public class Barrel : MonoBehaviour
 		}
 	}
 
-	void FireProjectile ()
+	private void FireProjectile ()
 	{
-		GameObject tmp = (GameObject) Instantiate(BM.TM.projectile, transform.position, transform.localRotation);
+		GameObject tmp = PoolingSystem.instance.InstantiatePS("Projectile",transform.position,transform.rotation);
 		tmp.GetComponent<Projectile>().SetAfterFire(BM.TM.force,BM.TM.target.transform,RR.GetV3(),transform.root.gameObject);
 	}
 }
